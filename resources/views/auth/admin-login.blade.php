@@ -108,7 +108,7 @@
         </div>
         <div class="h-px bg-line my-5" aria-hidden="true"></div>
 
-        <h1 class="text-[22px] font-extrabold tracking-[-.01em] text-ink animate-fade-up" style="animation-delay: 40ms">LGU Personnel Login</h1>
+        <h1 class="text-[26px] sm:text-[28px] font-extrabold tracking-[-.015em] text-ink animate-fade-up" style="animation-delay: 40ms">LGU Personnel Login</h1>
         <p class="text-ink-muted text-sm mt-1 animate-fade-up" style="animation-delay: 60ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
 
         <!-- Step 1: choose access scope (informational only — the server returns the account's real scope) -->

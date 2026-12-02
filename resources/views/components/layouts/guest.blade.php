@@ -50,9 +50,10 @@
             </div>
         </div>
 
-        {{-- The form on a white card over the neutral canvas. --}}
-        {{-- With the language switch, the top padding clears it (top-4/6 + its 44px height) so the card never slides under it. --}}
-        <div class="relative flex-1 flex items-center justify-center p-5 sm:p-8 {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} canvas-washed {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
+        {{-- The form sits directly on the white right-hand panel (no card); on a phone it fills the screen. --}}
+        {{-- With the language switch, the top padding clears it (top-4/6 + its 44px height) so the form never slides under it. --}}
+        <div class="relative flex-1 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16 {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} bg-white {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
+            <div class="absolute inset-x-0 top-0 h-1.5 seal-stripe lg:hidden" aria-hidden="true"></div>
 
             @if ($langSwitch)
                 {{-- Choose the language before signing in (live test 2026-10-07,
@@ -64,7 +65,7 @@
                         :class="$store.lang.current === 'en' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'text-ink-muted hover:text-ink'" class="px-3.5 py-2 rounded-xl transition-all duration-200">English</button>
                 </div>
             @endif
-            <main id="main-content" tabindex="-1" class="focus:outline-none w-full max-w-md animate-fade-up surface-glass rounded-[16px] shadow-[0_18px_50px_-20px_rgb(20_20_40/.25)] p-7 sm:p-9 {{ $fullscreen ? 'max-h-full overflow-y-auto scrollbar-thin' : '' }}">
+            <main id="main-content" tabindex="-1" class="focus:outline-none w-full max-w-[440px] animate-fade-up {{ $fullscreen ? 'max-h-full overflow-y-auto scrollbar-thin' : '' }}">
                 {{ $slot }}
             </main>
         </div>
