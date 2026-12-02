@@ -1927,10 +1927,10 @@ body.dp-printing .doc-paper.faced-sheet {
 }
 
 /* ---------------------------------------------------------------- loading
-   Loading screen (owner, 2026-12-03): x-ui.loading-screen. The full splash
-   the first time the portal opens in a session (and after signing in); the
-   thin bar along the top while moving between screens after that. Unlayered,
-   so no utility on the page can show or hide it by accident. */
+   Loading screen (owner, 2026-12-03; richer the same day): x-ui.loading-screen.
+   The full splash the first time the portal opens in a session (and after
+   signing in); the thin bar along the top while moving between screens after
+   that. Unlayered, so no utility on the page can show or hide it by accident. */
 .cst-splash {
     position: fixed;
     inset: 0;
@@ -1938,55 +1938,74 @@ body.dp-printing .doc-paper.faced-sheet {
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-        radial-gradient(60rem 30rem at 50% -10%, rgb(200 30 44 / .07), transparent 70%),
-        radial-gradient(40rem 24rem at 50% 110%, rgb(245 179 1 / .08), transparent 70%),
-        #fff;
-    transition: opacity .45s cubic-bezier(.2, .8, .2, 1), visibility .45s;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(145deg, #2a070d 0%, #5c111d 34%, #8f1424 68%, #b81b2b 100%);
+    transition: opacity .55s cubic-bezier(.2, .8, .2, 1), visibility .55s;
     /* Failsafe: gone after 8 s even if no script ever lifts it. */
     animation: cst-splash-failsafe 0s linear 8s forwards;
 }
 .cst-splash.is-done,
-.cst-splash.is-idle {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
+.cst-splash.is-idle { opacity: 0; visibility: hidden; pointer-events: none; }
+.cst-splash.is-done .cst-splash__inner { transform: scale(1.06); opacity: 0; }
 .cst-splash.is-idle { transition: none; animation: none; }
 .cst-splash.is-shown { opacity: 1; visibility: visible; pointer-events: auto; animation: none; transition: opacity .25s ease; }
 html.cst-booted .cst-splash:not(.is-shown) { display: none; }
 @keyframes cst-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
-.cst-splash__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.cst-splash__mark { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+/* Two soft glows drifting behind, and the town hall sketch along the bottom. */
+.cst-splash__glow { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; mix-blend-mode: screen; }
+.cst-splash__glow--gold { width: 46vmax; height: 46vmax; left: -12vmax; top: -16vmax; background: radial-gradient(circle, rgb(255 200 60 / .34), transparent 65%); animation: cst-drift-a 9s ease-in-out infinite alternate; }
+.cst-splash__glow--red { width: 52vmax; height: 52vmax; right: -16vmax; bottom: -22vmax; background: radial-gradient(circle, rgb(229 100 109 / .45), transparent 65%); animation: cst-drift-b 11s ease-in-out infinite alternate; }
+.cst-splash__sketch { position: absolute; left: 50%; bottom: 0; width: min(760px, 92vw); transform: translateX(-50%); opacity: .12; filter: brightness(0) invert(1); pointer-events: none; animation: cst-sketch-in 1.2s .1s cubic-bezier(.2, .8, .2, 1) both; }
+
+.cst-splash__inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
+
+/* The seal: a white disc with a gold halo, two rings, three orbiting dots. */
+.cst-splash__mark { position: relative; width: 176px; height: 176px; display: grid; place-items: center; animation: cst-pop .7s cubic-bezier(.2, .9, .25, 1.15) both; }
 .cst-splash__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cst-splash__ring circle { fill: none; transform-origin: 60px 60px; }
-.cst-splash__track { stroke: var(--color-track); stroke-width: 3; }
-.cst-splash__arc { stroke-linecap: round; }
-.cst-splash__arc--red { stroke: var(--color-brand-600); stroke-width: 4; stroke-dasharray: 96 250; animation: cst-spin 1.4s cubic-bezier(.55, .15, .45, .85) infinite; }
-.cst-splash__arc--gold { stroke: var(--color-gold-500); stroke-width: 3; stroke-dasharray: 58 238; animation: cst-spin-back 2.1s linear infinite; }
-.cst-splash__seal {
-    width: 74px; height: 74px; border-radius: 9999px; background: #fff;
-    box-shadow: 0 6px 18px -6px rgb(110 21 36 / .35);
-    animation: cst-seal-in .6s cubic-bezier(.2, .8, .2, 1) both, cst-seal-breathe 2.4s ease-in-out .6s infinite;
-}
-.cst-splash__name { margin-top: 22px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--color-ink); animation: cst-rise .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__sub { margin-top: 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--color-brand-700); animation: cst-rise .5s .18s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__bar { position: relative; width: 184px; height: 4px; margin-top: 22px; border-radius: 9999px; background: var(--color-track); overflow: hidden; animation: cst-rise .5s .24s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__bar span { position: absolute; inset: 0 auto 0 0; width: 42%; border-radius: inherit; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500)); animation: cst-slide 1.25s cubic-bezier(.65, 0, .35, 1) infinite; }
-.cst-splash__msg { margin-top: 12px; font-size: 13px; color: var(--color-ink-muted); animation: cst-rise .5s .3s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__dots i { font-style: normal; animation: cst-dot 1.2s infinite; }
-.cst-splash__dots i:nth-child(2) { animation-delay: .2s; }
-.cst-splash__dots i:nth-child(3) { animation-delay: .4s; }
-.cst-splash__stripe { position: absolute; inset: auto 0 0 0; height: 6px; }
+.cst-splash__ring circle { fill: none; transform-origin: 80px 80px; }
+.cst-splash__track { stroke: rgb(255 255 255 / .14); stroke-width: 2; }
+.cst-splash__arc { stroke: var(--color-gold-400); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 120 345; filter: drop-shadow(0 0 6px rgb(248 184 24 / .8)); animation: cst-spin 1.6s cubic-bezier(.55, .15, .45, .85) infinite; }
+.cst-splash__dash { stroke: rgb(255 255 255 / .45); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; animation: cst-spin-back 14s linear infinite; }
+.cst-splash__orbit { position: absolute; inset: 7px; animation: cst-spin 3.2s linear infinite; }
+.cst-splash__orbit i { position: absolute; width: 9px; height: 9px; border-radius: 9999px; top: 50%; left: 50%; margin: -4.5px; box-shadow: 0 0 10px currentColor; }
+.cst-splash__orbit i:nth-child(1) { background: #ff4d5a; color: #ff4d5a; transform: rotate(0deg) translateY(-81px); }
+.cst-splash__orbit i:nth-child(2) { background: var(--color-gold-400); color: var(--color-gold-400); transform: rotate(120deg) translateY(-81px); }
+.cst-splash__orbit i:nth-child(3) { background: #4f8bff; color: #4f8bff; transform: rotate(240deg) translateY(-81px); }
+.cst-splash__disc { position: relative; width: 114px; height: 114px; border-radius: 9999px; background: #fff; display: grid; place-items: center; animation: cst-halo 2.4s ease-in-out infinite; }
+.cst-splash__seal { width: 96px; height: 96px; border-radius: 9999px; }
+
+.cst-splash__eyebrow { margin-top: 26px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--color-gold-300); animation: cst-rise .6s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__name { margin-top: 8px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 18px rgb(0 0 0 / .3); animation: cst-rise .6s .22s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__sub { margin-top: 4px; font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .78); animation: cst-rise .6s .28s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* A gold bar sliding in a faint track, with a shimmer running over it. */
+.cst-splash__bar { position: relative; width: 248px; height: 5px; margin-top: 28px; border-radius: 9999px; background: rgb(255 255 255 / .16); overflow: hidden; animation: cst-rise .6s .34s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__bar span { position: absolute; inset: 0 auto 0 0; width: 46%; border-radius: inherit; background: linear-gradient(90deg, var(--color-gold-500), #ffe08a, #fff); box-shadow: 0 0 12px rgb(255 224 138 / .8); animation: cst-slide 1.3s cubic-bezier(.65, 0, .35, 1) infinite; }
+
+/* Status lines taking turns (CSS only, so they run before any script). */
+.cst-splash__msg { position: relative; height: 20px; width: 280px; margin-top: 14px; font-size: 13.5px; color: rgb(255 255 255 / .85); animation: cst-rise .6s .4s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__msg span { position: absolute; inset: 0; opacity: 0; animation: cst-msg 4.8s infinite; }
+.cst-splash__msg span:nth-child(2) { animation-delay: 1.2s; }
+.cst-splash__msg span:nth-child(3) { animation-delay: 2.4s; }
+.cst-splash__msg span:nth-child(4) { animation-delay: 3.6s; }
+.cst-splash__msg span::after { content: '…'; }
+
+/* The seal's colours sliding along the bottom edge. */
+.cst-splash__stripe { position: absolute; inset: auto 0 0 0; height: 6px; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500), #2563eb, var(--color-brand-600), var(--color-gold-500), #2563eb); background-size: 200% 100%; animation: cst-stripe 3s linear infinite; }
 
 @keyframes cst-spin { to { transform: rotate(360deg); } }
 @keyframes cst-spin-back { to { transform: rotate(-360deg); } }
-@keyframes cst-seal-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
-@keyframes cst-seal-breathe { 50% { transform: scale(1.045); } }
-@keyframes cst-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes cst-slide { from { transform: translateX(-100%); } to { transform: translateX(240%); } }
-@keyframes cst-dot { 0%, 20% { opacity: .2; } 50% { opacity: 1; } 100% { opacity: .2; } }
+@keyframes cst-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes cst-halo { 0%, 100% { box-shadow: 0 0 0 0 rgb(248 184 24 / .45), 0 10px 30px -8px rgb(0 0 0 / .45); } 50% { box-shadow: 0 0 0 14px rgb(248 184 24 / 0), 0 10px 30px -8px rgb(0 0 0 / .45); } }
+@keyframes cst-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cst-slide { from { transform: translateX(-100%); } to { transform: translateX(230%); } }
+@keyframes cst-msg { 0% { opacity: 0; transform: translateY(6px); } 5%, 22% { opacity: 1; transform: none; } 27%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes cst-stripe { to { background-position: -200% 0; } }
+@keyframes cst-drift-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
+@keyframes cst-drift-b { to { transform: translate(-7vmax, -5vmax) scale(1.1); } }
+@keyframes cst-sketch-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: .12; transform: translate(-50%, 0); } }
 
 /* The thin bar along the top: while a later page loads, and from the moment
    a link to another screen is clicked. */
@@ -2000,8 +2019,10 @@ html.cst-navigating .cst-topbar span { animation: cst-grow 3s cubic-bezier(.1, .
 @keyframes cst-grow { from { width: 0; } to { width: 82%; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .cst-splash__arc--red, .cst-splash__arc--gold, .cst-splash__bar span, .cst-splash__dots i, .cst-topbar span { animation: none !important; }
-    .cst-splash__seal { animation: none; }
+    .cst-splash__arc, .cst-splash__dash, .cst-splash__orbit, .cst-splash__disc, .cst-splash__glow,
+    .cst-splash__bar span, .cst-splash__stripe, .cst-topbar span { animation: none !important; }
+    .cst-splash__msg span { animation: none; }
+    .cst-splash__msg span:first-child { opacity: 1; }
     .cst-splash__bar span { width: 100%; }
     .cst-topbar span { width: 60%; }
 }
