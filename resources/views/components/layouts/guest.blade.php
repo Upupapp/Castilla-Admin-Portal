@@ -1,4 +1,4 @@
-@props(['title' => 'Welcome', 'image' => 'castilla-town-hall.jpg', 'fullscreen' => false, 'langSwitch' => true])
+@props(['title' => 'Welcome', 'image' => 'castilla-town-hall.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -50,10 +50,13 @@
             </div>
         </div>
 
-        {{-- The form sits directly on the white right-hand panel (no card); on a phone it fills the screen. --}}
-        {{-- With the language switch, the top padding clears it (top-4/6 + its 44px height) so the form never slides under it. --}}
-        <div class="relative flex-1 flex items-center justify-center px-6 py-10 sm:px-12 lg:px-16 {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} bg-white {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
-            <div class="absolute inset-x-0 top-0 h-1.5 seal-stripe lg:hidden" aria-hidden="true"></div>
+        {{-- bare (sign-in): the content sits directly on a white panel that fills the space; on a phone it is the whole screen.
+             Otherwise (/verify, not found): a white card over the neutral canvas. --}}
+        {{-- With the language switch, the top padding clears it (top-4/6 + its 44px height) so the content never slides under it. --}}
+        <div class="relative flex-1 flex items-center justify-center {{ $bare ? 'px-6 py-16 sm:px-12 lg:px-16 bg-white' : 'p-5 sm:p-8 canvas-washed' }} {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
+            @if ($bare)
+                <div class="absolute inset-x-0 top-0 h-1.5 seal-stripe lg:hidden" aria-hidden="true"></div>
+            @endif
 
             @if ($langSwitch)
                 {{-- Choose the language before signing in (live test 2026-10-07,
@@ -65,9 +68,12 @@
                         :class="$store.lang.current === 'en' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'text-ink-muted hover:text-ink'" class="px-3.5 py-2 rounded-xl transition-all duration-200">English</button>
                 </div>
             @endif
-            <main id="main-content" tabindex="-1" class="focus:outline-none w-full max-w-[440px] animate-fade-up {{ $fullscreen ? 'max-h-full overflow-y-auto scrollbar-thin' : '' }}">
+            <main id="main-content" tabindex="-1" class="focus:outline-none w-full animate-fade-up {{ $bare ? 'max-w-[400px]' : 'max-w-md surface-glass rounded-[16px] shadow-[0_18px_50px_-20px_rgb(20_20_40/.25)] p-7 sm:p-9' }} {{ $fullscreen ? 'max-h-full overflow-y-auto scrollbar-thin' : '' }}">
                 {{ $slot }}
             </main>
+            @isset($footer)
+                <div class="absolute inset-x-0 bottom-0 px-6 sm:px-12 lg:px-16 py-5 text-[12px] text-ink-muted">{{ $footer }}</div>
+            @endisset
         </div>
     </div>
 
