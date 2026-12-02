@@ -33,7 +33,7 @@
 @endphp
 
 {{-- Castilla design (2026-12-02): a white bar across the top of the page
-     with a hairline under it: the page title (no subtitle) on the left, the clock, search,
+     with a hairline under it: the page title (no subtitle) on the left, search,
      Scan ID, the bell and the account on the right.
      z-30, not z-20 (manual test 2026-11-06): a page card lifted to z-20 for
      its pop-over (Sakuna Reports' date range) painted over the account and
@@ -42,8 +42,8 @@
      the API's change counters every second (resources/js/app.js). --}}
 <header
     class="relative z-30 flex items-center gap-4 flex-wrap px-4 sm:px-6 lg:px-8 py-3 min-h-[68px] bg-white border-b border-line shrink-0"
-    x-data="{ time: '' }"
-    x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000); $store.adminNotifications.load(); $store.adminNotifications.poll(); $store.live.start()"
+    x-data
+    x-init="$store.adminNotifications.load(); $store.adminNotifications.poll(); $store.live.start()"
 >
     <div class="flex-1 basis-44 flex items-center gap-3 min-w-0">
         <button aria-label="Open menu" @click="mobileOpen = true" class="lg:hidden w-10 h-10 rounded-[10px] border border-line bg-white grid place-items-center text-ink-body hover:bg-well shrink-0">
@@ -57,11 +57,7 @@
     </div>
 
     <div class="ml-auto flex items-center gap-2.5">
-        <div class="hidden xl:flex items-center gap-2 h-10 px-3.5 rounded-[10px] bg-well border border-line text-[13px] font-semibold text-ink-body tabular-nums whitespace-nowrap">
-            <i data-lucide="clock-3" class="w-4 h-4 text-brand-600" aria-hidden="true"></i>
-            <span x-text="time"></span>
-        </div>
-
+        {{-- No clock here (owner, 2026-12-03). --}}
         {{-- A placeholder that fits the box (UI sweep 2026-11-18): the box leaves
              about 165px for text beside its icon and the "/" chip, and "Search
              residents, requests, barangays..." read "Search residents, reques" on

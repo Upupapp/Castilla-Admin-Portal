@@ -13,7 +13,7 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-200"><span x-text="$store.lang.current === 'en' ? 'Skip to content' : 'Lumaktaw sa nilalaman'">Lumaktaw sa nilalaman</span></a>
     {{-- Hidden here; the sign-in raises it on success, before the dashboard loads. --}}
     <x-ui.loading-screen idle message="Signing you in" />
-    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex" x-data="{ time: '' }" x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000)">
+    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
         {{-- Castilla design (2026-12-02; photo 2026-12-03): the front of the town
              hall by day, kept clear in the middle so its sign reads; a dark shade
              at the top behind the seal and name, a deep red one at the bottom
@@ -37,7 +37,6 @@
                             <p class="text-[13px] text-white/70">Province of Sorsogon</p>
                         </div>
                     </div>
-                    <div class="hidden xl:flex items-center gap-1.5 text-[12px] font-semibold text-white/70 tabular-nums rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="clock-3" class="w-3.5 h-3.5"></i><span x-text="time"></span></div>
                 </div>
 
                 {{-- The tagline and chips sit together at the bottom, so the town
