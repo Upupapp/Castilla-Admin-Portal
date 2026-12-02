@@ -2291,6 +2291,27 @@ on('post', '/admin/resident-imports/:ref/undo', ({ params, body }) => {
 
 /* ------------------------------------------------------- people search */
 
+/** The registry's own record of a person, for another module filing on their
+ *  behalf (Apply for New Tulong): the resident by reference, or the citizen
+ *  account by number. Null when the registry does not hold them. */
+export function registryPerson(individualRef, accountNo) {
+    const a = accountNo ? accountsAll().find((x) => x.account_no === accountNo) || null : null;
+    const ref = individualRef || a?.resident_ref || null;
+    const p = ref ? findResident(ref, true) || null : null;
+    if (!p && !a) return null;
+    return {
+        name: p ? p.name || fullName(p) : a.name,
+        sex: p?.sex || a?.sex || null,
+        birthdate: p?.dob || a?.birthdate || null,
+        barangay: p?.barangay || a?.barangay || null,
+        purok: p?.sitio || null,
+        mobile: p?.contact || a?.mobile || null,
+        last_name: p?.last_name || a?.last_name || '',
+        resident_ref: p?.ref || null,
+        account_no: a?.account_no || null,
+    };
+}
+
 on('get', '/admin/people/search', ({ query }) => {
     const q = String(query.q || '').trim().toLowerCase();
     if (q.length < 2) invalid({ q: ['Type at least 2 characters.'] });

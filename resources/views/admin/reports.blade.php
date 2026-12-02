@@ -2,7 +2,7 @@
     $tab = $tab ?? 'reports';
 @endphp
 
-<x-layouts.admin title="Reports & Analytics" subtitle="Generate reports and explore municipal service insights." active="reports">
+<x-layouts.admin title="Reports & Analytics" active="reports">
     <div
         x-data="{
             tab: '{{ $tab }}',

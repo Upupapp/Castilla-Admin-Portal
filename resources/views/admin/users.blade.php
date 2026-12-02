@@ -46,7 +46,7 @@
     ];
 @endphp
 
-<x-layouts.admin title="User Management" subtitle="Manage LGU personnel accounts, roles, and access." active="users">
+<x-layouts.admin title="User Management" active="users">
     <div
         x-data="{
             tab: @js($tab),

@@ -8,7 +8,7 @@
      Barangays) moved to Settings > Direktoryo (owner, 2026-10-21), and
      residents' Feedback to Settings > Feedback (owner, 2026-11-18: "this is
      not really in the balita part"); their old addresses open them there. --}}
-<x-layouts.admin title="Balita" subtitle="Announcements, banners and occasions, and events." active="communications">
+<x-layouts.admin title="Balita" active="communications">
     <div
         x-data="{
             tab: '{{ $tab }}',

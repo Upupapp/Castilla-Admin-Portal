@@ -23,7 +23,8 @@ class FullWidthPagesTest extends TestCase
     {
         $dash = $this->source('resources/views/admin/dashboard.blade.php');
         $cond = "\$store.session.can('constituents') || \$store.session.can('dokyu') || \$store.session.can('tulong')";
-        $this->assertStringContainsString('<p class="text-[14.5px] text-ink-body" x-show="'.$cond.'">Live counts, updated as they change.</p>', $dash);
+        // No sub line over the counts at all since 2026-12-02 (owner: no sub texts under titles).
+        $this->assertStringNotContainsString('Live counts, updated as they change.', $dash);
         $this->assertStringContainsString('<div x-show="'.$cond.'" class="grid gap-4 grid-cols-2', $dash);
         // The requests row only with Dokyu or Tulong (18 Nov: a residents-only
         // account read "No open requests" forever beside one stretched tile).

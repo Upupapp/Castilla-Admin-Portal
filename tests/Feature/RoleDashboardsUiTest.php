@@ -123,7 +123,9 @@ class RoleDashboardsUiTest extends TestCase
         $page = $this->source('resources/views/admin/dashboard.blade.php');
         $bar = $this->source('resources/views/components/admin/dashboards/toolbar.blade.php');
 
-        $this->assertStringContainsString('<x-ui.button :href="route(\'admin.reports\')" icon="download" x-show="$store.session.can(\'reports\')" class="ml-auto">Export Report</x-ui.button>', $page);
+        // At the end of the tab row (2026-12-02), and on its own row for a dashboard without tabs.
+        $this->assertStringContainsString('<x-ui.button :href="route(\'admin.reports\')" icon="download" x-show="view === \'overview\' && $store.session.can(\'reports\')" class="ml-auto">Export Report</x-ui.button>', $page);
+        $this->assertStringContainsString('<x-ui.button :href="route(\'admin.reports\')" icon="download" x-show="$store.session.can(\'reports\')">Export Report</x-ui.button>', $page);
         $this->assertStringNotContainsString('>Export report<', $page);
         $this->assertSame(2, substr_count($bar, 'x-show="$store.session.can(\'reports\')" x-cloak>Export Report</x-ui.button>'));
         $this->assertStringContainsString('x-show="!$store.session.can(\'reports\') && $store.session.canPerm(\'sakuna_reports\', \'view\')" x-cloak>Open Sakuna Reports</x-ui.button>', $bar);
@@ -222,11 +224,11 @@ class RoleDashboardsUiTest extends TestCase
     {
         $app = $this->source('resources/js/app.js');
         $this->assertStringContainsString("if (this.deptRestricted() && a.dept) return officeShort(a.dept) + ' · all barangays';", $app);
-        foreach (['resources/views/components/admin/sidebar.blade.php', 'resources/views/components/admin/topbar.blade.php'] as $path) {
-            $view = $this->source($path);
-            $this->assertStringContainsString('<span x-text="$store.session.scopePill()"></span>', $view, $path);
-            $this->assertStringNotContainsString("? 'Municipality-wide' : 'Brgy. '", $view, $path);
-        }
+        // The scope shows in the top bar's account menu; the sidebar has no account card (2026-12-02).
+        $view = $this->source('resources/views/components/admin/topbar.blade.php');
+        $this->assertStringContainsString('<span x-text="$store.session.scopePill()"></span>', $view);
+        $this->assertStringNotContainsString("? 'Municipality-wide' : 'Brgy. '", $view);
+        $this->assertStringNotContainsString('scopePill()', $this->source('resources/views/components/admin/sidebar.blade.php'));
     }
 
     /** The inbox's links name a status, mine, a tab or a rung; the lists they open read them. */

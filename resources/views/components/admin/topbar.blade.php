@@ -1,4 +1,4 @@
-@props(['title' => 'Dashboard', 'subtitle' => null])
+@props(['title' => 'Dashboard'])
 
 @php
     // The top bar's search (x-ui.global-search): the pages this account holds
@@ -33,7 +33,7 @@
 @endphp
 
 {{-- Castilla design (2026-12-02): a white bar across the top of the page
-     with a hairline under it: the page title on the left, the clock, search,
+     with a hairline under it: the page title (no subtitle) on the left, the clock, search,
      Scan ID, the bell and the account on the right.
      z-30, not z-20 (manual test 2026-11-06): a page card lifted to z-20 for
      its pop-over (Sakuna Reports' date range) painted over the account and
@@ -41,7 +41,7 @@
      Live updates (2026-11-15) start here, beside the bell: $store.live reads
      the API's change counters every second (resources/js/app.js). --}}
 <header
-    class="relative z-30 flex items-center gap-4 flex-wrap px-4 sm:px-6 lg:px-8 py-3 min-h-[72px] bg-white border-b border-line shrink-0"
+    class="relative z-30 flex items-center gap-4 flex-wrap px-4 sm:px-6 lg:px-8 py-3 min-h-[68px] bg-white border-b border-line shrink-0"
     x-data="{ time: '' }"
     x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000); $store.adminNotifications.load(); $store.adminNotifications.poll(); $store.live.start()"
 >
@@ -51,12 +51,8 @@
         </button>
         <div class="min-w-0">
             {{-- data-page-*: a page with tabs may retitle itself (Balita's Feedback tab did, 2026-10-15, until Feedback moved to Settings, 2026-11-18). --}}
-            <h1 data-page-title class="text-[20px] lg:text-[22px] font-extrabold tracking-[-.015em] leading-tight text-ink truncate">{{ $title }}</h1>
-            @if($subtitle)
-                {{-- Two lines rather than cut off (2026-11-17: beside the clock, search and
-                     profile, most subtitles lost their end, e.g. "the bara..."). --}}
-                <p data-page-subtitle class="text-[13px] leading-snug text-ink-muted line-clamp-2 mt-0.5">{{ $subtitle }}</p>
-            @endif
+            {{-- The title alone, no line under it (owner, 2026-12-02). --}}
+            <h1 data-page-title class="text-[20px] lg:text-[24px] font-extrabold tracking-[-.02em] leading-none text-ink truncate">{{ $title }}</h1>
         </div>
     </div>
 

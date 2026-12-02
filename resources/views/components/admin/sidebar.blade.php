@@ -81,21 +81,9 @@
              account menu at the top right. --}}
     </nav>
 
-    <div class="px-3 pt-3 pb-4 border-t border-line shrink-0 space-y-2">
-        {{-- The signed-in account and its access scope. --}}
-        <div x-show="$store.session.account && !collapsed" x-cloak class="sidebar-well rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-full clay-blue grid place-items-center text-[12.5px] font-extrabold shrink-0" x-text="$store.session.initials()"></span>
-            <div class="min-w-0">
-                <p class="text-[13px] font-bold text-ink truncate" x-text="$store.session.account?.name"></p>
-                <span
-                    class="inline-flex items-center gap-1 text-[10.5px] font-bold rounded-full px-2 py-[2px] mt-0.5 max-w-full"
-                    :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
-                >
-                    <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5 shrink-0"></i>
-                    <span x-text="$store.session.scopePill()"></span>
-                </span>
-            </div>
-        </div>
+    <div class="px-3 py-3 border-t border-line shrink-0 hidden lg:block">
+        {{-- No account card here (owner, 2026-12-02): the name, role and scope are
+             in the top bar's account menu. --}}
         <button
             @click="collapsed = !collapsed"
             class="w-full h-10 hidden lg:flex items-center justify-center gap-2 rounded-[10px] text-[13px] font-semibold text-ink-muted hover:text-ink hover:bg-well transition-colors"

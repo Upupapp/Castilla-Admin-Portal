@@ -62,7 +62,7 @@
     $tulongTypesByName = collect(config('castilla_tulong_types.types'))->keyBy('name');
 @endphp
 
-<x-layouts.admin title="Tulong" subtitle="Review and manage citizen assistance requests." active="assistance-requests">
+<x-layouts.admin title="Tulong" active="assistance-requests">
     {{-- A case filed in Apply for New Tulong arrives by a window event: called
          through the Apply window's own scope, openRequest()'s `this.open = true`
          landed on that window's open setter and reopened it (2026-10-29). --}}

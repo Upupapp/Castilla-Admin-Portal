@@ -1,4 +1,4 @@
-<x-layouts.admin title="Internal Forms" subtitle="Staff self-service forms: HR, General Services, Social Welfare and Agriculture." active="internal-forms">
+<x-layouts.admin title="Internal Forms" active="internal-forms">
     <div
         x-data="{
             officeKey: null,

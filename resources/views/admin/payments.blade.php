@@ -1,4 +1,4 @@
-<x-layouts.admin title="Payments" subtitle="Track Dokyu and Tulong invoices, methods, and issued receipts." active="payments">
+<x-layouts.admin title="Payments" active="payments">
     <div
         x-data="{
             // Opens on what the cashier has to act on (live test 2026-10-07, BUG-3).

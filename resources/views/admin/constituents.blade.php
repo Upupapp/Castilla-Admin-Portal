@@ -7,7 +7,7 @@
     $view = $view ?? 'individuals';
 @endphp
 
-<x-layouts.admin title="Constituents" subtitle="LGU constituent registry — residents, families, households." active="constituents">
+<x-layouts.admin title="Constituents" active="constituents">
 {{-- The notes inside this x-data are Blade comments, not JS // comments: a JS
      comment ships in every Constituents page, and that kept the page over its
      120 KB gz budget (gate.sh, 2026-11-18). Write new ones the same way. --}}
@@ -1055,12 +1055,8 @@
             <p class="text-xs text-purple-700">Barangay-scoped access — data outside <strong x-text="'Brgy. '+$store.session.account?.scope"></strong> is hidden.</p>
         </div>
 
-        {{-- Page header --}}
-        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
-            <div>
-                <h2 class="text-lg font-bold text-ink">Constituent Registry</h2>
-                <p class="text-xs text-ink-muted mt-0.5">Municipality of Castilla · 34 barangays · <span x-text="isMunicipalScope?'Municipality-wide view':'Brgy. '+$store.session.account?.scope+' view'"></span></p>
-            </div>
+        {{-- Page actions. No heading or sub line under the screen title (owner, 2026-12-02). --}}
+        <div class="flex flex-wrap items-start justify-end gap-3 mb-5">
             <div class="flex items-center gap-2 relative" x-show="can('const_resident','create') || can('const_family','create') || can('const_household','create')">
                 <button @click="showAddMenu=!showAddMenu" @click.outside="showAddMenu=false"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold clay-blue hover:brightness-95 transition-all">

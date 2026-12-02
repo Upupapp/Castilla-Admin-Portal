@@ -25,7 +25,7 @@
     $barangayOptions = config('castilla.barangays');
 @endphp
 
-<x-layouts.admin title="Papeles" subtitle="Citizen document repository — browse by barangay, then by resident." active="papeles">
+<x-layouts.admin title="Papeles" active="papeles">
 
     <div x-show="!$store.session.can('papeles')" x-cloak>
         <x-admin.access-restricted module="Papeles (Document Repository)" icon="folder-open" />

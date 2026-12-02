@@ -225,6 +225,12 @@ export async function handle(config) {
 
     let result;
     try {
+        // Like the real server: staff endpoints need the token sign-in gave.
+        // Without one (signed out, or never signed in) they answer 401, and
+        // the app sends the person to the sign-in page (api:unauthorized).
+        const auth = config.headers?.Authorization || config.headers?.get?.('Authorization');
+        const staffOnly = path.startsWith('/admin/') || (path.startsWith('/auth/') && !path.startsWith('/auth/personnel/login'));
+        if (staffOnly && !auth) fail(401, 'Please sign in to continue.');
         const route = routes.find((r) => r.method === method && r.re.test(path));
         if (route) {
             const match = path.match(route.re);

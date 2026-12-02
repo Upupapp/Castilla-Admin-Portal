@@ -92,7 +92,7 @@
     $dokyuTemplates = $__fixtures['dokyuTemplates'];
 @endphp
 
-<x-layouts.admin title="Dokyu" subtitle="Track and process citizen document requests." active="document-requests">
+<x-layouts.admin title="Dokyu" active="document-requests">
     <div
         x-data="{
             view: 'requests',

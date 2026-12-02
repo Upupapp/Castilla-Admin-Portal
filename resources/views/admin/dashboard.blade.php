@@ -1,4 +1,4 @@
-<x-layouts.admin title="Dashboard" subtitle="Requests, residents and alerts in your scope." active="dashboard">
+<x-layouts.admin title="Dashboard" active="dashboard">
     {{-- Tabs (owner, 2026-10-14): the overview, the office dashboards and the
          barangay dashboards, on this one page rather than new sidebar entries.
          One dashboard per role (owner, 18 Nov): the server lists the views an
@@ -186,11 +186,13 @@
                     <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
                 </template>
             </div>
+            <x-ui.button :href="route('admin.reports')" icon="download" x-show="view === 'overview' && $store.session.can('reports')" class="ml-auto">Export Report</x-ui.button>
         </div>
 
-        <div x-show="subjectsReady && view === 'overview'" x-cloak class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-[14.5px] text-ink-body" x-show="$store.session.can('constituents') || $store.session.can('dokyu') || $store.session.can('tulong')">Live counts, updated as they change.</p>
-            <x-ui.button :href="route('admin.reports')" icon="download" x-show="$store.session.can('reports')" class="ml-auto">Export Report</x-ui.button>
+        {{-- No sub line (owner, 2026-12-02): Export Report sits at the end of the
+             tab row; this row only carries it for a dashboard without tabs. --}}
+        <div x-show="subjectsReady && view === 'overview' && !showTabs" x-cloak class="flex flex-wrap items-center justify-end gap-3">
+            <x-ui.button :href="route('admin.reports')" icon="download" x-show="$store.session.can('reports')">Export Report</x-ui.button>
         </div>
 
         <!-- Skeleton state -->

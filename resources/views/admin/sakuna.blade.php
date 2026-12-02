@@ -64,7 +64,6 @@
 
 <x-layouts.admin
     title="Sakuna"
-    subtitle="Disaster risk, response and relief."
     active="sakuna"
 >
 

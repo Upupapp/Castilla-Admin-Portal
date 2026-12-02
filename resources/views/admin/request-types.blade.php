@@ -35,7 +35,6 @@
 
 <x-layouts.admin
     :title="$isDokyu ? 'Dokyu' : 'Tulong'"
-    :subtitle="$isDokyu ? 'Document types: what residents can request, its fee, documents, steps and form.' : 'Tulong types: the assistance residents can apply for, its documents, steps and form.'"
     :active="$isDokyu ? 'document-requests' : 'assistance-requests'"
 >
     <div class="animate-fade-up">

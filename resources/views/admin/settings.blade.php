@@ -49,7 +49,7 @@
     ];
 @endphp
 
-<x-layouts.admin title="Settings" subtitle="Platform preferences and configuration." active="settings">
+<x-layouts.admin title="Settings" active="settings">
     <div
         x-data="{
             tab: @js($tab),

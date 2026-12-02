@@ -8,6 +8,7 @@
 // Everything is fictional and seeded deterministically; a move made on one
 // page is kept in this browser (see ../core.js).
 import { on, collection, persist, page, one, fail, rng, pick, int, daysAgo, person, BARANGAYS, fixtures } from '../core';
+import { registryPerson } from './constituents';
 
 /* ================================================================ helpers */
 
@@ -812,8 +813,11 @@ function personFrom(body) {
     }
     const key = p.individual_ref || p.account_no;
     if (!key) fail(422, 'Find the person, or choose "Not in the list".', { person: ['Required.'] });
-    // The registry is another module's: a person the demo does not hold is
-    // given a stable fictional identity from the reference.
+    // The person picked in the search, as the registry holds them. Only a
+    // reference the registry does not know (an old case's) falls back to that
+    // case, or else to a stable fictional identity from the reference.
+    const reg = registryPerson(p.individual_ref, p.account_no);
+    if (reg) return { ...reg, barangay: reg.barangay || pick(rng(hash(key)), BARANGAYS), resident_ref: p.individual_ref || reg.resident_ref, account_no: p.account_no || reg.account_no };
     const known = cases().find((c) => c.resident_ref === key || c.account_no === key);
     const g = known ? { name: known.applicant, sex: known.sex, birthdate: known.applicant_birth_date, barangay: known.barangay, purok: known.purok, mobile: known.mobile, last_name: known.last_name } : person(rng(hash(key)));
     return { ...g, birthdate: g.birthdate, resident_ref: p.individual_ref || known?.resident_ref || null, account_no: p.account_no || known?.account_no || null };

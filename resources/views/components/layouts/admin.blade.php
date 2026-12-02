@@ -1,4 +1,4 @@
-@props(['title' => 'Dashboard', 'subtitle' => null, 'active' => 'dashboard'])
+@props(['title' => 'Dashboard', 'active' => 'dashboard'])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -21,7 +21,7 @@
         <x-admin.my-profile />
 
         <div class="flex-1 flex flex-col min-w-0">
-            <x-admin.topbar :title="$title" :subtitle="$subtitle" />
+            <x-admin.topbar :title="$title" />
 
             <main id="main-content" tabindex="-1" class="focus:outline-none flex-1 overflow-y-auto scrollbar-thin px-4 pt-5 pb-8 sm:px-6 lg:px-8 lg:pt-6 lg:pb-10">
                 {{-- TAB 08: no session -> the portal shows nothing but a way in.

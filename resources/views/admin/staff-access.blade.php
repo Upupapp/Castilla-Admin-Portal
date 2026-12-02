@@ -28,7 +28,6 @@
 
 <x-layouts.admin
     :title="$isDokyu ? 'Dokyu' : 'Tulong'"
-    subtitle="Staff access: what the office's Department Staff may do on its requests."
     :active="$isDokyu ? 'document-requests' : 'assistance-requests'"
 >
     <div class="animate-fade-up">
