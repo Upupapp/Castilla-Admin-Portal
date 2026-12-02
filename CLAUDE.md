@@ -1,11 +1,38 @@
 # Castilla Admin Portal — Project Constitution
 
-This repository is the **Administrative Portal only**, duplicated on 2026-12-02
-from `Upupapp/Esperanza-Web-Platform-frontend-` (commit 43c8132) as the
-starting point for the Castilla LGU portal. Every admin screen, component and
-flow is Esperanza's, unchanged. Branding, place names and sample data are still
-**Esperanza, Masbate** (20 barangays, `config/esperanza.php`): rebranding to
-Castilla is a separate, deliberate step, not a defect to fix piecemeal.
+This repository is the **Administrative Portal only** for the Municipality of
+Castilla, Sorsogon. Its screens, flows and components were duplicated on
+2026-12-02 from the Esperanza portal (`Upupapp/Esperanza-Web-Platform-frontend-`,
+commit 43c8132) and then redesigned for Castilla the same day: the same flows,
+KPI cards and chart types, with Castilla's own look, seal and data (34
+barangays, `config/castilla.php`). Nothing should read as Esperanza; a leftover
+Esperanza name, place or colour is a defect.
+
+## Visual identity (Castilla)
+
+Taken from the Castilla seal and the eBPCO portal (`Upupapp/eBPCO-Web`):
+
+- **Brand red** `--color-brand-600` `#c81e2c` (700 `#a5182a`, 50 `#fdf4f4`)
+  for primary buttons, active navigation, links and the hero banner.
+- **Seal gold** `--color-gold-500` `#f5b301` for accents (the hero's rule, the
+  scope pill, eyebrow text on dark).
+- **Charcoal** `--color-navy-*` (now neutral, 900 `#1f2430`) and neutral greys
+  for ink, lines and surfaces; the page canvas is `#f4f5f7`.
+- The **seal stripe** (red, gold, blue: `.seal-stripe`) tops the sidebar and the
+  sign-in panel.
+- **Gothic A1** (bundled in `resources/fonts/gothic-a1/`, no Google Fonts) for
+  all text.
+- Flat white surfaces with a 1px `--color-line` border (`.surface-glass`),
+  radii of 10 to 16px, neutral shadows. No glass blur, no blue.
+- KPI cards (`x-ui.stat-card`) are white with a coloured icon chip and a 3px
+  tone rail along the bottom (`.kpi`, `.kpi-{tone}`).
+- Chart series use `CLAY_PALETTE` in `resources/js/app.js`, led by red, gold
+  and charcoal.
+- Seal and photos: `public/images/castilla/` (seal at 64, 128 and full size, the
+  town hall photo, the hall sketch used on the dashboard hero).
+
+Keep new screens inside this system. Settings › Branding can still swap the
+brand colour at runtime; `Castilla Red` is the default.
 
 There is **no citizen portal** and no public website in this repo. The only
 non-admin page kept is `/verify`, the public check that an issued document's
@@ -92,7 +119,7 @@ Unverified → For Validation → Partially Verified → Verified.
 
 Ruled 2026-08-30 (B-022). Axis 2 previously claimed to cover records as well as
 accounts and listed only two values, while the `verification` field in
-`config/esperanza_constituents.php` carries four:
+`config/castilla_constituents.php` carries four:
 
     Verified 36 · Partially Verified 33 · Unverified 15 · For Validation 3
 
@@ -167,7 +194,7 @@ meant to forbid a module from having its own vocabulary for its own domain —
 read that way it would make a data-quality queue illegal.
 
 The Constituents module has three, measured from
-`config/esperanza_constituents.php`. They are **closed sets too**: add a value
+`config/castilla_constituents.php`. They are **closed sets too**: add a value
 here before using it, exactly as with the axes above.
 
 | Vocabulary | Values | Used by |
@@ -234,8 +261,8 @@ folders organized, refactor rather than duplicate.
 
 ## Mock data
 
-Always realistic Philippine LGU content: Filipino names, real Esperanza,
-Masbate barangays (see `config/esperanza.php`), realistic announcements/
+Always realistic Philippine LGU content: Filipino names, real Castilla,
+Sorsogon barangays (see `config/castilla.php`), realistic announcements/
 document requests/citizen data. No Lorem Ipsum unless explicitly requested.
 
 ## Development process for every task
@@ -249,7 +276,9 @@ document requests/citizen data. No Lorem Ipsum unless explicitly requested.
 7. Keep visual consistency with what's already built.
 8. Keep it structured so backend integration later is straightforward.
 
-Never redesign existing patterns unless the user explicitly instructs it.
+Never redesign existing patterns unless the user explicitly instructs it. (The
+Castilla redesign of 2026-12-02 was such an instruction; it changed the look,
+not the flows, cards, data or chart types.)
 
 ## Output bar
 
@@ -270,20 +299,20 @@ provisioned internally; there is no registration.
 ## Language
 
 The Administrative Portal is English-only (owner decision, inherited from
-Esperanza). Do not add a language toggle to the admin topbar.
+the Esperanza portal). Do not add a language toggle to the admin topbar.
 
 
 ## Demo mode
 
 - `resources/js/api/client.js` swaps axios's adapter for
   `resources/js/api/demo/index.js` when `VITE_DEMO_MODE=true`.
-- `resources/js/api/demo/fixtures.json` is generated from `config/esperanza*.php`
+- `resources/js/api/demo/fixtures.json` is generated from `config/castilla*.php`
   and `resources/data/admin/*.php`: after editing those, run
   `php scripts/demo-fixtures.php`, then `npm run build`.
 - An API path the demo does not model answers a GET with an empty list and logs
   `[demo api] not modelled` at console.debug (Verbose) level. A new screen that
   reads a new endpoint needs a handler in the matching `modules/*.js`.
-- `config/esperanza.php` carries a demo profile (officials, hotlines, offices,
+- `config/castilla.php` carries a demo profile (officials, hotlines, offices,
   barangay populations and approximate map points). These are sample values.
 
 ## Deploying

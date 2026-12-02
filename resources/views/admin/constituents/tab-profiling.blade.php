@@ -121,7 +121,7 @@
             <div>
                 <h3 class="text-lg font-extrabold text-ink">Barangay-Level Coverage</h3>
                 <p class="text-xs text-ink-muted mt-0.5">
-                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Esperanza' : 'Brgy. ' + $store.session.account?.scope"></span>
+                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Castilla' : 'Brgy. ' + $store.session.account?.scope"></span>
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -246,7 +246,7 @@
         {{-- Table footer --}}
         <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-brand-600/10 bg-well/50">
             <p class="text-xs text-ink-muted">
-                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; Municipality of Esperanza, Masbate
+                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; Municipality of Castilla, Sorsogon
             </p>
         </div>
     </x-ui.card>

@@ -27,7 +27,7 @@
     class="doc-template-artwork"
     alt=""
     aria-hidden="true"
-    x-show="({!! $background !!}).decorative === 'labangtaytay'"
+    x-show="({!! $background !!}).decorative === 'cogon'"
     x-cloak
-    src="{{ asset('images/esperanza/templates/barangay-labangtaytay-artwork.svg') }}"
+    src="{{ asset('images/castilla/templates/barangay-cogon-artwork.svg') }}"
 >

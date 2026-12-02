@@ -34,7 +34,7 @@
     // See barangay-certificate-preview.blade.php's own header comment on
     // this exact prop — same {src, opacity, size, position, paperColor,
     // decorative} shape, same default, same reasoning.
-    'background' => "{ src: '" . asset('images/esperanza/esperanza-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
+    'background' => "{ src: '" . asset('images/castilla/castilla-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
 ])
 
 {{-- A4 page proportions (210mm × 297mm) — see barangay-certificate-preview.blade.php's
@@ -69,11 +69,11 @@
             <div class="absolute inset-0 rounded-full bg-slate-50 border-2 border-gold-400 flex items-center justify-center text-slate-300">
                 <i data-lucide="shield" class="w-6 h-6"></i>
             </div>
-            <img src="{{ asset('images/esperanza/esperanza-seal.png') }}" data-default-src="{{ asset('images/esperanza/esperanza-seal.png') }}" alt="Municipality of Esperanza Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--left absolute inset-0 w-full h-full rounded-full object-cover border-2 border-gold-400">
+            <img src="{{ asset('images/castilla/castilla-seal.png') }}" data-default-src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Municipality of Castilla Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--left absolute inset-0 w-full h-full rounded-full object-cover border-2 border-gold-400">
         </div>
         <div class="min-w-0 flex-1">
-            <p class="text-[11px] text-slate-500">Republic of the Philippines · Province of Masbate</p>
-            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Municipality of Esperanza</p>
+            <p class="text-[11px] text-slate-500">Republic of the Philippines · Province of Sorsogon</p>
+            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Municipality of Castilla</p>
             <p class="text-sm font-bold text-navy-900" x-text="{{ $office }}"></p>
         </div>
         <div class="text-right shrink-0">
@@ -491,7 +491,7 @@
         <!-- Delayed Registration: sworn-affidavit format, matching the real "Affidavit for Delayed Registration" -->
         <template x-if="{{ $docKey }} === 'mcro_delayed_registration'">
             <div class="space-y-3">
-                <p class="text-xs text-slate-500">Republic of the Philippines · Municipality of Esperanza</p>
+                <p class="text-xs text-slate-500">Republic of the Philippines · Municipality of Castilla</p>
                 <p class="leading-relaxed">
                     That I am the applicant for the delayed registration of
                     <x-citizen.doc-field :bind="$bind" field="registration_type" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> of
@@ -509,10 +509,10 @@
                     <p class="leading-relaxed">
                         We, <x-citizen.doc-field :bind="$bind" field="disinterested_person_1" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
                         and <x-citizen.doc-field :bind="$bind" field="disinterested_person_2" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
-                        residents of <x-citizen.doc-field :bind="$bind" field="disinterested_persons_residence" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Esperanza, Masbate,
+                        residents of <x-citizen.doc-field :bind="$bind" field="disinterested_persons_residence" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Castilla, Sorsogon,
                         personally know <x-citizen.doc-field :bind="$bind" field="subject_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                         who was born on <x-citizen.doc-field :bind="$bind" field="subject_date_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
-                        at <x-citizen.doc-field :bind="$bind" field="subject_place_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Esperanza, Masbate,
+                        at <x-citizen.doc-field :bind="$bind" field="subject_place_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Castilla, Sorsogon,
                         to parents <x-citizen.doc-field :bind="$bind" field="subject_father_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
                         and <x-citizen.doc-field :bind="$bind" field="subject_mother_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                         who were <x-citizen.doc-field :bind="$bind" field="parents_marital_status" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />.
@@ -701,7 +701,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age,
                     <x-citizen.doc-field :bind="$bind" field="civil_status" fallback="___" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                     <x-citizen.doc-field :bind="$bind" field="citizenship" fallback="Filipino" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> citizen, is a bonafide resident of
-                    <x-citizen.doc-field :bind="$bind" field="address" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Municipality of Esperanza, Province of Masbate,
+                    <x-citizen.doc-field :bind="$bind" field="address" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Municipality of Castilla, Province of Sorsogon,
                     for <x-citizen.doc-field :bind="$bind" field="years_of_residency" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years.
                 </p>
                 <p>This certification is being issued upon request of the above-named person for <x-citizen.doc-field :bind="$bind" field="purpose" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> purposes.</p>
@@ -867,7 +867,7 @@
              Placeholders/Dokyu/CPDO-Application-for-Locational-Clearance.pdf —
              that file is itself another LGU's (Naga City CPDO) own branded
              form, so only its FIELD STRUCTURE is reused here; the letterhead
-             above is always Esperanza's own MPDO, never Naga's. -->
+             above is always Castilla's own MPDO, never Naga's. -->
         <template x-if="{{ $docKey }} === 'locational_clearance'">
             <div class="space-y-3">
                 <div class="border border-slate-300 rounded-sm overflow-hidden">

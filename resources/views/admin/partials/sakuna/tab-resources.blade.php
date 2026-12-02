@@ -115,11 +115,11 @@
             <tbody>
                 <template x-for="r in filteredResources" :key="r.ref">
                     <tr class="cursor-pointer group" @click="openResourceDetail(r)" tabindex="0" @keydown.enter.prevent="openResourceDetail(r)">
-                        <td><div class="sk-b group-hover:text-[#1D4ED8] transition-colors" x-text="r.name"></div><div class="sk-mono" x-text="r.ref"></div></td>
+                        <td><div class="sk-b group-hover:text-brand-700 transition-colors" x-text="r.name"></div><div class="sk-mono" x-text="r.ref"></div></td>
                         <td><span class="sk-tag" x-text="r.category"></span><div class="sk-sub" x-text="r.barangay || 'Municipal stock'"></div></td>
                         <td class="whitespace-nowrap" :aria-label="r.available + ' of ' + r.quantity + ' available, ' + r.deployed + ' deployed'">
                             <div class="tabular-nums"><span class="font-semibold text-ink" x-text="r.available"></span> <span class="sk-muted" x-text="'of ' + r.quantity + (r.unit ? ' ' + r.unit : '')"></span></div>
-                            <div class="w-24 h-[5px] rounded-full bg-[#E9EEF6] overflow-hidden mt-1" aria-hidden="true"><div class="h-full rounded-full bg-emerald-600" :style="'width:' + (r.quantity ? Math.round(r.available / r.quantity * 100) : 0) + '%'"></div></div>
+                            <div class="w-24 h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden mt-1" aria-hidden="true"><div class="h-full rounded-full bg-emerald-600" :style="'width:' + (r.quantity ? Math.round(r.available / r.quantity * 100) : 0) + '%'"></div></div>
                             <div class="sk-sub" x-show="r.deployed > 0" x-text="r.deployed + ' deployed'"></div>
                         </td>
                         <td class="whitespace-nowrap">
@@ -168,7 +168,7 @@
         aria-modal="true"
         @keydown.escape.window="showDeployModal = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-md">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div class="flex items-center gap-3">
@@ -227,7 +227,7 @@
         aria-modal="true"
         @keydown.escape.window="showResourceDetail = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div class="flex items-center gap-3">
@@ -312,7 +312,7 @@
         aria-modal="true"
         @keydown.escape.window="showCreateResource = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-xl">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <h3 class="font-semibold text-ink-body" x-text="resourceFormMode === 'create' ? 'Add resource to inventory' : 'Edit resource'"></h3>

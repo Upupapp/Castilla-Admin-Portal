@@ -9,21 +9,22 @@
 */
 @layer components {
     .sk {
-        --sk-line: #E3E8F1;
-        --sk-line-soft: #EEF2F7;
-        --sk-text: #0F172A;
-        --sk-muted: #4B5568;
-        --sk-faint: #5F6B80;
-        --sk-blue: #2563EB;
-        --sk-blue-d: #1D4ED8;
-        --sk-blue-50: #EFF4FF;
-        --sk-blue-100: #DBE6FE;
+        --sk-line: #E8E9EE;
+        --sk-line-soft: #F1F2F5;
+        --sk-text: #1F2430;
+        --sk-muted: #4F5462;
+        --sk-faint: #5F6472;
+        /* The accent (named blue in the kit) is Castilla red. */
+        --sk-blue: #C81E2C;
+        --sk-blue-d: #A5182A;
+        --sk-blue-50: #FDF4F4;
+        --sk-blue-100: #FDE4E4;
         color: var(--sk-text);
     }
 
     /* buttons */
     .sk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #1E293B; font-size: 12.5px; font-weight: 500; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
-    .sk-btn:hover { background: #F4F7FC; }
+    .sk-btn:hover { background: #F6F6F8; }
     .sk-btn:disabled { opacity: .55; cursor: not-allowed; }
     .sk-btn svg, .sk-btn i { width: 14px; height: 14px; flex-shrink: 0; }
     .sk-btn-p { background: var(--sk-blue); border-color: var(--sk-blue); color: #fff; }
@@ -48,7 +49,7 @@
     .sk-btngrp > .sk-btn + .sk-btn { border-left: 0; }
     .sk-btngrp > .sk-btn:only-child { border-radius: 8px; }
     .sk-iconbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #475569; cursor: pointer; flex-shrink: 0; transition: background-color .15s, color .15s; }
-    .sk-iconbtn:hover { background: #F4F7FC; color: var(--sk-text); }
+    .sk-iconbtn:hover { background: #F6F6F8; color: var(--sk-text); }
     .sk-iconbtn svg, .sk-iconbtn i { width: 16px; height: 16px; }
     .sk-iconbtn-bare { border-color: transparent; background: transparent; }
     .sk-iconbtn-on { background: var(--sk-blue-50); border-color: var(--sk-blue-100); color: var(--sk-blue-d); }
@@ -59,14 +60,14 @@
     input.sk-sel { padding: 0 8px; }
     .sk-search { position: relative; display: flex; align-items: center; flex: 1 1 200px; min-width: 160px; max-width: 320px; }
     .sk-search > svg, .sk-search > i { position: absolute; left: 10px; width: 14px; height: 14px; color: #64748B; pointer-events: none; }
-    .sk-search input { width: 100%; height: 32px; border: 1px solid var(--sk-line); border-radius: 8px; background: #F8FAFD; padding: 0 10px 0 32px; font-size: 12.5px; color: var(--sk-text); }
+    .sk-search input { width: 100%; height: 32px; border: 1px solid var(--sk-line); border-radius: 8px; background: #FAFAFB; padding: 0 10px 0 32px; font-size: 12.5px; color: var(--sk-text); }
     .sk-search input::placeholder { color: #64748B; }
     .sk-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #1E293B; white-space: nowrap; }
     .sk-chk input { accent-color: var(--sk-blue); width: 15px; height: 15px; margin: 0; }
     .sk-clear { border: 0; background: none; font-size: 12.5px; font-weight: 600; color: var(--sk-blue-d); cursor: pointer; padding: 4px 6px; white-space: nowrap; }
     .sk-clear:hover { text-decoration: underline; }
     .sk-daterange { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--sk-line); border-radius: 8px; background: #fff; font-size: 12.5px; font-weight: 500; color: #1E293B; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .sk-daterange:hover { background: #F4F7FC; }
+    .sk-daterange:hover { background: #F6F6F8; }
     .sk-daterange svg { width: 14px; height: 14px; flex-shrink: 0; }
     .sk-popover { position: absolute; z-index: 30; width: 300px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, .16); }
 
@@ -102,7 +103,7 @@
 
     /* tables */
     .sk-tbl { width: 100%; border-collapse: collapse; }
-    .sk-tbl > thead > tr > th, .sk-th { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--sk-faint); text-align: left; padding: 8px 14px; background: #F8FAFD; border-bottom: 1px solid var(--sk-line-soft); white-space: nowrap; }
+    .sk-tbl > thead > tr > th, .sk-th { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--sk-faint); text-align: left; padding: 8px 14px; background: #FAFAFB; border-bottom: 1px solid var(--sk-line-soft); white-space: nowrap; }
     .sk-tbl > tbody > tr > td, .sk-td { font-size: 12.5px; padding: 9px 14px; border-bottom: 1px solid var(--sk-line-soft); color: #1E293B; vertical-align: middle; }
     .sk-tbl > tbody > tr:hover { background: #F8FAFE; }
     .sk-tbl > tbody > tr:last-child > td { border-bottom: 0; }
@@ -126,7 +127,7 @@
     .sk-p-blue { background: #DBEAFE; color: #1D4ED8; }
     .sk-p-green { background: #DCFCE7; color: #166534; }
     .sk-p-teal { background: #CCFBF1; color: #115E59; }
-    .sk-p-slate { background: #EEF2F7; color: #334155; }
+    .sk-p-slate { background: #F1F2F5; color: #3A3F4C; }
     .sk-p-navy { background: #E0E7FF; color: #1E3A8A; }
     .sk-tag { display: inline-flex; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 6px; background: #F1F4F9; color: #475569; white-space: nowrap; }
 
@@ -147,7 +148,7 @@
     .sk-seg { height: 28px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; font-size: 12.5px; font-weight: 500; color: var(--sk-muted); cursor: pointer; white-space: nowrap; }
     .sk-seg:hover { color: var(--sk-text); }
     .sk-seg-on { background: #fff; color: var(--sk-blue-d); font-weight: 600; box-shadow: 0 1px 3px rgb(15 23 42 / .12); }
-    .sk-segwrap { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: #E9EEF6; }
+    .sk-segwrap { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: #EEEFF3; }
 
     .sk-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--sk-blue-d); text-decoration: none; white-space: nowrap; background: none; border: 0; cursor: pointer; padding: 0; }
     .sk-link:hover { text-decoration: underline; }
@@ -175,8 +176,8 @@
        lighten and turn their name blue under the cursor, and tabs as white
        pills on a pressed track. Kept as one block so it can be tuned. */
     .sk {
-        --sk-line: rgb(29 71 214 / .10);
-        --sk-line-soft: rgb(29 71 214 / .08);
+        --sk-line: rgb(200 30 44 / .10);
+        --sk-line-soft: rgb(200 30 44 / .08);
         --sk-text: var(--color-ink);
         --sk-muted: var(--color-ink-muted);
         --sk-faint: var(--color-ink-muted);
@@ -189,7 +190,7 @@
 
     /* Surfaces: the glass the Tulong toolbar and table sit on. */
     .sk-card, .sk-stats { background: rgb(255 255 255 / .62); backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
-    .sk-popover { background: #fff; border-color: rgb(29 71 214 / .10); }
+    .sk-popover { background: #fff; border-color: rgb(200 30 44 / .10); }
     /* Glass makes each card its own layer: lift the one whose pop-over is open above the next. */
     .sk-card:has(> .sk-popover) { z-index: 20; }
     button.sk-stat { transition: background-color .16s; }
@@ -313,7 +314,7 @@
 
 /* BDRRMC forms as separate cards (owner, 2026-11-03). */
 .sk .sk-form-tile { transition: border-color .15s, box-shadow .15s; }
-.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(29 71 214 / .08); }
+.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(200 30 44 / .08); }
 
 /* Approved UI pass (owner, 2026-11-04). Stat strips share one rhythm on every tab:
    each figure 128-168px, the strip only as wide as its figures, shrinking before it wraps. */
@@ -329,8 +330,8 @@
 .sk .sk-mclose:hover { background: #F1F5F9; color: var(--sk-text); }
 .sk .sk-mclose svg, .sk .sk-mclose i { width: 18px; height: 18px; }
 /* The confirm button of a cancel or close: navy, since red is kept for Critical and the longest wait. */
-.sk .sk-btn.sk-btn-navy { background: #12203F; border-color: #12203F; color: #fff; }
-.sk .sk-btn.sk-btn-navy:hover { background: #0B1730; }
+.sk .sk-btn.sk-btn-navy { background: #2b2f3a; border-color: #2b2f3a; color: #fff; }
+.sk .sk-btn.sk-btn-navy:hover { background: #1f2430; }
 .sk .sk-btn.sk-btn-navy:disabled { opacity: .45; }
 /* Placeholders readable on white and on the pressed fields (AA, about 5:1). */
 .sk input::placeholder, .sk textarea::placeholder { color: #556074; opacity: 1; }

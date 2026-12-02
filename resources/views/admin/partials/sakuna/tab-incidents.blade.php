@@ -158,7 +158,7 @@
         class="sk-clear">Clear</button>
     <span class="sk-csub ml-auto whitespace-nowrap" x-text="filteredIncidents.length + (filteredIncidents.length === 1 ? ' incident' : ' incidents')"></span>
 </div>
-<div x-show="picked.length" x-cloak class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-[#EEF2F7] bg-brand-50/60" role="region" aria-label="Chosen incidents">
+<div x-show="picked.length" x-cloak class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-[#F1F2F5] bg-brand-50/60" role="region" aria-label="Chosen incidents">
     <template x-if="!bulkAsk">
         <div class="flex flex-wrap items-center gap-2 w-full">
             <span class="text-sm text-ink-body" x-text="picked.length + (picked.length === 1 ? ' incident chosen' : ' incidents chosen')"></span>
@@ -197,7 +197,7 @@
                     <td class="whitespace-nowrap"><span class="sk-mono" x-text="inc.ref"></span></td>
                     <td class="whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
-                            <i :data-lucide="incidentTypeIcon(inc.type)" class="w-3.5 h-3.5 text-[#1D4ED8] flex-shrink-0"></i>
+                            <i :data-lucide="incidentTypeIcon(inc.type)" class="w-3.5 h-3.5 text-brand-700 flex-shrink-0"></i>
                             <span class="sk-b" x-text="inc.type"></span>
                             <span x-show="['Citizen Portal', 'Mobile App'].includes(inc.source)" class="sk-pill sk-p-blue ml-1" style="font-weight: 500;">Resident</span>
                         </div>
@@ -267,7 +267,7 @@
     <div x-transition:enter="transition duration-[200ms] ease-emphasized"
         x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl max-h-[90vh] overflow-y-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-xl max-h-[90vh] overflow-y-auto">
 
         <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand-600/10">
             <div class="flex items-center gap-3">

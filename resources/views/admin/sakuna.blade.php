@@ -31,7 +31,7 @@
     // ── Operational Context ─────────────────────────────────────────────────
 
     // ── Barangays ────────────────────────────────────────────────────────────
-    $barangays = config('esperanza.barangays');
+    $barangays = config('castilla.barangays');
 
     // Vulnerability now loads from GET /sakuna/vulnerability -- the
     // vulnerabilityProfiles fixture key is no longer read by anything.

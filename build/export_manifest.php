@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Esperanza Web Platform — shared static-export manifest.
+ * Castilla Web Platform — shared static-export manifest.
  *
  * Required by BOTH export.php (the deploy artifact) and the drift gate in
  * tests/Feature/ExportManifestTest.php, so the exporter and the test that
@@ -10,7 +10,7 @@
  * PDFs) reach production.
  */
 
-if (!function_exists('esperanza_map_origins')) {
+if (!function_exists('castilla_map_origins')) {
     /**
      * The hosts Sakuna's maps reach (2026-10-26): the map tiles and the staff
      * address search, read from the same VITE_ settings the bundle is built
@@ -20,7 +20,7 @@ if (!function_exists('esperanza_map_origins')) {
      *
      * @return array{tiles: ?string, geocoder: ?string}
      */
-    function esperanza_map_origins(): array
+    function castilla_map_origins(): array
     {
         $setting = function (string $key, string $default): string {
             $value = getenv($key);
@@ -39,7 +39,7 @@ if (!function_exists('esperanza_map_origins')) {
     }
 }
 
-if (!function_exists('esperanza_response_headers')) {
+if (!function_exists('castilla_response_headers')) {
     /**
      * Netlify `_headers` for the exported site (live test 2026-10-07):
      * PR-1, the site sent HSTS only (no CSP, no frame-ancestors, no nosniff,
@@ -50,9 +50,9 @@ if (!function_exists('esperanza_response_headers')) {
      * search in connect-src, and the page's own location (geolocation=self)
      * so a resident can pin an emergency from their phone.
      */
-    function esperanza_response_headers(string $apiOrigin, ?array $map = null): string
+    function castilla_response_headers(string $apiOrigin, ?array $map = null): string
     {
-        $map ??= esperanza_map_origins();
+        $map ??= castilla_map_origins();
         $tiles = $map['tiles'] ? ' '.$map['tiles'] : '';
         $geocoder = $map['geocoder'] ? ' '.$map['geocoder'] : '';
         $csp = implode('; ', [
@@ -92,11 +92,11 @@ if (!function_exists('esperanza_response_headers')) {
     }
 }
 
-if (!function_exists('esperanza_export_skip_uris')) {
+if (!function_exists('castilla_export_skip_uris')) {
     /**
      * URIs the router exposes that are not pages and must not be exported.
      */
-    function esperanza_export_skip_uris(): array
+    function castilla_export_skip_uris(): array
     {
         return [
             'up',
@@ -112,7 +112,7 @@ if (!function_exists('esperanza_export_skip_uris')) {
      * Every directory the views reference under public/ must appear here or the
      * asset 404s in production while working perfectly on `artisan serve`.
      */
-    function esperanza_export_assets(): array
+    function castilla_export_assets(): array
     {
         return [
             'public/build'     => 'dist/build',
@@ -126,9 +126,9 @@ if (!function_exists('esperanza_export_skip_uris')) {
      * Derive URI => dist-relative output path for every statically exportable
      * route. Never hand-maintain this list.
      */
-    function esperanza_export_routes(iterable $routeCollection): array
+    function castilla_export_routes(iterable $routeCollection): array
     {
-        $skip   = esperanza_export_skip_uris();
+        $skip   = castilla_export_skip_uris();
         $routes = [];
 
         foreach ($routeCollection as $route) {
@@ -146,7 +146,7 @@ if (!function_exists('esperanza_export_skip_uris')) {
             if (str_starts_with($uri, '_') || str_starts_with($uri, 'storage/')) {
                 continue;
             }
-            if (str_starts_with($uri, 'partials/')) {  // not a page: esperanza_export_partials()
+            if (str_starts_with($uri, 'partials/')) {  // not a page: castilla_export_partials()
                 continue;
             }
 
@@ -167,7 +167,7 @@ if (!function_exists('esperanza_export_skip_uris')) {
      * page: no index.html, so the gate's page count and the accessibility run
      * see pages only.
      */
-    function esperanza_export_partials(iterable $routeCollection): array
+    function castilla_export_partials(iterable $routeCollection): array
     {
         $partials = [];
 

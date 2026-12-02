@@ -324,5 +324,5 @@ export async function downloadTemplate(type, barangays, services) {
     const ns = XLSX.utils.aoa_to_sheet(notes);
     ns['!cols'] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, ns, 'Instructions');
-    XLSX.writeFile(wb, 'Esperanza ' + (tulong ? 'Tulong' : 'Dokyu') + ' records import template.xlsx', { compression: true });
+    XLSX.writeFile(wb, 'Castilla ' + (tulong ? 'Tulong' : 'Dokyu') + ' records import template.xlsx', { compression: true });
 }

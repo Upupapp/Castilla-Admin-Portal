@@ -48,7 +48,7 @@ function toDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** "Oct 15, 2026, 9:30 AM", in Esperanza's time. */
+/** "Oct 15, 2026, 9:30 AM", in Castilla's time. */
 function fmtWhen(value) {
     const d = toDate(value);
     return d ? d.toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -73,7 +73,7 @@ function fmtAgo(value) {
     return n + ' ' + unit + (n === 1 ? '' : 's') + ' ago';
 }
 
-/** Today in Esperanza, Y-m-d. */
+/** Today in Castilla, Y-m-d. */
 function today() {
     return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
@@ -1358,13 +1358,13 @@ function directoryTab() {
 
 // The scheduler's jobs in plain words (routes/console.php in the backend).
 const SCHEDULE_TASKS = {
-    'esperanza:notifications deliver': 'Sends waiting email and SMS notifications',
+    'castilla:notifications deliver': 'Sends waiting email and SMS notifications',
     'scheduler-heartbeat': 'Writes the heartbeat above',
-    'esperanza:identity-checks': 'Retries identity checks Didit could not run',
-    'esperanza:notifications overdue': 'The overdue-requests digest',
-    'esperanza:appointment-reminders': "Tomorrow's appointment reminders",
-    'esperanza:notifications weekly': 'The weekly summary',
-    'esperanza:event-reminders': 'Reminds residents of the events they asked about, the day before',
+    'castilla:identity-checks': 'Retries identity checks Didit could not run',
+    'castilla:notifications overdue': 'The overdue-requests digest',
+    'castilla:appointment-reminders': "Tomorrow's appointment reminders",
+    'castilla:notifications weekly': 'The weekly summary',
+    'castilla:event-reminders': 'Reminds residents of the events they asked about, the day before',
 };
 const SCHEDULE_WHEN = {
     '* * * * *': 'Every minute',

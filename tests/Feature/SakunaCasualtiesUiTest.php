@@ -7,7 +7,7 @@ use Tests\TestCase;
 /**
  * Casualties (client request, 2026-11-14): the Missing Persons tab grown into
  * Sakuna's casualty record - the dead, the injured and the missing, people
- * from other towns and cases outside Esperanza - in the same tab, never a new
+ * from other towns and cases outside Castilla - in the same tab, never a new
  * sidebar entry, and never a delete.
  */
 class SakunaCasualtiesUiTest extends TestCase
@@ -28,15 +28,15 @@ class SakunaCasualtiesUiTest extends TestCase
         $this->assertStringContainsString('x-data="sakunaCasualties"', $tab);
         $this->assertStringContainsString("import('./sakuna-casualties')", $this->source('resources/js/app.js'));
 
-        // Who: a resident, someone from another town, or not known yet; where: in or outside Esperanza.
-        foreach (['Lives in Esperanza', 'Not from Esperanza', 'Not known yet', 'In Esperanza', 'Outside Esperanza', 'Body reference no.', 'Death registry no. (civil registrar)', 'Source of data (who reported or confirmed it)'] as $words) {
+        // Who: a resident, someone from another town, or not known yet; where: in or outside Castilla.
+        foreach (['Lives in Castilla', 'Not from Castilla', 'Not known yet', 'In Castilla', 'Outside Castilla', 'Body reference no.', 'Death registry no. (civil registrar)', 'Source of data (who reported or confirmed it)'] as $words) {
             $this->assertStringContainsString($words, $tab);
         }
         $this->assertStringContainsString("['deceased', 'Dead', 'The person died']", $js);
         $this->assertStringContainsString("['injured', 'Injured', 'Hurt or fell ill']", $js);
-        // A case outside Esperanza is recorded without an incident.
+        // A case outside Castilla is recorded without an incident.
         $this->assertStringContainsString("api.post('/admin/sakuna/missing', this.body())", $js);
-        $this->assertStringContainsString("if (f.place_scope === 'esperanza' && !f.incident && !this.editing) need.push('the incident');", $js);
+        $this->assertStringContainsString("if (f.place_scope === 'castilla' && !f.incident && !this.editing) need.push('the incident');", $js);
     }
 
     public function test_validation_consent_and_the_casualty_list(): void
@@ -61,7 +61,7 @@ class SakunaCasualtiesUiTest extends TestCase
     /**
      * Decided 2026-11-16 (NDRRMC MC 19 s.2016; NPC Circular 2023-06): Validated
      * names its document; casualties count where it happened, so residents hurt
-     * or killed outside Esperanza are shown apart; the list carries the Mayor's
+     * or killed outside Castilla are shown apart; the list carries the Mayor's
      * and the MHO's signature lines; the switch waits for the approved PIA.
      */
     public function test_validation_document_count_where_it_happened_and_the_pia_gate(): void

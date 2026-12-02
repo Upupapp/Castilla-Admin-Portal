@@ -11,9 +11,9 @@
 @php
     $importType = $importType ?? 'tulong';
     $importKeys = $importType === 'tulong'
-        ? collect(config('esperanza_tulong_types.types'))->pluck('key')->filter()->values()->all()
-        : collect(config('esperanza_municipal_documents.documents'))->concat(collect(config('esperanza_barangay_documents'))->first()['documents'] ?? [])->pluck('key')->filter()->values()->all();
-    $importBarangays = config('esperanza.barangays');
+        ? collect(config('castilla_tulong_types.types'))->pluck('key')->filter()->values()->all()
+        : collect(config('castilla_municipal_documents.documents'))->concat(collect(config('castilla_barangay_documents'))->first()['documents'] ?? [])->pluck('key')->filter()->values()->all();
+    $importBarangays = config('castilla.barangays');
     $isTulong = $importType === 'tulong';
 @endphp
 <div class="contents" x-data="requestImport('{{ $importType }}', @js($importKeys), @js($importBarangays))"

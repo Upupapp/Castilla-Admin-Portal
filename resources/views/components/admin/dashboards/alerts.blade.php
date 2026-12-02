@@ -10,7 +10,7 @@
         </div>
         <div class="space-y-3">
             <template x-for="alert in {{ $rows }}" :key="alert.ref">
-                <a href="{{ route('admin.sakuna.alerts') }}" class="flex items-start gap-3 rounded-[18px] bg-white/55 border border-white/80 px-3.5 py-3 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
+                <a href="{{ route('admin.sakuna.alerts') }}" class="flex items-start gap-3 rounded-[14px] bg-white/55 border border-white/80 px-3.5 py-3 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
                     <span class="w-[42px] h-[42px] rounded-2xl clay-gold-light grid place-items-center shrink-0">
                         <i data-lucide="triangle-alert" class="w-5 h-5"></i>
                     </span>

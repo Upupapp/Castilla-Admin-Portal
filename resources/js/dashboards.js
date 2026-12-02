@@ -30,7 +30,7 @@ export const PERIODS = [
     { key: 'custom', label: 'Custom' },
 ];
 
-/** From and to (Y-m-d, days in Esperanza) for a period choice. */
+/** From and to (Y-m-d, days in Castilla) for a period choice. */
 export function periodRange(key) {
     const t = today();
     if (key === 'last_month') {
@@ -77,7 +77,7 @@ export const REPORT_INFO = {
     dept_summary: { icon: 'chart-column', desc: 'The dashboard on paper: the figures, then a graph over each table - by month, program, barangay, sex, age group, sector.' },
     brgy_summary: { icon: 'chart-column', desc: 'The barangay on paper: the figures, then graphs of its residents, certificates and the assistance they received.' },
     dept_services_extended: { icon: 'hand-heart', desc: 'Clients served by type of assistance or document, by sex, with the sectors.' },
-    dept_by_barangay: { icon: 'map-pinned', desc: 'All 20 barangays: cases served, persons, amount released, still pending.' },
+    dept_by_barangay: { icon: 'map-pinned', desc: 'All 34 barangays: cases served, persons, amount released, still pending.' },
     dept_masterlist: { icon: 'users', desc: 'Every person served, with the date, amount and who received it. Contains names; each copy is recorded.' },
     dept_pending: { icon: 'hourglass', desc: 'Open cases as of today: who waits, on whom, and what is overdue.' },
     dept_accomplishment: { icon: 'clipboard-list', desc: 'The LGU Accomplishment Report, written from what was released each day.' },
@@ -119,7 +119,7 @@ const SEX_LABELS = { female: 'Female', male: 'Male' };
 // Where a record came from (flows review, 2026-11-20): records imported from
 // the office's own past files count everywhere, by their real date, unless
 // one kind is chosen here (the backend's ReportFilters::SOURCES).
-const SOURCE_LABELS = { filed: 'Filed in Esperanza', imported: 'Imported past records' };
+const SOURCE_LABELS = { filed: 'Filed in Castilla', imported: 'Imported past records' };
 const asOptions = (labels) => Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 /**
@@ -185,8 +185,8 @@ const sum = (o) => Object.values(o || {}).reduce((n, v) => n + (Number(v) || 0),
 
 /** How a request came in (GET /admin/dashboard/department and summary?area=desk by_channel). */
 const CHANNELS = {
-    online: { label: 'Online', color: '#2f62f5' },
-    walk_in: { label: 'Walk-in', color: '#e8c200' },
+    online: { label: 'Online', color: '#c81e2c' },
+    walk_in: { label: 'Walk-in', color: '#e09b07' },
     referral: { label: 'Referral', color: '#a855f7' },
     record: { label: 'Recorded after the fact', color: '#94a3b8' },
     // Brought in from the office's own past files (2026-11-20), never "Online".
@@ -201,7 +201,7 @@ function demographics(d) {
         people: d.people || 0,
         sex: [
             { label: 'Female', value: d.female || 0, color: '#e85d9b' },
-            { label: 'Male', value: d.male || 0, color: '#2f62f5' },
+            { label: 'Male', value: d.male || 0, color: '#2563eb' },
             { label: 'Not recorded', value: d.unknown_sex || 0, color: '#94a3b8' },
         ].filter((r) => r.value > 0),
         ages: bars(Object.entries(AGE_LABELS).map(([k, label]) => ({ label, value: d.ages?.[k] || 0 }))),
@@ -547,8 +547,8 @@ export function deptDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    { label: 'Received', values: t.received || [], color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.3 },
-                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.42 },
+                    { label: 'Received', values: t.received || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 },
+                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 },
                 ],
             };
         },
@@ -713,8 +713,8 @@ export function brgyDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.3 } : null,
-                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.42 } : null,
+                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 } : null,
+                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 } : null,
                 ].filter(Boolean),
             };
         },
@@ -736,14 +736,14 @@ export function brgyDashboard() {
 
 const AREA_TOPICS = { balita: 'balita', sakuna: 'sakuna', records: 'residents', desk: ['requests', 'appointments', 'residents'] };
 
-const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#2f62f5', Rejected: '#f43f5e', Archived: '#cbd5e1' };
+const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#c81e2c', Rejected: '#f43f5e', Archived: '#cbd5e1' };
 const LADDER_COLORS = { Unverified: '#94a3b8', 'For Validation': '#f59e0b', 'Partially Verified': '#6366f1', Verified: '#10b981' };
 const KIND_WORDS = { post: 'Post', event: 'Event', banner: 'Banner' };
 const twoSeries = (labels, a, b) => ({
     labels,
     series: [
-        { ...a, color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.3 },
-        b ? { ...b, color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.42 } : null,
+        { ...a, color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 },
+        b ? { ...b, color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 } : null,
     ].filter((s) => s && Array.isArray(s.values)),
 });
 const daysWord = (d) => (Number(d) < 1 ? 'Today' : plural(d, 'day', 'days'));
@@ -904,7 +904,7 @@ const AREAS = {
             const d = this.charts.daily;
             if (!d) return { labels: [], series: [] };
             const t = twoSeries((d.labels || []).map(dayLabel), this.$store.session.can('dokyu') ? { label: 'Dokyu', values: d.dokyu } : null, this.$store.session.can('tulong') ? { label: 'Tulong', values: d.tulong } : null);
-            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.42 });
+            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 });
             return t;
         },
         get officeRows() { return bars((this.charts.open_by_office || []).filter((r) => r.open > 0).map((r) => ({ label: r.office, value: r.open }))); },
@@ -1114,7 +1114,7 @@ export function reportSheet() {
         get generatedText() {
             if (!this.report) return '';
             const at = new Date(this.report.generated_at).toLocaleString('en-US', { timeZone: TZ, month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-            return 'Generated from the Esperanza eGov Platform on ' + at + ' by ' + (this.report.generated_by || '') + '.';
+            return 'Generated from the Castilla eGov Platform on ' + at + ' by ' + (this.report.generated_by || '') + '.';
         },
         align(c) {
             if (['int', 'money', 'text_right'].includes(c.format)) return 'rep-num';
@@ -1211,7 +1211,7 @@ export function reportSheet() {
                 const aoa = [];
                 const money = [];
                 const paras = [];
-                const head = ['Republic of the Philippines', 'Province of Masbate', 'Municipality of Esperanza', this.officeLine];
+                const head = ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla', this.officeLine];
                 if (this.subOfficeLine) head.push(this.subOfficeLine);
                 head.forEach((h) => aoa.push([h]));
                 aoa.push([]);

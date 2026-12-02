@@ -6,7 +6,7 @@
      its module. Inside the Dashboard page's dashboardHost. --}}
 <div x-data="brgyDashboard()" class="flex flex-col gap-[22px]">
 
-    <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
+    <div class="surface-glass rounded-[14px] px-4 py-4 sm:px-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
                 <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Barangay dashboard</p>
@@ -33,7 +33,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @for ($i = 0; $i < 6; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -173,7 +173,7 @@
                 <p class="text-[13px] text-ink-muted mb-4">Ready to print in the LGU's report format: prepared by the Barangay Secretary, approved by the Punong Barangay.</p>
                 <div class="flex flex-wrap gap-3">
                     <template x-for="r in reports()" :key="r.key">
-                        <button type="button" @click="print(r.key)" class="group grow basis-[300px] flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
+                        <button type="button" @click="print(r.key)" class="group grow basis-[300px] flex items-start text-left rounded-[14px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
                             <span class="flex items-start gap-3">
                                 <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                 <span class="min-w-0">

@@ -90,10 +90,10 @@
                      a From date (To defaults to today). --}}
             </div>
             <div class="grid grid-cols-2 gap-2">
-                <label class="flex flex-col gap-1 text-xs text-[#4B5568]">From
+                <label class="flex flex-col gap-1 text-xs text-[#4F5462]">From
                     <input type="date" x-model="f.from" class="sk-sel">
                 </label>
-                <label class="flex flex-col gap-1 text-xs text-[#4B5568]">To
+                <label class="flex flex-col gap-1 text-xs text-[#4F5462]">To
                     <input type="date" x-model="f.to" :min="f.from" class="sk-sel">
                 </label>
             </div>
@@ -169,7 +169,7 @@
                          said to be weekly, never 'Per day' (QA 2026-11-18). --}}
                     <span class="sk-csub" x-text="(summary.incidents.trend || []).length > 1 && new Date(summary.incidents.trend[1].label + 'T00:00:00Z') - new Date(summary.incidents.trend[0].label + 'T00:00:00Z') > 864e5 ? 'Per week' : 'Per day'">Per day</span></div>
                 <div class="px-3.5 pb-3.5 pt-1.5">
-                    <x-ui.clay-trend data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
+                    <x-ui.clay-trend data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
                 </div>
             </section>
             <section class="sk-card">
@@ -191,7 +191,7 @@
                     <template x-for="b in barangayRows()" :key="b.label">
                         <div>
                             <div class="flex justify-between gap-2"><span class="truncate" x-text="b.label"></span><b class="tabular-nums" x-text="b.count"></b></div>
-                            <div class="h-1.5 rounded-full bg-[#EEF2F7] mt-1"><div class="h-full rounded-full bg-[#2563EB]" :style="'width:' + b.pct + '%'"></div></div>
+                            <div class="h-1.5 rounded-full bg-[#F1F2F5] mt-1"><div class="h-full rounded-full bg-brand-600" :style="'width:' + b.pct + '%'"></div></div>
                         </div>
                     </template>
                 </div>

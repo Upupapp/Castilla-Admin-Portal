@@ -28,41 +28,41 @@
             'tulong' => route('admin.assistance-requests'),
             'constituents' => route('admin.constituents'),
         ],
-        'barangays' => config('esperanza.barangays'),
+        'barangays' => config('castilla.barangays'),
     ];
 @endphp
 
-{{-- Clay design (STYLE_GUIDE §2): no full-width bar. The title sits on the
-     canvas; the clock and search are pressed wells, the bell and the user chip
-     glass, the menus glass panels.
+{{-- Castilla design (2026-12-02): a white bar across the top of the page
+     with a hairline under it: the page title on the left, the clock, search,
+     Scan ID, the bell and the account on the right.
      z-30, not z-20 (manual test 2026-11-06): a page card lifted to z-20 for
      its pop-over (Sakuna Reports' date range) painted over the account and
      bell menus. Below the phone menu's overlay (z-40).
      Live updates (2026-11-15) start here, beside the bell: $store.live reads
      the API's change counters every second (resources/js/app.js). --}}
 <header
-    class="relative z-30 flex items-center gap-4 flex-wrap px-1 lg:px-3 pt-1 shrink-0"
+    class="relative z-30 flex items-center gap-4 flex-wrap px-4 sm:px-6 lg:px-8 py-3 min-h-[72px] bg-white border-b border-line shrink-0"
     x-data="{ time: '' }"
     x-init="const tick = () => time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); tick(); setInterval(tick, 30000); $store.adminNotifications.load(); $store.adminNotifications.poll(); $store.live.start()"
 >
     <div class="flex-1 basis-44 flex items-center gap-3 min-w-0">
-        <button aria-label="Open menu" @click="mobileOpen = true" class="lg:hidden w-11 h-11 rounded-2xl surface-glass-sm grid place-items-center text-ink-body shrink-0">
+        <button aria-label="Open menu" @click="mobileOpen = true" class="lg:hidden w-10 h-10 rounded-[10px] border border-line bg-white grid place-items-center text-ink-body hover:bg-well shrink-0">
             <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
         <div class="min-w-0">
             {{-- data-page-*: a page with tabs may retitle itself (Balita's Feedback tab did, 2026-10-15, until Feedback moved to Settings, 2026-11-18). --}}
-            <h1 data-page-title class="text-[22px] lg:text-[26px] font-extrabold tracking-[-.02em] leading-tight text-ink truncate">{{ $title }}</h1>
+            <h1 data-page-title class="text-[20px] lg:text-[22px] font-extrabold tracking-[-.015em] leading-tight text-ink truncate">{{ $title }}</h1>
             @if($subtitle)
                 {{-- Two lines rather than cut off (2026-11-17: beside the clock, search and
                      profile, most subtitles lost their end, e.g. "the bara..."). --}}
-                <p data-page-subtitle class="text-[13.5px] leading-snug text-ink-muted line-clamp-2">{{ $subtitle }}</p>
+                <p data-page-subtitle class="text-[13px] leading-snug text-ink-muted line-clamp-2 mt-0.5">{{ $subtitle }}</p>
             @endif
         </div>
     </div>
 
     <div class="ml-auto flex items-center gap-2.5">
-        <div class="hidden xl:flex items-center gap-2.5 h-11 px-4 rounded-2xl surface-pressed font-mono text-[13px] text-ink-body tabular-nums whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-gold-400 shadow-[0_0_0_3px_rgb(255_225_26/.3)]" aria-hidden="true"></span>
+        <div class="hidden xl:flex items-center gap-2 h-10 px-3.5 rounded-[10px] bg-well border border-line text-[13px] font-semibold text-ink-body tabular-nums whitespace-nowrap">
+            <i data-lucide="clock-3" class="w-4 h-4 text-brand-600" aria-hidden="true"></i>
             <span x-text="time"></span>
         </div>
 
@@ -76,7 +76,7 @@
         {{-- Scan ID (welfare round 2026-10-29): who a presented ID belongs to,
              and a minor's or a PWD's guardian. For officers who read the
              registry; the window and its logic load on the first press. --}}
-        <button type="button" x-show="$store.session.canPerm('const_resident', 'view')" x-cloak @click="window.openIdScan()" aria-label="Scan ID" title="Scan ID: who it belongs to, and a minor's or a PWD's guardian" class="w-11 h-11 rounded-2xl surface-glass-sm grid place-items-center text-ink-body hover:text-brand-600 transition-colors">
+        <button type="button" x-show="$store.session.canPerm('const_resident', 'view')" x-cloak @click="window.openIdScan()" aria-label="Scan ID" title="Scan ID: who it belongs to, and a minor's or a PWD's guardian" class="w-10 h-10 rounded-[10px] border border-line bg-white grid place-items-center text-ink-body hover:text-brand-600 hover:bg-well transition-colors">
             <i data-lucide="scan-qr-code" class="w-5 h-5"></i>
         </button>
 
@@ -84,8 +84,8 @@
         <x-notifications.bell portal="admin" />
 
         <div class="relative" x-data="dropdown" @click.outside="close">
-            <button @click="toggle" class="h-[52px] pl-1.5 pr-1.5 lg:pr-3.5 flex items-center gap-2.5 rounded-[20px] surface-glass-sm hover:bg-white/80 transition-colors">
-                <div class="w-10 h-10 rounded-full clay-blue grid place-items-center font-extrabold text-sm shrink-0" x-text="$store.session.initials()"></div>
+            <button @click="toggle" class="h-12 pl-1.5 pr-1.5 lg:pr-3 flex items-center gap-2.5 rounded-[12px] border border-line bg-white hover:bg-well transition-colors">
+                <div class="w-9 h-9 rounded-full clay-blue grid place-items-center font-extrabold text-[13px] shrink-0" x-text="$store.session.initials()"></div>
                 <span class="hidden lg:block text-left max-w-[140px]">
                     <span class="block text-sm font-bold text-ink leading-tight truncate" x-text="$store.session.account?.name ?? 'Guest Preview'"></span>
                     <span class="block text-xs text-ink-muted leading-tight truncate" x-text="$store.session.account?.role ?? 'Not signed in'"></span>
@@ -99,7 +99,7 @@
                 x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
                 x-transition:enter-end="opacity-100 scale-100 translate-y-0"
                 x-cloak
-                class="absolute right-0 mt-2 w-64 surface-glass rounded-[22px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right py-1.5"
+                class="absolute right-0 mt-2 w-64 surface-glass rounded-[14px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right py-1.5"
             >
                 <div class="px-4 py-3 border-b border-brand-600/10">
                     <p class="text-sm font-bold text-ink" x-text="$store.session.account?.name ?? 'Guest Preview'"></p>

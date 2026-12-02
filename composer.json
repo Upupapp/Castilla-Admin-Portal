@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "upupapp/castilla-admin-portal",
     "type": "project",
-    "description": "Castilla LGU Administrative Portal (frontend), duplicated from the Esperanza admin portal.",
+    "description": "Castilla LGU Administrative Portal (frontend), duplicated from the Castilla admin portal.",
     "keywords": [
         "laravel",
         "framework"

@@ -1,6 +1,6 @@
 {{--
     tab-bdrrmc-forms.blade.php
-    Exact-replica BDRRMC capture forms supplied by Barangay Labangtaytay —
+    Exact-replica BDRRMC capture forms supplied by Barangay Cogon —
     Profile of Evacuees, Human & Housing Damages, Agriculture Damages,
     Fishing Damages, Business Damages, and the Relief Distribution Sheet (RDS).
     Included by sakuna.blade.php — local x-data scoped here, parent state untouched.
@@ -122,8 +122,8 @@
                         as_of: key === 'evacuees' ? (drafted ? drafted.params.as_of : (this.asOfTyped ? this.asOfTyped + ':00+08:00' : null)) : null,
                         address: key === 'evacuees' ? ((this.address || '').trim() || null) : null,
                         distribution_date: key === 'rds' ? (this.distributedOn || null) : null,
-                        province: key === 'rds' ? 'Masbate' : null,
-                        municipality: key === 'rds' ? 'Esperanza' : null,
+                        province: key === 'rds' ? 'Sorsogon' : null,
+                        municipality: key === 'rds' ? 'Castilla' : null,
                         prepared_by: this.signoff.prepared.trim(),
                         consolidated_by: this.signoff.consolidated.trim() || null,
                         noted_by: this.signoff.noted.trim() || null,
@@ -196,13 +196,13 @@
             <h2 class="sk-ctitle inline-flex items-center gap-1.5">BDRRMC Capture Forms
                 <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare !w-6 !h-6"
                     aria-label="About capture forms"
-                    title="The barangay DRRM capture forms (the layout Barangay Labangtaytay files with the MDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
+                    title="The barangay DRRM capture forms (the layout Barangay Cogon files with the MDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
                     <i data-lucide="info" class="!w-3.5 !h-3.5"></i>
                 </button>
             </h2>
             <span class="sk-csub">Fill out, save to the system, then print</span>
         </div>
-        <p class="px-3.5 py-2 text-xs sk-muted border-b border-[#EEF2F7]">DROMIC: the DSWD's Disaster Response Operations Monitoring and Information Center report. RDS: Relief Distribution Sheet.</p>
+        <p class="px-3.5 py-2 text-xs sk-muted border-b border-[#F1F2F5]">DROMIC: the DSWD's Disaster Response Operations Monitoring and Information Center report. RDS: Relief Distribution Sheet.</p>
         {{-- Each form its own card (owner, 2026-11-03): white tiles on the
              tinted well, equal heights per row, a hover edge because each is
              something to pick. --}}
@@ -237,7 +237,7 @@
         <p x-show="submissionsLoading" class="sk-empty">Loading…</p>
         <p x-show="!submissionsLoading && submissionsFailed" x-cloak role="alert" class="sk-empty">Could not load the submitted forms. <span x-text="offlineWhy"></span> <button type="button" @click="loadSubmissions()" class="sk-link">Try again</button></p>
         <p x-show="!submissionsLoading && !submissionsFailed && !submissions.length" class="sk-empty">No capture form has been saved yet.</p>
-        <p x-show="!submissionsLoading && submissionsTruncated" x-cloak role="status" class="px-3.5 py-2 text-xs sk-muted border-b border-[#EEF2F7]">Showing the newest <span x-text="submissions.length.toLocaleString('en-US')"></span> of <span x-text="submissionsTotal.toLocaleString('en-US')"></span> saved forms.</p>
+        <p x-show="!submissionsLoading && submissionsTruncated" x-cloak role="status" class="px-3.5 py-2 text-xs sk-muted border-b border-[#F1F2F5]">Showing the newest <span x-text="submissions.length.toLocaleString('en-US')"></span> of <span x-text="submissionsTotal.toLocaleString('en-US')"></span> saved forms.</p>
         <div x-show="submissions.length" class="sk-scroll" tabindex="0" role="region" aria-label="Submitted forms table (scrolls sideways)">
             <table class="sk-tbl sk-tbl-act">
                 <thead>
@@ -393,7 +393,7 @@
         @keydown.enter.prevent="openForm = null"
         @keydown.space.prevent="openForm = null"></div>
         <div style="position: fixed; inset: 0.75rem;" class="sm:inset-4">
-        <div role="dialog" aria-modal="true" :aria-label="formNames[openForm]" x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-[0.98]" x-transition:enter-end="opacity-100 scale-100" data-print-area :data-print-orientation="paperSpec('edit').orientation" :data-print-under="viewing ? true : null" class="relative bg-white rounded-[28px] shadow-float w-full h-full flex flex-col overflow-hidden">
+        <div role="dialog" aria-modal="true" :aria-label="formNames[openForm]" x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-[0.98]" x-transition:enter-end="opacity-100 scale-100" data-print-area :data-print-orientation="paperSpec('edit').orientation" :data-print-under="viewing ? true : null" class="relative bg-white rounded-[16px] shadow-float w-full h-full flex flex-col overflow-hidden">
             <div class="no-print flex items-center justify-between px-6 py-4 border-b border-brand-600/10 shrink-0">
                 <div>
                     <p class="text-xs font-semibold text-ink-muted uppercase tracking-wide" x-text="formCodes[openForm]"></p>
@@ -415,7 +415,7 @@
                         <div x-show="fillOpen" x-cloak class="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
                             <div><label for="fill-evac-center" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">Evacuation center</label>
                                 <select id="fill-evac-center" x-model="fill.center" class="w-full rounded-xl border border-slate-200 py-2 px-3 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard bg-white"><option value="">Choose a center</option><template x-for="c in centers" :key="c.ref"><option :value="c.ref" x-text="c.name + ' · Brgy. ' + c.barangay + (c.status === 'Processing' ? ' · open' : '')"></option></template></select></div>
-                            <div><label for="fill-evac-asof" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">As of (Esperanza time)</label>
+                            <div><label for="fill-evac-asof" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">As of (Castilla time)</label>
                                 <input id="fill-evac-asof" type="datetime-local" x-model="fill.asOf" class="w-full rounded-xl border border-slate-200 py-2 px-3 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard bg-white"></div>
                             <button type="button" @click="fillFromRecords('evacuees')" :disabled="fill.loading" class="sk-btn sk-btn-p"><span x-text="fill.loading ? 'Filling…' : 'Fill'"></span></button>
                         </div>
@@ -525,7 +525,7 @@
         @keydown.enter.prevent="viewing = null"
         @keydown.space.prevent="viewing = null"></div>
         <div style="position: fixed; inset: 0.75rem;" class="sm:inset-4">
-        <div data-print-area :data-print-orientation="viewPortrait() ? 'portrait' : null" role="dialog" aria-modal="true" :aria-label="'Saved form ' + viewing.ref" @keydown.escape.window="viewing = null" class="relative bg-white rounded-[28px] shadow-float w-full h-full flex flex-col overflow-hidden">
+        <div data-print-area :data-print-orientation="viewPortrait() ? 'portrait' : null" role="dialog" aria-modal="true" :aria-label="'Saved form ' + viewing.ref" @keydown.escape.window="viewing = null" class="relative bg-white rounded-[16px] shadow-float w-full h-full flex flex-col overflow-hidden">
             <div class="flex items-start justify-between gap-3 px-6 py-4 border-b border-brand-600/10 shrink-0" :class="paperFits() && 'no-print'">
                 <div class="min-w-0">
                     <template x-for="line in viewHeading()" :key="line"><p class="text-[10px] uppercase tracking-wide text-ink-muted" x-text="line"></p></template>

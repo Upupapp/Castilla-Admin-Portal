@@ -64,7 +64,7 @@
                 <h2 id="offline-hotlines-title" class="sk-ctitle">Emergency hotlines</h2>
                 <span class="sk-csub" x-text="'as last loaded ' + new Date(lastCopy('hotlines').at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })"></span>
             </div>
-            <ul class="divide-y divide-[#EEF2F7]">
+            <ul class="divide-y divide-[#F1F2F5]">
                 <template x-for="h in lastCopy('hotlines').data" :key="h.id">
                     <li class="flex items-center justify-between gap-3 px-3.5 py-2.5">
                         <span class="min-w-0"><span class="sk-b block" x-text="h.office"></span><span class="sk-sub" x-text="h.position || ''"></span></span>
@@ -195,7 +195,7 @@
             <div class="sk-chead">
                 <h2 class="sk-ctitle">Active incident locations</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 px-3.5 py-2 border-b border-[#EEF2F7]">
+            <div class="flex flex-wrap items-center gap-1.5 px-3.5 py-2 border-b border-[#F1F2F5]">
                 <div class="contents">
                     <select aria-label="Incident status on the map" x-model="statusFilter" class="sk-sel" style="max-width: 150px;">
                         <option value="open">Open incidents</option>
@@ -313,7 +313,7 @@
                 </div>
                 <div class="max-h-[260px] overflow-y-auto">
                     <template x-for="c in commandBoard.centers" :key="c.ref">
-                        <div class="px-3.5 py-2.5 flex flex-col gap-1.5 border-b border-[#EEF2F7] last:border-b-0">
+                        <div class="px-3.5 py-2.5 flex flex-col gap-1.5 border-b border-[#F1F2F5] last:border-b-0">
                             <div class="flex justify-between gap-2 text-[12.5px]">
                                 <span class="sk-b truncate" x-text="c.name"></span>
                                 <span class="flex items-center gap-1.5 shrink-0">
@@ -321,7 +321,7 @@
                                     <span class="sk-muted tabular-nums" x-text="c.pct + '%'"></span>
                                 </span>
                             </div>
-                            <div class="h-[5px] rounded-full bg-[#E9EEF6] overflow-hidden">
+                            <div class="h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden">
                                 <div class="h-full rounded-full transition-all" :class="occupancyBar(c.pct)" :style="'width:' + Math.max(c.pct, 1) + '%'"></div>
                             </div>
                             <div class="sk-ssub" x-text="c.barangay + ' · ' + c.families + (c.families === 1 ? ' family · ' : ' families · ') + c.individuals + ' of ' + c.capacity + ' people · ' + Math.max(0, c.capacity - c.individuals) + ' free'"></div>
@@ -339,7 +339,7 @@
                 </div>
                 <div class="max-h-[220px] overflow-y-auto">
                     <template x-for="a in commandBoard.alerts.slice(1)" :key="a.ref">
-                        <div class="flex items-start gap-2.5 px-3.5 py-2.5 border-b border-[#EEF2F7] last:border-b-0">
+                        <div class="flex items-start gap-2.5 px-3.5 py-2.5 border-b border-[#F1F2F5] last:border-b-0">
                             <span :class="alertLevelBadge(a.level)" x-text="a.level" class="shrink-0 mt-0.5"></span>
                             <div class="flex-1 min-w-0">
                                 <p class="text-[12.5px] sk-b" x-text="a.title.en"></p>
@@ -359,7 +359,7 @@
                 </div>
                 <div class="max-h-[260px] overflow-y-auto">
                     <template x-for="r in commandBoard.resources" :key="r.ref">
-                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#EEF2F7] last:border-b-0">
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#F1F2F5] last:border-b-0">
                             <div class="min-w-0">
                                 <p class="text-[12.5px] sk-b truncate" x-text="r.name"></p>
                                 <p class="sk-sub" x-text="r.category + ' · ' + r.available + ' / ' + r.quantity + ' available'"></p>
@@ -378,11 +378,11 @@
             </div>
             <ol class="px-3.5 overflow-y-auto max-h-[260px]">
                 <template x-for="(item, idx) in commandBoard.feed" :key="item.incident + '-' + item.at + '-' + idx">
-                    <li class="flex gap-2.5 py-2 border-b border-[#EEF2F7] last:border-b-0">
-                        <span class="w-1.5 h-1.5 mt-1.5 rounded-full bg-[#2563EB] shrink-0"></span>
+                    <li class="flex gap-2.5 py-2 border-b border-[#F1F2F5] last:border-b-0">
+                        <span class="w-1.5 h-1.5 mt-1.5 rounded-full bg-brand-600 shrink-0"></span>
                         <div class="flex-grow min-w-0 text-xs leading-relaxed">
                             <div>
-                                <span class="sk-mono" style="color: #1D4ED8;" x-text="item.incident"></span>
+                                <span class="sk-mono" style="color: #A5182A;" x-text="item.incident"></span>
                                 <span class="sk-b" x-text="({ validate: 'validated', assign: 'assigned', dispatch: 'dispatched', escalate: 'escalated', resolve: 'resolved', close: 'closed' })[item.verb] || item.verb"></span>
                             </div>
                             <div class="sk-sub" x-show="item.note" x-text="item.note"></div>

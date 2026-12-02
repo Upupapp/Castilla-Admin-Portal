@@ -25,11 +25,11 @@
                     <div id="dp-print-area">
                         <article class="rep-paper" :class="landscape && 'rep-landscape'">
                             <header class="rep-letterhead">
-                                <img src="{{ asset('images/esperanza/esperanza-seal.png') }}" alt="Seal of the Municipality of Esperanza" class="rep-seal">
+                                <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Seal of the Municipality of Castilla" class="rep-seal">
                                 <div class="rep-lgu">
                                     <p>Republic of the Philippines</p>
-                                    <p>Province of Masbate</p>
-                                    <p class="rep-muni">Municipality of Esperanza</p>
+                                    <p>Province of Sorsogon</p>
+                                    <p class="rep-muni">Municipality of Castilla</p>
                                     <p class="rep-office" x-text="officeLine"></p>
                                     <p class="rep-suboffice" x-show="subOfficeLine" x-text="subOfficeLine"></p>
                                 </div>
@@ -55,7 +55,7 @@
                                 <dl class="rep-ident">
                                     <div><dt>Name:</dt><dd x-text="signatories[0] ? signatories[0].name : ''"></dd></div>
                                     <div><dt>Designation:</dt><dd x-text="signatories[0] ? signatories[0].position : ''"></dd></div>
-                                    <div><dt>LGU:</dt><dd>Municipality of Esperanza, Masbate</dd></div>
+                                    <div><dt>LGU:</dt><dd>Municipality of Castilla, Sorsogon</dd></div>
                                 </dl>
                             </template>
 

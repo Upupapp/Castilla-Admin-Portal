@@ -3,7 +3,7 @@
 // Direktoryo, and Settings (general, branding, notifications, site content,
 // system status, audit log, staff access).
 //
-// The personnel list and the roles are config/esperanza_rbac.php (fixtures).
+// The personnel list and the roles are config/castilla_rbac.php (fixtures).
 // Every list is seeded once, deterministically, and kept in localStorage by
 // core.js; each change is written back and recorded in the audit log.
 import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int, daysAgo, dateOnly, person, BARANGAYS, fixtures } from '../core';
@@ -12,10 +12,10 @@ import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int,
 /* Shared helpers                                                          */
 /* ====================================================================== */
 
-const IMG = '/images/esperanza/';
-const STOCK = ['rectangle_beach.jpg', 'rectangle_coconut.jpg', 'rectangle_ocean.jpg', 'rectangle_sunset.jpg', 'rectangle_trees.jpg', 'esperanza-boats.jpg', 'esperanza_festival.jpg'];
-const SEAL = IMG + 'esperanza-seal.png';
-const ME_KEY = 'esperanza_demo_v1:signed_in';
+const IMG = '/images/castilla/';
+const STOCK = ['rectangle_beach.jpg', 'rectangle_coconut.jpg', 'rectangle_ocean.jpg', 'rectangle_sunset.jpg', 'rectangle_trees.jpg', 'rectangle_ocean.jpg', 'castilla-town-hall.jpg'];
+const SEAL = IMG + 'castilla-seal.png';
+const ME_KEY = 'castilla_demo_v1:signed_in';
 const TZ = 'Asia/Manila';
 const CHUNK = 4 * 1024 * 1024;
 
@@ -43,16 +43,16 @@ function checkMove(from, to, what) {
     if (!TRANSITIONS[from] || !(to in TRANSITIONS[from])) fail(422, `This ${what} cannot move from ${from} to ${to}.`, { to: [`Not allowed from ${from}.`] });
 }
 
-const ACCOUNTS = fixtures.esperanza_rbac.accounts;
-const RBAC_ROLES = fixtures.esperanza_rbac.roles;
-// The sitting officials (config/esperanza.php officials); everyone else is fictional.
-const MAYOR = fixtures.esperanza?.officials?.mayor || 'Hon. Municipal Mayor';
-const VICE_MAYOR = fixtures.esperanza?.officials?.vice_mayor || 'Hon. Municipal Vice Mayor';
-const MDRRMO_HOTLINE = (fixtures.esperanza?.hotlines || []).find((h) => /MDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || '(056) 333-1090';
-const CITIZENS = (fixtures.esperanza_citizens?.accounts || []).map((c) => ({ account_no: c.id, name: c.fullName || `${c.firstName} ${c.lastName}`, barangay: c.barangay, mobile: c.mobile || null }));
+const ACCOUNTS = fixtures.castilla_rbac.accounts;
+const RBAC_ROLES = fixtures.castilla_rbac.roles;
+// The sitting officials (config/castilla.php officials); everyone else is fictional.
+const MAYOR = fixtures.castilla?.officials?.mayor || 'Hon. Municipal Mayor';
+const VICE_MAYOR = fixtures.castilla?.officials?.vice_mayor || 'Hon. Municipal Vice Mayor';
+const MDRRMO_HOTLINE = (fixtures.castilla?.hotlines || []).find((h) => /MDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || '(056) 333-1090';
+const CITIZENS = (fixtures.castilla_citizens?.accounts || []).map((c) => ({ account_no: c.id, name: c.fullName || `${c.firstName} ${c.lastName}`, barangay: c.barangay, mobile: c.mobile || null }));
 
 /* ====================================================================== */
-/* Personnel and roles (config/esperanza_rbac.php)                             */
+/* Personnel and roles (config/castilla_rbac.php)                             */
 /* ====================================================================== */
 
 const users = () => collection('admin_users', () => {
@@ -60,7 +60,7 @@ const users = () => collection('admin_users', () => {
     return ACCOUNTS.map((a, i) => ({
         employee_id: a.id,
         name: a.name,
-        email: a.email || `${a.id.toLowerCase()}@esperanza.gov.ph`,
+        email: a.email || `${a.id.toLowerCase()}@castilla.gov.ph`,
         role: a.roleKey,
         dept: a.dept,
         scope: a.scope,
@@ -80,7 +80,7 @@ function me() {
     const all = users();
     return all.find((u) => u.employee_id === id) || all[0];
 }
-const nameOf = (employeeId) => users().find((u) => u.employee_id === employeeId)?.name || 'Esperanza LGU';
+const nameOf = (employeeId) => users().find((u) => u.employee_id === employeeId)?.name || 'Castilla LGU';
 
 const roles = () => collection('admin_roles', () => RBAC_ROLES.map((role) => ({
     key: role.key,
@@ -133,19 +133,19 @@ const audits = () => collection('admin_audit_logs', () => {
         [2.6, 'DS-002', 'tulong', 'assessment.submitted', 'tulong_request', 'TUL-2026-000421', null, { recommended_amount: 3000 }],
         [3.0, 'IO-001', 'communications', 'event.published', 'event', 'Medical and Dental Mission', { status: 'Approved' }, { status: 'Released' }],
         [3.4, 'SA-001', 'user_management', 'role.permissions_updated', 'role', 'front_desk', { granted: 41 }, { granted: 44 }],
-        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Labangtaytay' }],
+        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Cogon' }],
         [4.4, 'DH-003', 'tulong', 'request.rejected', 'tulong_request', 'TUL-2026-000399', { status: 'Under Review' }, { status: 'Rejected', remarks: 'Medical abstract is older than 3 months.' }],
         [5.1, 'MA-001', 'communications', 'banner.transitioned', 'banner', 'Tulong Assistance Programs Now Open', { status: 'Approved' }, { status: 'Released' }],
         [5.7, 'FD-003', 'appointments', 'appointment.checked_in', 'appointment', 'APT-2026-00342', null, { checked_in: true }],
         [6.2, 'SA-001', 'settings', 'office.created', 'office', 'Municipal Tourism Office', null, { name: 'Municipal Tourism Office', short: 'Tourism' }],
         [7.0, 'DH-002', 'dokyu', 'request.returned', 'dokyu_request', 'DOK-2026-001150', { status: 'Under Review' }, { status: 'Returned', remarks: 'Please upload a clearer copy of the PSA birth certificate.' }],
         [8.3, 'IO-001', 'settings', 'site_content.published', 'site_content', 'faqs', { version: 1 }, { version: 2 }],
-        [9.1, 'RO-002', 'constituents', 'resident.updated', 'resident', 'Sorosimbajan household 0142', { purok: 'Purok 3' }, { purok: 'Purok 4' }],
+        [9.1, 'RO-002', 'constituents', 'resident.updated', 'resident', 'Milagrosa household 0142', { purok: 'Purok 3' }, { purok: 'Purok 4' }],
         [10.4, 'SA-001', 'user_management', 'user.archived', 'personnel', 'DS-001', { status: 'Approved' }, { status: 'Archived' }],
-        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Labangtaytay', slots: 320 }],
+        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Cogon', slots: 320 }],
         [12.8, 'MA-001', 'reports', 'report.exported', 'report', 'Monthly Dokyu summary', null, null, { format: 'pdf', rows: 386 }],
-        [14.0, 'SA-001', 'settings', 'branding.published', 'branding', 'version 2', { theme: 'Navy' }, { theme: 'Brand Blue' }],
-        [16.5, 'IO-001', 'communications', 'facebook.connected', 'integration', 'Facebook Page', null, { page_name: 'Esperanza Municipal Information Office' }],
+        [14.0, 'SA-001', 'settings', 'branding.published', 'branding', 'version 2', { theme: 'Navy' }, { theme: 'Castilla Red' }],
+        [16.5, 'IO-001', 'communications', 'facebook.connected', 'integration', 'Facebook Page', null, { page_name: 'Castilla Municipal Information Office' }],
         [19.0, 'SA-001', 'settings', 'catalog.service_updated', 'service', 'barangay_clearance', { fee: 50 }, { fee: 75 }],
         [22.0, 'DH-003', 'communications', 'announcement.submitted', 'announcement', 'Rabies awareness month', { status: 'Draft' }, { status: 'Pending Review' }],
     ];
@@ -298,7 +298,7 @@ on('delete', '/admin/balita/media/:id', ({ params }) => one({ id: Number(params.
 /* ====================================================================== */
 
 const facebook = () => collection('admin_facebook', () => ({
-    connected: true, page_id: '100094000012345', page_name: 'Esperanza Municipal Information Office', page_link: null,
+    connected: true, page_id: '100094000012345', page_name: 'Castilla Municipal Information Office', page_link: null,
     connected_by_name: 'Paolo Reyes', connected_at: daysAgo(17, rng(5)), auto_post: true, default_share: 'municipal',
     status: 'ok', last_error: null, last_checked_at: daysAgo(0, rng(6)),
 }));
@@ -313,7 +313,7 @@ on('put', '/admin/integrations/facebook', ({ body }) => {
     if (!/^\d{5,20}$/.test(pageId)) fail(422, 'Enter the Page ID: the number in the Page’s About section.', { page_id: ['The Page ID is a number.'] });
     if (String(body.access_token || '').trim().length < 20) fail(422, 'The Page access token looks too short.', { access_token: ['Paste the whole Page access token.'] });
     Object.assign(facebook(), {
-        connected: true, page_id: pageId, page_name: 'Esperanza Municipal Information Office', page_link: null,
+        connected: true, page_id: pageId, page_name: 'Castilla Municipal Information Office', page_link: null,
         connected_by_name: me().name, connected_at: nowIso(), status: 'ok', last_error: null, last_checked_at: nowIso(),
     });
     persist('admin_facebook');
@@ -348,7 +348,7 @@ on('delete', '/admin/integrations/facebook', () => {
 /* ====================================================================== */
 
 const COMMENT_POOL = [
-    'Salamat po sa paalala!', 'Dios mabalos po sa LGU Esperanza.', 'Anong oras po magsisimula?', 'Pwede po ba ang walk-in?',
+    'Salamat po sa paalala!', 'Dios mabalos po sa LGU Castilla.', 'Anong oras po magsisimula?', 'Pwede po ba ang walk-in?',
     'Ang ganda po ng programa, sana tuloy-tuloy.', 'Saan po ang venue sa Brgy. namin?', 'Noted po, ishare ko sa grupo namin.',
     'Kailangan po ba ng ID?', 'Thank you po, very helpful.', 'Sana po may schedule din para sa mga taga-isla.',
     'Ingat po tayong lahat.', 'Salamat po Mayor at sa mga staff!',
@@ -357,38 +357,38 @@ const COMMENT_POOL = [
 const ANNOUNCEMENTS = [
     // [status, category, title, body, author, barangay, days ago, images, extra]
     ['Released', 'Advisory', 'Typhoon preparedness: pre-emptive evacuation for coastal barangays',
-        'The MDRRMO advises families in low-lying and coastal puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Masbate. Evacuation centers are open at Esperanza I Central School (Poblacion), Esperanza II Central School (Potingbato) and in every barangay hall. Fishing boats are asked to stay ashore until the advisory is lifted. For rescue, call the MDRRMO hotline ' + MDRRMO_HOTLINE + '.',
+        'The MDRRMO advises families in low-lying and coastal puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Sorsogon. Evacuation centers are open at Castilla I Central School (Poblacion), Castilla II Central School (Macalaya) and in every barangay hall. Fishing boats are asked to stay ashore until the advisory is lifted. For rescue, call the MDRRMO hotline ' + MDRRMO_HOTLINE + '.',
         'IO-001', null, 2, ['rectangle_ocean.jpg'], { likes: 318, shares: 141 }],
     ['Released', 'Public Service', 'Social pension payout for indigent senior citizens',
-        'The MSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Labangtaytay, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
+        'The MSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Cogon, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
         'DH-001', null, 4, ['rectangle_coconut.jpg'], { likes: 206, shares: 77 }],
     ['Released', 'Health', 'Libreng bakuna: supplemental immunization for children 0 to 59 months',
-        'Ang Municipal Health Office at RHU Esperanza (LGU Complex, Labangtaytay) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
+        'Ang Municipal Health Office at RHU Castilla (LGU Complex, Cogon) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
         'DH-003', null, 6, ['rectangle_trees.jpg'], { likes: 154, shares: 63 }],
     ['Released', 'Public Service', 'Iskolar ng Bayan: applications open for the second semester',
-        'Graduating senior high school students and college students from Esperanza may apply for the municipal educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the MSWDO or apply through Tulong.',
+        'Graduating senior high school students and college students from Castilla may apply for the municipal educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the MSWDO or apply through Tulong.',
         'IO-001', null, 9, ['rectangle_sunset.jpg'], { likes: 233, shares: 98 }],
     ['Released', 'Advisory', 'Gale warning: small fishing boats advised not to sail',
-        'PAGASA has raised a gale warning over the seaboards of Masbate. Fisherfolk with small motorized and non-motorized bancas are advised not to go out to sea until the warning is lifted. Sea trips from Esperanza Port to Masbate City and Mobo are suspended. The Coast Guard and MDRRMO are monitoring Esperanza Bay and the coastline.',
-        'IO-001', null, 11, ['esperanza-boats.jpg'], { likes: 97, shares: 58, fbFailed: true }],
+        'PAGASA has raised a gale warning over the seaboards of Sorsogon. Fisherfolk with small motorized and non-motorized bancas are advised not to go out to sea until the warning is lifted. Sea trips from Castilla Port to Sorsogon City and Mobo are suspended. The Coast Guard and MDRRMO are monitoring Sorsogon Bay and the coastline.',
+        'IO-001', null, 11, ['rectangle_ocean.jpg'], { likes: 97, shares: 58, fbFailed: true }],
     ['Released', 'Livelihood', 'Fisherfolk registration (FishR) and boat engine distribution',
         'The Municipal Agriculture Office is updating the FishR registry. Registered fisherfolk may qualify for the distribution of marine engines and fishing gear from the provincial and national government. Bring a valid ID and your barangay certificate to the MAO, Municipal Hall.',
-        'MA-001', null, 14, ['esperanza-boats.jpg', 'rectangle_beach.jpg'], { likes: 121, shares: 40 }],
+        'MA-001', null, 14, ['rectangle_ocean.jpg', 'rectangle_beach.jpg'], { likes: 121, shares: 40 }],
     ['Released', 'Governance', 'Business permit renewal: Business One-Stop Shop at the Municipal Hall',
         'The Business Permits and Licensing Office will open the Business One-Stop Shop for the renewal of business permits. Treasurer, Assessor, BFP and Sanitary desks will be in one place at the Municipal Hall lobby. Renewal without surcharge until the 20th of January.',
         'MA-001', null, 16, ['rectangle_sunset.jpg'], { likes: 64, shares: 22 }],
-    ['Released', 'Health', 'Barangay Labangtaytay: free blood pressure and blood sugar screening',
-        'Every Wednesday morning, the Barangay Health Station of Labangtaytay offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
-        'BS-003', 'Labangtaytay', 18, ['rectangle_coconut.jpg'], { likes: 45, shares: 9 }],
-    ['Released', 'Community', 'Barangay Sorosimbajan coastal clean-up this Saturday',
-        'Join the barangay coastal clean-up along the Esperanza Bay shoreline of Sorosimbajan, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
-        'BS-002', 'Sorosimbajan', 21, ['rectangle_beach.jpg'], { likes: 58, shares: 14 }],
+    ['Released', 'Health', 'Barangay Cogon: free blood pressure and blood sugar screening',
+        'Every Wednesday morning, the Barangay Health Station of Cogon offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
+        'BS-003', 'Cogon', 18, ['rectangle_coconut.jpg'], { likes: 45, shares: 9 }],
+    ['Released', 'Community', 'Barangay Milagrosa coastal clean-up this Saturday',
+        'Join the barangay coastal clean-up along the Sorsogon Bay shoreline of Milagrosa, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
+        'BS-002', 'Milagrosa', 21, ['rectangle_beach.jpg'], { likes: 58, shares: 14 }],
     ['Released', 'Advisory', 'Road repair along the national highway: one-lane traffic',
-        'Road concreting along the national highway between Brgy. Poblacion and Brgy. Labangtaytay continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
+        'Road concreting along the national highway between Brgy. Poblacion and Brgy. Cogon continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
         'IO-001', null, 25, ['rectangle_trees.jpg'], { likes: 39, shares: 26 }],
-    ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Esperanza!',
-        'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Esperanza (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa municipal plaza, at sa ating PNP, BFP at MDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
-        'IO-001', null, 49, ['esperanza_festival.jpg', 'rectangle_sunset.jpg', 'rectangle_beach.jpg'], { likes: 512, shares: 167 }],
+    ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Castilla!',
+        'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Castilla (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa municipal plaza, at sa ating PNP, BFP at MDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
+        'IO-001', null, 49, ['castilla-town-hall.jpg', 'rectangle_sunset.jpg', 'rectangle_beach.jpg'], { likes: 512, shares: 167 }],
     ['Approved', 'Community', 'Christmas tree lighting at the Municipal Plaza',
         'Everyone is invited to the lighting of the municipal Christmas tree at the Municipal Plaza. Program starts at 6:00 PM with performances from our schools and barangays.',
         'IO-001', null, 1, ['rectangle_sunset.jpg'], { schedule: 3 }],
@@ -408,16 +408,16 @@ const ANNOUNCEMENTS = [
         'The OSCA and the MSWDO will visit the barangays to validate and replace damaged senior citizen IDs. Schedule to follow.',
         'IO-001', null, 2, ['rectangle_coconut.jpg'], {}],
     ['Rejected', 'Advisory', 'Price freeze on basic goods',
-        'A price freeze on basic necessities is in effect in Esperanza. Report overpricing to the Municipal Hall.',
+        'A price freeze on basic necessities is in effect in Castilla. Report overpricing to the Municipal Hall.',
         'DS-002', null, 3, [], { remarks: 'Please cite the DTI order and its effective dates, and the hotline for complaints, before this goes out.' }],
     ['Archived', 'Advisory', 'Class suspension: all levels, public and private',
-        'Classes at all levels, public and private, are suspended today in Esperanza due to the tropical depression. Stay indoors and monitor official announcements.',
+        'Classes at all levels, public and private, are suspended today in Castilla due to the tropical depression. Stay indoors and monitor official announcements.',
         'IO-001', null, 38, ['rectangle_ocean.jpg'], { likes: 402, shares: 210 }],
-    ['Archived', 'Community', 'Anibersaryo ng Pagkakatatag ng Esperanza',
-        'Ipinagdiriwang ng Bayan ng Esperanza ang anibersaryo ng pagkakatatag nito. Inaanyayahan ang lahat sa misa ng pasasalamat sa simbahan ng parokya, 7:00 AM, at sa programa sa municipal plaza kasunod ng civic parade ng mga barangay at paaralan.',
-        'IO-001', null, 118, ['esperanza_festival.jpg', 'rectangle_sunset.jpg'], { likes: 389, shares: 121 }],
+    ['Archived', 'Community', 'Anibersaryo ng Pagkakatatag ng Castilla',
+        'Ipinagdiriwang ng Bayan ng Castilla ang anibersaryo ng pagkakatatag nito. Inaanyayahan ang lahat sa misa ng pasasalamat sa simbahan ng parokya, 7:00 AM, at sa programa sa municipal plaza kasunod ng civic parade ng mga barangay at paaralan.',
+        'IO-001', null, 118, ['castilla-town-hall.jpg', 'rectangle_sunset.jpg'], { likes: 389, shares: 121 }],
     ['Archived', 'Health', 'Summer swimming safety reminder',
-        'Parents are reminded to watch over their children at the beach, along Esperanza Bay and at the Potingbato River. Lifeguards are posted on weekends at the public beach areas.',
+        'Parents are reminded to watch over their children at the beach, along Sorsogon Bay and at the Macalaya River. Lifeguards are posted on weekends at the public beach areas.',
         'IO-001', null, 190, ['rectangle_beach.jpg'], { likes: 88, shares: 12 }],
 ];
 
@@ -650,8 +650,8 @@ on('get', '/announcements/:id', ({ params }) => {
 
 const BANNER_PLAN = [
     // status, start offset, end offset, image (null offsets: the occasion's
-    // own dates in config/esperanza_site_content.php)
-    ['Archived', null, null, 'esperanza_festival.jpg'],
+    // own dates in config/castilla_site_content.php)
+    ['Archived', null, null, 'castilla-town-hall.jpg'],
     ['Released', -150, 30, 'rectangle_coconut.jpg'],
     ['Released', -20, 45, 'rectangle_sunset.jpg'],
     ['Released', -40, 60, 'rectangle_ocean.jpg'],
@@ -659,10 +659,10 @@ const BANNER_PLAN = [
 ];
 const banners = () => collection('admin_banners', () => {
     const r = rng(1401);
-    return (fixtures.esperanza_site_content?.banners || []).map((b, i) => {
+    return (fixtures.castilla_site_content?.banners || []).map((b, i) => {
         const [status, start, end, image] = BANNER_PLAN[i] || ['Draft', 0, 30, STOCK[i % STOCK.length]];
         return {
-            id: b.id, title: b.title, subtitle: b.subtitle, alt_text: `${b.title}: photo of Esperanza, Masbate`,
+            id: b.id, title: b.title, subtitle: b.subtitle, alt_text: `${b.title}: photo of Castilla, Sorsogon`,
             media_id: stockId(image), cta_label: b.cta_label, cta_route: b.cta_route, theme: b.theme,
             placement: 'home', status, audience: b.audience || 'Municipal', barangays: [], sectors: [],
             start_date: start === null ? b.start_date : dayOffset(start), end_date: end === null ? b.end_date : dayOffset(end), order: b.order ?? i + 1,
@@ -735,51 +735,51 @@ const CERT_BODY = 'This is to certify that :name actively participated in :event
 const EVENT_PLAN = [
     {
         key: 'christmas-tree-lighting-plaza', title: 'Christmas Tree Lighting at the Municipal Plaza', category: 'Community', status: 'Released', day: 5,
-        start: '18:00', end: '21:00', venue: 'Municipal Plaza, Esperanza', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 143,
-        description: 'The lighting of the municipal Christmas tree, with performances from Esperanza schools and barangays, a parol-making contest and food stalls.',
+        start: '18:00', end: '21:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 143,
+        description: 'The lighting of the municipal Christmas tree, with performances from Castilla schools and barangays, a parol-making contest and food stalls.',
     },
     {
         key: 'medical-dental-mission', title: 'Medical and Dental Mission', category: 'Health', status: 'Released', day: 12,
-        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Labangtaytay', barangay: null, images: ['rectangle_trees.jpg'], reminders: 86,
-        description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the Municipal Health Office and the Esperanza Rural Health Unit with partner doctors and dentists.',
+        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Cogon', barangay: null, images: ['rectangle_trees.jpg'], reminders: 86,
+        description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the Municipal Health Office and the Castilla Rural Health Unit with partner doctors and dentists.',
         registration: { open: true, capacity: 150, regs: 18 },
     },
     {
         key: 'community-disaster-drill', title: 'Community-Based Disaster Preparedness Drill', category: 'Advisory', status: 'Released', day: -9,
-        start: '08:00', end: '12:00', venue: 'Esperanza I Central School, Barangay Poblacion', barangay: null, images: ['rectangle_ocean.jpg'], reminders: 41,
-        description: 'A tsunami and storm-surge evacuation drill for the bay-front barangays of Esperanza Bay (Poblacion, San Roque and their neighbours), with first-aid and basic life support training by the MDRRMO.',
+        start: '08:00', end: '12:00', venue: 'Castilla I Central School, Barangay Poblacion', barangay: null, images: ['rectangle_ocean.jpg'], reminders: 41,
+        description: 'A tsunami and storm-surge evacuation drill for the bay-front barangays of Sorsogon Bay (Poblacion, San Roque and their neighbours), with first-aid and basic life support training by the MDRRMO.',
         registration: { open: true, capacity: 60, regs: 34, attended: true }, certificate: true,
     },
     {
         key: 'fish-processing-training', title: 'Livelihood Training: Fish Drying and Tinapa Making', category: 'Livelihood', status: 'Pending Review', day: 20,
-        start: '09:00', end: '16:00', venue: 'Barangay Sorosimbajan Multi-Purpose Hall', barangay: 'Sorosimbajan', images: ['esperanza-boats.jpg'], reminders: 0,
+        start: '09:00', end: '16:00', venue: 'Barangay Milagrosa Multi-Purpose Hall', barangay: 'Milagrosa', images: ['rectangle_ocean.jpg'], reminders: 0,
         description: 'A one-day hands-on training for fisherfolk families on fish drying, smoking (tinapa) and packaging, with the Municipal Agriculture Office.',
         registration: { open: true, capacity: 40, regs: 0 }, certificate: true,
     },
     {
-        key: 'youth-sports-festival', title: 'Esperanza Youth Sports Festival', category: 'Community', status: 'Draft', day: 35,
-        start: '07:00', end: null, venue: 'Esperanza National Comprehensive High School, Iligan', barangay: null, images: ['rectangle_beach.jpg'], reminders: 0,
+        key: 'youth-sports-festival', title: 'Castilla Youth Sports Festival', category: 'Community', status: 'Draft', day: 35,
+        start: '07:00', end: null, venue: 'Castilla National Comprehensive High School, Caburacan', barangay: null, images: ['rectangle_beach.jpg'], reminders: 0,
         description: 'Basketball, volleyball and athletics for the youth of all 49 barangays.',
     },
     {
         key: 'mangrove-tree-planting', title: 'Mangrove Tree Planting', category: 'Community', status: 'Rejected', day: 25,
-        start: '06:00', end: '10:00', venue: 'Coastal area, Barangay Labangtaytay', barangay: 'Labangtaytay', images: ['rectangle_coconut.jpg'], reminders: 0,
-        description: 'Planting of mangrove propagules along the Esperanza Bay shoreline.', remarks: 'Please coordinate the site with the MENRO first and add the assembly point.',
+        start: '06:00', end: '10:00', venue: 'Coastal area, Barangay Cogon', barangay: 'Cogon', images: ['rectangle_coconut.jpg'], reminders: 0,
+        description: 'Planting of mangrove propagules along the Sorsogon Bay shoreline.', remarks: 'Please coordinate the site with the MENRO first and add the assembly point.',
     },
     {
-        key: 'fiesta-mass-and-procession', title: 'Fiesta ng Esperanza: Fiesta Mass and Procession', category: 'Community', status: 'Archived', day: -50,
-        start: '07:00', end: '11:00', venue: 'Parish Church, Esperanza', barangay: null, images: ['esperanza_festival.jpg'], reminders: 212,
-        description: 'The town fiesta: the Mass at the parish church and the procession, closing the Fiesta ng Esperanza.',
+        key: 'fiesta-mass-and-procession', title: 'Fiesta ng Castilla: Fiesta Mass and Procession', category: 'Community', status: 'Archived', day: -50,
+        start: '07:00', end: '11:00', venue: 'Parish Church, Castilla', barangay: null, images: ['castilla-town-hall.jpg'], reminders: 212,
+        description: 'The town fiesta: the Mass at the parish church and the procession, closing the Fiesta ng Castilla.',
     },
     {
-        key: 'fiesta-street-dancing', title: 'Fiesta ng Esperanza 2026: Street Dancing and Float Parade', category: 'Community', status: 'Archived', day: -51,
-        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Esperanza', barangay: null, images: ['esperanza_festival.jpg', 'esperanza-boats.jpg'], reminders: 187,
-        description: 'The barangays\' street dancing and float parade from Esperanza Port to the municipal plaza, the highlight of the Fiesta ng Esperanza (14–21 August).',
+        key: 'fiesta-street-dancing', title: 'Fiesta ng Castilla 2026: Street Dancing and Float Parade', category: 'Community', status: 'Archived', day: -51,
+        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['castilla-town-hall.jpg', 'rectangle_ocean.jpg'], reminders: 187,
+        description: 'The barangays\' street dancing and float parade from Castilla Port to the municipal plaza, the highlight of the Fiesta ng Castilla (14–21 August).',
     },
     {
-        key: 'founding-anniversary', title: 'Founding Anniversary of Esperanza', category: 'Community', status: 'Archived', day: -117,
-        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Esperanza', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 164,
-        description: 'Thanksgiving Mass at the parish church, civic parade and program marking the founding of Esperanza.',
+        key: 'founding-anniversary', title: 'Founding Anniversary of Castilla', category: 'Community', status: 'Archived', day: -117,
+        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 164,
+        description: 'Thanksgiving Mass at the parish church, civic parade and program marking the founding of Castilla.',
     },
 ];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -907,7 +907,7 @@ function postEventToBalita(e) {
     const when = new Date(manilaAt(e.date, e.start_time || '08:00')).toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' });
     const a = {
         id: nextId(rows), title: e.title, category: e.category || 'Community', barangay: e.barangay || null, official: true,
-        body: `${e.description || ''}\n\nWhen: ${when}${e.start_time ? ', ' + clockWords(e.start_time) : ''}\nWhere: ${e.venue || 'Esperanza, Masbate'}`.trim(),
+        body: `${e.description || ''}\n\nWhen: ${when}${e.start_time ? ', ' + clockWords(e.start_time) : ''}\nWhere: ${e.venue || 'Castilla, Sorsogon'}`.trim(),
         author: u.name, author_id: u.employee_id, status: 'Released', created_at: nowIso(), published_at: nowIso(), publish_at: null,
         likes: 0, shares: 0, review_remarks: null, media_ids: [...(e.media_ids || [])],
         event: { key: e.key, title: e.title, date: e.date }, facebook: null, archived_at: null,
@@ -1124,29 +1124,29 @@ on('post', '/admin/blotter', ({ body }) => {
 
 const OFFICES = [
     // name, short, head, position, phone, email, services, active.
-    // The LGU's offices (config/esperanza.php offices). A name that is also an
+    // The LGU's offices (config/castilla.php offices). A name that is also an
     // account's department or a catalog office stays exactly as those spell it.
-    ['Office of the Municipal Mayor', 'Mayor’s Office', MAYOR, 'Municipal Mayor', '(056) 311-1001', 'mayor@esperanza.gov.ph', 3, true],
-    ['Office of the Municipal Vice Mayor / Sangguniang Bayan', 'SB', VICE_MAYOR, 'Municipal Vice Mayor and Presiding Officer, Sangguniang Bayan', '(056) 311-1002', 'sb@esperanza.gov.ph', 1, true],
-    ['Municipal Social Welfare & Development Office', 'MSWDO', 'Corazon Villareal', 'Municipal Social Welfare and Development Officer', '(056) 311-1003', 'mswdo@esperanza.gov.ph', 25, true],
-    ['Municipal Disaster Risk Reduction and Management Office', 'MDRRMO', 'Arnel D. Bonto', 'MDRRM Officer', MDRRMO_HOTLINE, 'mdrrmo@esperanza.gov.ph', 2, true],
-    ['Office of the Municipal Civil Registrar', 'MCR', 'Marivic Ong', 'Municipal Civil Registrar', '(056) 311-1005', 'mcr@esperanza.gov.ph', 7, true],
-    ["Municipal Treasurer's Office", 'MTO', 'Rogelio M. Gamba', 'Municipal Treasurer', '(056) 311-1006', 'treasury@esperanza.gov.ph', 2, true],
-    ["Municipal Assessor's Office", 'Assessor', 'Analyn P. Habla', 'Municipal Assessor', '(056) 311-1007', 'assessor@esperanza.gov.ph', 2, true],
-    ['Municipal Accounting Office', 'Accounting', 'Lorna B. Gallanosa', 'Municipal Accountant', '(056) 311-1017', 'accounting@esperanza.gov.ph', 0, true],
-    ['Municipal Budget Office', 'Budget', 'Josephine D. Hamor', 'Municipal Budget Officer', '(056) 311-1018', 'budget@esperanza.gov.ph', 0, true],
-    ['Municipal Planning & Development Office', 'MPDO', 'Engr. Noel B. Lomibao', 'Municipal Planning and Development Coordinator', '(056) 311-1008', 'mpdo@esperanza.gov.ph', 1, true],
-    ['Municipal Engineering Office', 'MEO', 'Engr. Danilo S. Furio', 'Municipal Engineer', '(056) 311-1011', 'engineering@esperanza.gov.ph', 2, true],
-    ['Municipal Health Office', 'RHU', 'Dr. Leilani Domingo', 'Municipal Health Officer, Rural Health Unit (LGU Complex, Labangtaytay)', '(056) 311-1009', 'rhu@esperanza.gov.ph', 4, true],
-    ['Municipal Agriculture Office', 'MAO', 'Rodel F. Gerona', 'Municipal Agriculturist', '(056) 311-1010', 'agri@esperanza.gov.ph', 1, true],
-    ['Human Resource Management Office', 'HRMO', 'Rowena T. Ocfemia', 'HRM Officer', '(056) 311-1013', 'hrmo@esperanza.gov.ph', 0, true],
-    ['General Services Office', 'GSO', 'Ernesto P. Dasco', 'General Services Officer', '(056) 311-1019', 'gso@esperanza.gov.ph', 0, true],
-    ['Municipal Environment and Natural Resources Office', 'MENRO', 'Marlon G. Golpeo', 'Municipal Environment and Natural Resources Officer', '(056) 311-1020', 'menro@esperanza.gov.ph', 0, true],
-    ['Municipal Tourism Office', 'Tourism', 'Grace M. Tolosa', 'Tourism Officer', '(056) 311-1016', 'tourism@esperanza.gov.ph', 1, true],
-    ['Public Employment Service Office', 'PESO', 'Aileen R. Labalan', 'PESO Manager', '(056) 311-1021', 'peso@esperanza.gov.ph', 5, true],
-    ['Business Permits & Licensing Office', 'BPLO', 'Kristine A. Lanuza', 'BPLO Head', '(056) 311-1012', 'bplo@esperanza.gov.ph', 2, true],
-    ['Municipal Information Office', 'MIO', 'Jerome C. Berdin', 'Municipal Information Officer', '(056) 311-1014', 'info@esperanza.gov.ph', 0, true],
-    ['ICT Office', 'ICT', 'Paolo Reyes', 'ICT Officer', '(056) 333-1099', 'support@esperanza.gov.ph', 0, true],
+    ['Office of the Municipal Mayor', 'Mayor’s Office', MAYOR, 'Municipal Mayor', '(056) 311-1001', 'mayor@castilla.gov.ph', 3, true],
+    ['Office of the Municipal Vice Mayor / Sangguniang Bayan', 'SB', VICE_MAYOR, 'Municipal Vice Mayor and Presiding Officer, Sangguniang Bayan', '(056) 311-1002', 'sb@castilla.gov.ph', 1, true],
+    ['Municipal Social Welfare & Development Office', 'MSWDO', 'Corazon Villareal', 'Municipal Social Welfare and Development Officer', '(056) 311-1003', 'mswdo@castilla.gov.ph', 25, true],
+    ['Municipal Disaster Risk Reduction and Management Office', 'MDRRMO', 'Arnel D. Bonto', 'MDRRM Officer', MDRRMO_HOTLINE, 'mdrrmo@castilla.gov.ph', 2, true],
+    ['Office of the Municipal Civil Registrar', 'MCR', 'Marivic Ong', 'Municipal Civil Registrar', '(056) 311-1005', 'mcr@castilla.gov.ph', 7, true],
+    ["Municipal Treasurer's Office", 'MTO', 'Rogelio M. Gamba', 'Municipal Treasurer', '(056) 311-1006', 'treasury@castilla.gov.ph', 2, true],
+    ["Municipal Assessor's Office", 'Assessor', 'Analyn P. Habla', 'Municipal Assessor', '(056) 311-1007', 'assessor@castilla.gov.ph', 2, true],
+    ['Municipal Accounting Office', 'Accounting', 'Lorna B. Gallanosa', 'Municipal Accountant', '(056) 311-1017', 'accounting@castilla.gov.ph', 0, true],
+    ['Municipal Budget Office', 'Budget', 'Josephine D. Hamor', 'Municipal Budget Officer', '(056) 311-1018', 'budget@castilla.gov.ph', 0, true],
+    ['Municipal Planning & Development Office', 'MPDO', 'Engr. Noel B. Lomibao', 'Municipal Planning and Development Coordinator', '(056) 311-1008', 'mpdo@castilla.gov.ph', 1, true],
+    ['Municipal Engineering Office', 'MEO', 'Engr. Danilo S. Furio', 'Municipal Engineer', '(056) 311-1011', 'engineering@castilla.gov.ph', 2, true],
+    ['Municipal Health Office', 'RHU', 'Dr. Leilani Domingo', 'Municipal Health Officer, Rural Health Unit (LGU Complex, Cogon)', '(056) 311-1009', 'rhu@castilla.gov.ph', 4, true],
+    ['Municipal Agriculture Office', 'MAO', 'Rodel F. Gerona', 'Municipal Agriculturist', '(056) 311-1010', 'agri@castilla.gov.ph', 1, true],
+    ['Human Resource Management Office', 'HRMO', 'Rowena T. Ocfemia', 'HRM Officer', '(056) 311-1013', 'hrmo@castilla.gov.ph', 0, true],
+    ['General Services Office', 'GSO', 'Ernesto P. Dasco', 'General Services Officer', '(056) 311-1019', 'gso@castilla.gov.ph', 0, true],
+    ['Municipal Environment and Natural Resources Office', 'MENRO', 'Marlon G. Golpeo', 'Municipal Environment and Natural Resources Officer', '(056) 311-1020', 'menro@castilla.gov.ph', 0, true],
+    ['Municipal Tourism Office', 'Tourism', 'Grace M. Tolosa', 'Tourism Officer', '(056) 311-1016', 'tourism@castilla.gov.ph', 1, true],
+    ['Public Employment Service Office', 'PESO', 'Aileen R. Labalan', 'PESO Manager', '(056) 311-1021', 'peso@castilla.gov.ph', 5, true],
+    ['Business Permits & Licensing Office', 'BPLO', 'Kristine A. Lanuza', 'BPLO Head', '(056) 311-1012', 'bplo@castilla.gov.ph', 2, true],
+    ['Municipal Information Office', 'MIO', 'Jerome C. Berdin', 'Municipal Information Officer', '(056) 311-1014', 'info@castilla.gov.ph', 0, true],
+    ['ICT Office', 'ICT', 'Paolo Reyes', 'ICT Officer', '(056) 333-1099', 'support@castilla.gov.ph', 0, true],
 ];
 
 const offices = () => collection('admin_offices', () => OFFICES.map(([name, short, , , , , services, active], i) => ({
@@ -1537,7 +1537,7 @@ const FAQS = [
     ['How do I change my mobile number?', 'Go to Profile, then Account, and change your number. You will receive an OTP on the new number to confirm it.', 'Account', 9, 5],
 ];
 const TUTORIALS = [
-    ['Creating your Esperanza account', 'Getting started', '2:45', 'user-round-check', 'Sign up, confirm your number and complete your profile.', 31, 2],
+    ['Creating your Castilla account', 'Getting started', '2:45', 'user-round-check', 'Sign up, confirm your number and complete your profile.', 31, 2],
     ['Requesting a document in Dokyu', 'Dokyu', '3:10', 'file-text', 'From choosing a document to downloading or claiming it.', 26, 3],
     ['Applying for assistance in Tulong', 'Tulong', '3:40', 'hand-heart', 'What to prepare and how to follow up your application.', 19, 1],
     ['Reporting an incident', 'Sakuna', '1:55', 'bell', 'Report flooding, landslides and other incidents in your barangay.', 11, 0],
@@ -1545,19 +1545,19 @@ const TUTORIALS = [
 ];
 const rateKey = (text) => Array.from(String(text || '').trim()).slice(0, 160).join('');
 const siteContent = () => collection('admin_site_content', () => {
-    const sc = fixtures.esperanza_site_content || {};
+    const sc = fixtures.castilla_site_content || {};
     const help = (rows, keyIndex, yesIndex) => Object.fromEntries(rows.map((row) => [rateKey(row[keyIndex]), { helpful: row[yesIndex], not_helpful: row[yesIndex + 1] }]));
     return {
         privacy: { ...clone(sc.privacy_policy || {}), version: 3 },
         terms: { ...clone(sc.terms_conditions || {}), version: 2 },
         support: { title: 'Support Information', effective_date: sc.support?.last_updated || dayOffset(-60), ...clone(sc.support || {}), version: 4, sections: [] },
         faqs: {
-            title: 'Frequently Asked Questions', intro: 'Answers to what residents ask most about Esperanza’s online services.', version: 2,
+            title: 'Frequently Asked Questions', intro: 'Answers to what residents ask most about Castilla’s online services.', version: 2,
             effective_date: dayOffset(-40), last_updated: dayOffset(-40), last_updated_by: 'Paolo Reyes',
             sections: FAQS.map(([q, a, category]) => ({ q, a, category })), helpfulness: help(FAQS, 0, 3),
         },
         tutorials: {
-            title: 'Video Tutorials', intro: 'Short videos on using the Esperanza app and website.', version: 1,
+            title: 'Video Tutorials', intro: 'Short videos on using the Castilla app and website.', version: 1,
             effective_date: dayOffset(-75), last_updated: dayOffset(-75), last_updated_by: 'Paolo Reyes',
             sections: TUTORIALS.map(([title, category, duration, icon, description]) => ({ title, category, duration, icon, url: '', description })),
             helpfulness: help(TUTORIALS, 0, 5),
@@ -1624,11 +1624,11 @@ const settings = () => collection('admin_settings', () => ({
         new_document_requests: true, new_assistance_requests: true, new_incident_reports: true,
         overdue_requests: true, weekly_summary: false, balita_reviews: true,
     },
-    branding: { theme: 'Brand Blue', municipality_name: null, version: 2, effective_date: dayOffset(-14), published_by: 'Ricardo Villanueva', seal_url: SEAL },
+    branding: { theme: 'Castilla Red', municipality_name: null, version: 2, effective_date: dayOffset(-14), published_by: 'Ricardo Villanueva', seal_url: SEAL },
 }));
-const THEMES = ['Brand Blue', 'Navy', 'Gold', 'Emerald'];
+const THEMES = ['Castilla Red', 'Navy', 'Gold', 'Emerald'];
 
-on('get', '/admin/settings/general', () => one({ municipality: 'Esperanza', province: 'Masbate', region: fixtures.esperanza?.region || 'Region V (Bicol Region)', settings: clone(settings().general) }));
+on('get', '/admin/settings/general', () => one({ municipality: 'Castilla', province: 'Sorsogon', region: fixtures.castilla?.region || 'Region V (Bicol Region)', settings: clone(settings().general) }));
 on('put', '/admin/settings/general', ({ body }) => {
     const g = settings().general;
     const entries = body.key ? [[body.key, body.value]] : Object.entries(body);
@@ -1639,7 +1639,7 @@ on('put', '/admin/settings/general', ({ body }) => {
         audit('settings', 'settings.updated', 'setting', k, { value: before }, { value: v });
     });
     persist('admin_settings');
-    return one({ municipality: 'Esperanza', province: 'Masbate', settings: clone(g) });
+    return one({ municipality: 'Castilla', province: 'Sorsogon', settings: clone(g) });
 });
 on('get', '/admin/settings/notifications', () => one(clone(settings().notifications)));
 on('put', '/admin/settings/notifications', ({ body }) => {
@@ -1671,7 +1671,7 @@ on('get', '/portal-settings', () => {
     return one({
         default_language: s.general.default_language === 'Filipino' ? 'fil' : 'en',
         branding: { theme: s.branding.theme, municipality_name: s.branding.municipality_name, version: s.branding.version, seal_url: SEAL },
-        municipality: 'Esperanza', province: 'Masbate',
+        municipality: 'Castilla', province: 'Sorsogon',
     });
 });
 
@@ -1700,13 +1700,13 @@ on('get', '/admin/system/status', () => {
         background: {
             scheduler_last_run: new Date(now - 35000).toISOString(), queued_jobs: 0, failed_jobs: 0,
             scheduled: [
-                { task: 'esperanza:notifications deliver', expression: '* * * * *', next_due: nextAt(60000) },
+                { task: 'castilla:notifications deliver', expression: '* * * * *', next_due: nextAt(60000) },
                 { task: 'scheduler-heartbeat', expression: '* * * * *', next_due: nextAt(60000) },
-                { task: 'esperanza:identity-checks', expression: '*/5 * * * *', next_due: nextAt(300000) },
-                { task: 'esperanza:event-reminders', expression: '0 * * * *', next_due: nextAt(3600000) },
-                { task: 'esperanza:notifications overdue', expression: '0 8 * * *', next_due: nextDaily(8) },
-                { task: 'esperanza:appointment-reminders', expression: '0 8 * * *', next_due: nextDaily(8) },
-                { task: 'esperanza:notifications weekly', expression: '0 8 * * 1', next_due: nextDaily(8, 1) },
+                { task: 'castilla:identity-checks', expression: '*/5 * * * *', next_due: nextAt(300000) },
+                { task: 'castilla:event-reminders', expression: '0 * * * *', next_due: nextAt(3600000) },
+                { task: 'castilla:notifications overdue', expression: '0 8 * * *', next_due: nextDaily(8) },
+                { task: 'castilla:appointment-reminders', expression: '0 8 * * *', next_due: nextDaily(8) },
+                { task: 'castilla:notifications weekly', expression: '0 8 * * 1', next_due: nextDaily(8, 1) },
             ],
         },
         notifications_24h: {
@@ -1716,7 +1716,7 @@ on('get', '/admin/system/status', () => {
             sms: { Cancelled: 18 },
         },
         integrations: {
-            mail: { driver: 'smtp', from: 'no-reply@esperanza.gov.ph', sends: true },
+            mail: { driver: 'smtp', from: 'no-reply@castilla.gov.ph', sends: true },
             sms: { driver: null, sends: false, note: 'No SMS gateway is connected: residents are told in the app and by email.' },
             identity_checks: { driver: 'didit', key_set: true, environment: 'live' },
             upload_scanning: { mode: 'clamav', note: 'Every upload is scanned before it is kept.', stub_allowed: false },
@@ -1726,7 +1726,7 @@ on('get', '/admin/system/status', () => {
         storage: { free_bytes: 171.4 * 1024 ** 3, total_bytes: 256 * 1024 ** 3 },
         backup: {
             status: 'ok', finished_at: backupAt.toISOString(), size_bytes: 1.86 * 1024 ** 3,
-            file: `esperanza-${backupAt.toLocaleDateString('en-CA', { timeZone: TZ })}.sql.gz`, destination: 'Off-site storage',
+            file: `castilla-${backupAt.toLocaleDateString('en-CA', { timeZone: TZ })}.sql.gz`, destination: 'Off-site storage',
         },
     });
 });

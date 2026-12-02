@@ -23,7 +23,7 @@ class QaRunFixesTest extends TestCase
 
         $this->assertStringContainsString('function permissionMap(raw)', $app);
         $this->assertStringContainsString('permissions: permissionMap(raw.permissions)', $app);
-        $this->assertStringContainsString("account: withPermissionMap(readJson('esperanza_session'))", $app, 'an account cached before the fix is read too');
+        $this->assertStringContainsString("account: withPermissionMap(readJson('castilla_session'))", $app, 'an account cached before the fix is read too');
     }
 
     /** The Sakuna bar showed a Red Alert and a July 2026 monsoon; the Dokyu queue a 2.4-day average. Neither was real. */
@@ -45,7 +45,7 @@ class QaRunFixesTest extends TestCase
     public function test_the_bdrrmc_capture_forms_start_blank_and_save_to_the_server(): void
     {
         $view = $this->source('resources/views/admin/partials/sakuna/tab-bdrrmc-forms.blade.php');
-        foreach (['Rodrigo M. Panganiban', 'value="LABANGTAYTAY" readonly', 'Capture form saved.', 'Form sent to printer.', 'CACHILA', 'BRUZA'] as $fake) {
+        foreach (['Rodrigo M. Panganiban', 'value="COGON" readonly', 'Capture form saved.', 'Form sent to printer.', 'CACHILA', 'BRUZA'] as $fake) {
             $this->assertStringNotContainsString($fake, $view, "still in the forms: {$fake}");
         }
         $this->assertStringContainsString("'/admin/sakuna/bdrrmc-forms/' + key + '/submit'", $view, 'Save submits to the server');
@@ -245,7 +245,7 @@ class QaRunFixesTest extends TestCase
 
     public function test_missing_persons_has_its_tab_widget_and_permission(): void
     {
-        $roles = collect(config('esperanza_rbac.roles'))->keyBy('key');
+        $roles = collect(config('castilla_rbac.roles'))->keyBy('key');
         $this->assertSame(['view', 'create', 'edit', 'close'], $roles['super_admin']['permissions']['sakuna_missing']);
         $this->assertSame(['view'], $roles['municipal_admin']['permissions']['sakuna_missing']);
         $this->assertArrayNotHasKey('sakuna_missing', $roles['records_officer']['permissions']);
@@ -309,7 +309,7 @@ class QaRunFixesTest extends TestCase
         // The Municipal Information Office as a department (2026-11-02): MIO
         // Staff write and send for review, held to their own office, with
         // their own note; the Municipal Information Officer is their head.
-        $staff = collect(config('esperanza_rbac.roles'))->keyBy('key')['mio_staff'];
+        $staff = collect(config('castilla_rbac.roles'))->keyBy('key')['mio_staff'];
         $this->assertSame('MIO Staff', $staff['name']);
         $this->assertSame([
             'comm_news' => ['view', 'create', 'edit', 'review'],

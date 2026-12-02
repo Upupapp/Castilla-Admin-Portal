@@ -21,8 +21,8 @@
     $page = route('admin.notifications');
 @endphp
 <div class="{{ $citizen ? 'relative' : 'sm:relative' }}" x-data="dropdown" @click.outside="close" @keydown.escape.window="open && close()">
-    {{-- How many are unread, not just whether (Esperanza QA, 2026-10-07); nothing at all when every notification is read. --}}
-    <button @click="toggle" aria-label="Notifications" :aria-expanded="open" @if($citizen) :aria-label="{{ $S }}.unreadCount ? 'Notifications, ' + {{ $S }}.unreadCount + ' unread' : 'Notifications'" @endif class="relative w-11 h-11 rounded-2xl surface-glass-sm grid place-items-center text-ink-body hover:text-brand-600 transition-colors">
+    {{-- How many are unread, not just whether (Castilla QA, 2026-10-07); nothing at all when every notification is read. --}}
+    <button @click="toggle" aria-label="Notifications" :aria-expanded="open" @if($citizen) :aria-label="{{ $S }}.unreadCount ? 'Notifications, ' + {{ $S }}.unreadCount + ' unread' : 'Notifications'" @endif class="relative w-10 h-10 rounded-[10px] border border-line bg-white grid place-items-center text-ink-body hover:text-brand-600 hover:bg-well transition-colors">
         <i data-lucide="bell" class="w-5 h-5"></i>
         @if($citizen)
             <span class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 inline-flex items-center justify-center rounded-full clay-gold ring-2 ring-white text-[10.5px] font-extrabold leading-none"
@@ -39,7 +39,7 @@
         x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
         x-cloak
-        class="{{ $citizen ? 'absolute right-0 mt-2 w-[24rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:right-3 max-sm:mt-0 max-sm:w-auto' : 'absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))]' }} surface-glass rounded-[22px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right"
+        class="{{ $citizen ? 'absolute right-0 mt-2 w-[24rem] max-sm:fixed max-sm:inset-x-3 max-sm:top-20 max-sm:right-3 max-sm:mt-0 max-sm:w-auto' : 'absolute right-0 mt-2 w-[min(24rem,calc(100vw-2rem))]' }} surface-glass rounded-[14px] shadow-float border-white/90 overflow-hidden z-50 origin-top-right"
     >
         <div class="flex items-center gap-2 pl-4 pr-2 pt-2.5 pb-2">
             <p class="flex-1 text-sm font-bold text-ink">{{ $t('Notifications', 'Mga Abiso') }}</p>

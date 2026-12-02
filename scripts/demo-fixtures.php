@@ -1,7 +1,7 @@
 <?php
 
 // Exports the config fixtures the in-browser demo backend reads
-// (resources/js/api/demo/) to JSON. Run after changing config/esperanza*.php:
+// (resources/js/api/demo/) to JSON. Run after changing config/castilla*.php:
 //   php scripts/demo-fixtures.php
 
 require __DIR__.'/../vendor/autoload.php';
@@ -9,7 +9,7 @@ $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 $out = [];
-foreach (glob(__DIR__.'/../config/esperanza*.php') as $file) {
+foreach (glob(__DIR__.'/../config/castilla*.php') as $file) {
     $key = basename($file, '.php');
     $out[$key] = config($key);
 }

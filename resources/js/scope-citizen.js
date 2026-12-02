@@ -49,12 +49,12 @@ const memory = {
     },
 };
 
-/** Today in Esperanza (UTC+8 all year), YYYY-MM-DD; `days` later when given. */
+/** Today in Castilla (UTC+8 all year), YYYY-MM-DD; `days` later when given. */
 function manilaDay(days = 0) {
     return new Date(Date.now() + 8 * 3600000 + days * 86400000).toISOString().slice(0, 10);
 }
 
-/** 'Oct 15, 2026'. A bare YYYY-MM-DD is that day in Esperanza, not UTC midnight. */
+/** 'Oct 15, 2026'. A bare YYYY-MM-DD is that day in Castilla, not UTC midnight. */
 function fmtDate(value, extra = {}) {
     if (!value) return '';
     const bare = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
@@ -63,7 +63,7 @@ function fmtDate(value, extra = {}) {
     return d.toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric', ...extra, timeZone: bare ? 'UTC' : TZ });
 }
 
-/** 'Oct 15, 2026, 9:30 AM', Esperanza time. */
+/** 'Oct 15, 2026, 9:30 AM', Castilla time. */
 function fmtDateTime(value) {
     if (!value) return '';
     const d = new Date(value);
@@ -263,7 +263,7 @@ function calendarWindow(date, time) {
         const next = new Date(Date.UTC(y, mo - 1, d + 1));
         return { allDay: true, start: '' + y + pad(mo) + pad(d), end: next.toISOString().slice(0, 10).replace(/-/g, '') };
     }
-    // Esperanza is UTC+8 with no daylight saving: 8:00 there is 00:00Z.
+    // Castilla is UTC+8 with no daylight saving: 8:00 there is 00:00Z.
     const at = (mins) => utcStamp(new Date(Date.UTC(y, mo - 1, d, 0, mins - 480)));
     return { allDay: false, start: at(span.start), end: at(span.end) };
 }
@@ -273,7 +273,7 @@ function buildIcs(ev) {
     const when = calendarWindow(ev.date, ev.time);
     if (!when) return null;
     const lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LGU Esperanza//Citizen Portal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LGU Castilla//Citizen Portal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
         'BEGIN:VEVENT',
         'UID:' + ev.uid,
         'DTSTAMP:' + utcStamp(new Date()),
@@ -725,7 +725,7 @@ function citizenAppointments(links = {}) {
         },
         saveToCalendar(a) {
             const ok = downloadIcs({
-                uid: a.ref + '@esperanza.gov.ph',
+                uid: a.ref + '@castilla.gov.ph',
                 title: 'Appointment ' + a.ref + ' – ' + (a.place || a.office || ''),
                 date: a.date,
                 time: a.start_time + (a.end_time ? '-' + a.end_time : ''),
@@ -1111,10 +1111,10 @@ function supportDesk() {
             const you = this.t('You', 'Ikaw');
             const list = [{ key: 'first', from: 'citizen', name: you, body: t.body, at: t.created_at }];
             const replies = Array.isArray(t.messages) ? t.messages : [];
-            replies.forEach((m, i) => list.push({ key: 'm' + i, from: m.from, name: m.from === 'staff' ? (m.name || 'LGU Esperanza') : you, body: m.body, at: m.at }));
+            replies.forEach((m, i) => list.push({ key: 'm' + i, from: m.from, name: m.from === 'staff' ? (m.name || 'LGU Castilla') : you, body: m.body, at: m.at }));
             // A ticket answered before conversations existed (2026-10-15) has its one reply here.
             if (t.response && !replies.some((m) => m.from === 'staff')) {
-                list.push({ key: 'response', from: 'staff', name: 'LGU Esperanza', body: t.response, at: t.responded_at });
+                list.push({ key: 'response', from: 'staff', name: 'LGU Castilla', body: t.response, at: t.responded_at });
             }
             return list;
         },
@@ -1175,7 +1175,7 @@ function supportDesk() {
 /** "Was this helpful?" on one FAQ: posted, and remembered on this device. */
 function helpFeedback(docKey, item) {
     const key = String(item || '').trim().slice(0, 160);
-    const STORE = 'esperanza_help_votes';
+    const STORE = 'castilla_help_votes';
     return {
         vote: null,
         sending: false,
@@ -1220,7 +1220,7 @@ function eventTimeRange(e) {
 /**
  * Whether an event is over: now is past its `ends_at` (its end time, or the
  * end of its day without one; owner, Sprint 4). Without `ends_at` (a server
- * from before it), once its day has passed in Esperanza, as before.
+ * from before it), once its day has passed in Castilla, as before.
  */
 function eventEnded(e) {
     const ends = e?.ends_at ? Date.parse(e.ends_at) : NaN;
@@ -1243,11 +1243,11 @@ function eventCalendar() {
     // The page keys its events by date (event.key), so the date and title
     // make the UID: two events on one day must not replace each other.
     const details = (e) => ({
-        uid: e.date + '-' + slug(e.title || e.name) + '@esperanza.gov.ph',
+        uid: e.date + '-' + slug(e.title || e.name) + '@castilla.gov.ph',
         title: e.title || e.name || 'Event',
         date: e.date,
         time: e.time,
-        place: [e.venue, e.barangay ? 'Brgy. ' + e.barangay : null, 'Esperanza, Masbate'].filter(Boolean).join(', '),
+        place: [e.venue, e.barangay ? 'Brgy. ' + e.barangay : null, 'Castilla, Sorsogon'].filter(Boolean).join(', '),
         description: [e.description, e.time ? tr('Time: ', 'Oras: ') + e.time : null].filter(Boolean).join('\n'),
     });
     return {
@@ -1314,7 +1314,7 @@ function eventCalendar() {
 
 // ======================================================= Request tracking
 
-const SURVEY_STORE = 'esperanza_surveys';
+const SURVEY_STORE = 'castilla_surveys';
 const RATINGS = { 1: ['Very poor', 'Napakahina'], 2: ['Poor', 'Mahina'], 3: ['Fair', 'Katamtaman'], 4: ['Good', 'Maganda'], 5: ['Excellent', 'Napakahusay'] };
 
 /**
@@ -1511,7 +1511,7 @@ function requestExtras(kind, links = {}) {
             if (this.downloading) return;
             this.downloading = true;
             try {
-                await downloadSheet(document.getElementById('scope-print-sheet'), (this.sheetKind === 'notice' ? 'Esperanza-Approval-Notice-' : 'Esperanza-Request-Slip-') + (this.r?.ref || '') + '.pdf');
+                await downloadSheet(document.getElementById('scope-print-sheet'), (this.sheetKind === 'notice' ? 'Castilla-Approval-Notice-' : 'Castilla-Request-Slip-') + (this.r?.ref || '') + '.pdf');
             } finally {
                 this.downloading = false;
             }
@@ -1652,7 +1652,7 @@ const INCIDENT_STEPS = {
     reject: ['Not confirmed by the office', 'Hindi nakumpirma ng opisina'],
 };
 const MAX_INCIDENT_PHOTOS = 3;
-// The server's image limit (esperanza.uploads.max_image_bytes, UploadService
+// The server's image limit (castilla.uploads.max_image_bytes, UploadService
 // guardSize): 5 MB. The form used to promise 10 MB and send the raw camera
 // file, which the server then refused (QA 2026-11-18 #241). A bigger photo is
 // now made smaller here first (shrinkPhoto); only one that cannot be brought
@@ -1871,7 +1871,7 @@ function citizenEmergency() {
             if (c && c.lat !== null && c.lng !== null && c.lat !== undefined && c.lng !== undefined) {
                 return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.lat + ',' + c.lng);
             }
-            const query = [c?.name, c?.address, c?.barangay ? 'Brgy. ' + c.barangay : null, 'Esperanza, Masbate'].filter(Boolean).join(', ');
+            const query = [c?.name, c?.address, c?.barangay ? 'Brgy. ' + c.barangay : null, 'Castilla, Sorsogon'].filter(Boolean).join(', ');
             return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
         },
         openCentre(c) {
@@ -2198,7 +2198,7 @@ function balitaFeed() {
 
         fromAnnouncement(a) {
             return {
-                key: 'announcement-' + a.id, id: a.id, author: a.author || 'Esperanza LGU', barangay: a.barangay,
+                key: 'announcement-' + a.id, id: a.id, author: a.author || 'Castilla LGU', barangay: a.barangay,
                 category: a.category, title: a.title, body: a.body || '', media: a.media || [],
                 likes: a.likes || 0, comments_count: a.comments_count || 0, liked_by_me: a.liked_by_me === true,
                 at: a.published_at,
@@ -2379,7 +2379,7 @@ function balitaFeed() {
             const text = (post.title ? post.title + '\n\n' : '') + post.body.slice(0, 200);
             try {
                 if (navigator.share) {
-                    await navigator.share({ title: post.title || 'Balita — Esperanza', text, url });
+                    await navigator.share({ title: post.title || 'Balita — Castilla', text, url });
                     return;
                 }
                 await navigator.clipboard.writeText(url);

@@ -61,7 +61,7 @@
             placeholder="{{ $placeholderFil ?? $placeholderEn }}"
             class="w-full min-w-0 bg-transparent border-0 p-0 text-sm text-ink placeholder:text-ink-faint focus:ring-0 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         >
-        <kbd x-show="!q" class="hidden lg:grid place-items-center w-5 h-5 rounded-md bg-white/70 text-[11px] font-semibold text-ink-faint shadow-[0_1px_0_rgb(29_71_214/.12)] shrink-0" aria-hidden="true">/</kbd>
+        <kbd x-show="!q" class="hidden lg:grid place-items-center w-5 h-5 rounded-md bg-white/70 text-[11px] font-semibold text-ink-faint shadow-[0_1px_0_rgb(200_30_44/.12)] shrink-0" aria-hidden="true">/</kbd>
     </label>
     @if($mobile)
         <button type="button" x-show="phoneSearch" x-cloak @click="phoneSearch = false; open = false" class="md:hidden w-11 h-11 rounded-2xl grid place-items-center text-ink-muted hover:text-ink hover:bg-slate-100 shrink-0" :aria-label="$store.lang?.current === 'en' ? 'Close search' : 'Isara ang paghahanap'">
@@ -78,10 +78,10 @@
         x-cloak
         role="listbox"
         @if($mobile)
-            class="absolute mt-2 max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            class="absolute mt-2 max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[14px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
             :class="phoneSearch ? 'left-3 right-3' : 'right-0 w-[min(460px,calc(100vw-2rem))]'"
         @else
-            class="absolute right-0 mt-2 w-[min(460px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            class="absolute right-0 mt-2 w-[min(460px,calc(100vw-2rem))] max-h-[70vh] overflow-y-auto scrollbar-thin bg-white rounded-[14px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
         @endif
     >
         <template x-for="(it, i) in results" :key="it.group + '|' + it.href + '|' + i">

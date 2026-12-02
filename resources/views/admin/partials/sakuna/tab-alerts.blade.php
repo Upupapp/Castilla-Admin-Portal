@@ -103,7 +103,7 @@
     </div>
 
     <template x-for="a in filteredAlerts" :key="a.ref">
-        <div class="flex gap-3 px-3.5 py-2.5 border-b border-[#EEF2F7] hover:bg-[#F8FAFE] transition-colors cursor-pointer" @click="openAlertDetail(a)">
+        <div class="flex gap-3 px-3.5 py-2.5 border-b border-[#F1F2F5] hover:bg-[#F8FAFE] transition-colors cursor-pointer" @click="openAlertDetail(a)">
             <div class="flex-grow min-w-0 flex flex-col gap-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                     <span class="sk-mono" x-text="a.ref"></span>
@@ -199,17 +199,17 @@
         </button>
     </div>
 
-    <form x-show="hotlineEditing" x-cloak @submit.prevent="saveHotline()" class="grid grid-cols-1 gap-2.5 p-3.5 bg-[#F8FAFD] border-b border-[#EEF2F7]">
+    <form x-show="hotlineEditing" x-cloak @submit.prevent="saveHotline()" class="grid grid-cols-1 gap-2.5 p-3.5 bg-[#FAFAFB] border-b border-[#F1F2F5]">
         <label class="block">
-            <span class="text-xs font-medium text-[#4B5568] mb-1 block">Office <span class="text-rose-600">*</span></span>
+            <span class="text-xs font-medium text-[#4F5462] mb-1 block">Office <span class="text-rose-600">*</span></span>
             <input id="hotline-office" type="text" x-model="hotlineForm.office" maxlength="160" required placeholder="e.g. MDRRMO Rescue" class="sk-sel w-full">
         </label>
         <label class="block">
-            <span class="text-xs font-medium text-[#4B5568] mb-1 block">What it is for</span>
+            <span class="text-xs font-medium text-[#4F5462] mb-1 block">What it is for</span>
             <input type="text" x-model="hotlineForm.position" maxlength="120" placeholder="e.g. 24/7 rescue" class="sk-sel w-full">
         </label>
         <label class="block">
-            <span class="text-xs font-medium text-[#4B5568] mb-1 block">Number <span class="text-rose-600">*</span></span>
+            <span class="text-xs font-medium text-[#4F5462] mb-1 block">Number <span class="text-rose-600">*</span></span>
             <input type="tel" x-model="hotlineForm.contact" maxlength="80" required placeholder="e.g. 0917 123 4567" class="sk-sel w-full">
         </label>
         <p x-show="hotlineError" x-cloak role="alert" class="text-xs text-rose-700" x-text="hotlineError"></p>
@@ -225,10 +225,10 @@
     <p x-show="!hotlinesLoading && !hotlinesFailed && !hotlines.length" x-cloak class="sk-empty">No hotlines yet. Residents see only 911 until one is added.</p>
     <ul x-show="!hotlinesLoading && hotlines.length" x-cloak>
         <template x-for="h in hotlines" :key="h.id">
-            <li class="flex flex-wrap items-center gap-2.5 px-3.5 py-2 border-b border-[#EEF2F7] last:border-b-0 hover:bg-[#F8FAFE]">
+            <li class="flex flex-wrap items-center gap-2.5 px-3.5 py-2 border-b border-[#F1F2F5] last:border-b-0 hover:bg-[#F8FAFE]">
                 <div class="flex-grow min-w-0">
                     <p class="sk-b text-[12.5px]" x-text="h.office"></p>
-                    <p class="sk-sub"><span x-text="h.position" x-show="h.position"></span><span x-show="h.position"> · </span><span class="sk-mono" style="color: #1D4ED8;" x-text="h.contact"></span></p>
+                    <p class="sk-sub"><span x-text="h.position" x-show="h.position"></span><span x-show="h.position"> · </span><span class="sk-mono" style="color: #A5182A;" x-text="h.contact"></span></p>
                 </div>
                 <button type="button" x-show="can('sakuna_alerts', 'edit') && archivingHotline !== h.id" @click="startHotline(h)" class="sk-iconbtn sk-iconbtn-bare" :aria-label="'Edit ' + h.office" title="Edit"><i data-lucide="pencil"></i></button>
                 <button type="button" x-show="can('sakuna_alerts', 'edit') && archivingHotline !== h.id" @click="archivingHotline = h.id" class="sk-iconbtn sk-iconbtn-bare" :aria-label="'Archive ' + h.office" title="Archive"><i data-lucide="archive"></i></button>
@@ -256,7 +256,7 @@
         aria-labelledby="alert-detail-title"
         @keydown.escape.window="showAlertDetail = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl my-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
@@ -318,7 +318,7 @@
         aria-modal="true"
         aria-labelledby="cancel-alert-title"
         @keydown.escape.window="showCancelAlert = false">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+    <div class="bg-white rounded-[16px] shadow-float w-full max-w-md p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-rose-100 flex items-center justify-center flex-shrink-0"><i data-lucide="octagon-x" class="w-5 h-5 text-rose-600"></i></div>
             <div>
@@ -354,7 +354,7 @@
         aria-modal="true"
         aria-labelledby="publish-alert-title"
         @keydown.escape.window="if (showPublishConfirm && !publishSaving) showPublishConfirm = false">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+    <div class="bg-white rounded-[16px] shadow-float w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-brand-50 flex items-center justify-center flex-shrink-0"><i data-lucide="send" class="w-5 h-5 text-brand-600"></i></div>
             <div class="min-w-0">
@@ -407,7 +407,7 @@
         aria-labelledby="alert-form-title"
         @keydown.escape.window="if (!showCreateAlert) return; if (alertDiscardAsk) alertDiscardAsk = false; else closeAlertForm()">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>

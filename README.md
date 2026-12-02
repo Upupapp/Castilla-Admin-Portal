@@ -1,21 +1,29 @@
 # Castilla Admin Portal
 
-The **Administrative Portal** of the LGU digital platform, duplicated from the
-Esperanza Web Platform (`Upupapp/Esperanza-Web-Platform-frontend-`, commit
-`43c8132`, 2 Dec 2026) as the starting point for Castilla. LGU personnel use it
-to:
+The **Administrative Portal** of the Municipality of Castilla, Sorsogon. LGU
+personnel use it to:
 
 - process document requests (Dokyu) and assistance requests (Tulong)
-- manage constituents, households and resident profiling, and the Papeles
-  document repository
+- manage constituents, households and resident profiling across Castilla's 34
+  barangays, and the Papeles document repository
 - publish Balita posts, banners, occasions and events
 - run Sakuna, the disaster-management module (incidents, casualties, evacuation
   centres, evacuees, relief, damage assessment, BDRRMC forms, alerts, reports)
 - manage personnel, roles, permissions, departments, reports and settings
 
-Every admin screen is Esperanza's, unchanged. Branding, place names and sample
-data are still **Esperanza, Masbate**; rebranding to Castilla comes next.
-There is no citizen portal in this repository.
+It began on 2 Dec 2026 as a copy of the Esperanza admin portal
+(`Upupapp/Esperanza-Web-Platform-frontend-`, commit `43c8132`) and was then
+redesigned for Castilla: the same flows, KPI cards and chart types, with
+Castilla's red and gold, its seal, the Gothic A1 typeface, and Castilla's
+barangays and offices in the sample data. There is no citizen portal in this
+repository.
+
+### Sample data
+
+The officials, hotlines, barangay populations and map points in
+`config/castilla.php` and `config/castilla_barangay_documents.php` are sample
+values for the demo, not confirmed records. Replace them with the LGU's real
+figures before go-live.
 
 ## Run it locally
 
@@ -50,14 +58,14 @@ tab, window and form is clickable.
   | `FD-002` | Front Desk | Brgy. Poblacion |
   | `RO-001` | Records Officer | Municipal |
   | `IO-001` | Information Officer | Municipal |
-  | `BS-001` … `BS-020` | Barangay Secretary | one barangay each |
+  | `BS-001` … `BS-020` | Barangay Secretary | one barangay each (20 of the 34) |
 
-  All personnel are in `config/esperanza_rbac.php`.
+  All personnel are in `config/castilla_rbac.php`.
 - Changes you make (approvals, new records, edits) are kept in this browser's
-  localStorage. To start over, run `esperanzaDemoReset()` in the browser
+  localStorage. To start over, run `castillaDemoReset()` in the browser
   console and reload.
 - The demo reads config fixtures from `resources/js/api/demo/fixtures.json`.
-  After editing `config/esperanza*.php` or `resources/data/admin/*.php`, run
+  After editing `config/castilla*.php` or `resources/data/admin/*.php`, run
   `php scripts/demo-fixtures.php`, then `npm run build`.
 
 ### With a real backend
@@ -99,8 +107,10 @@ running) and reload.
 - Page behaviour (Alpine) is in `resources/js/` — `scope-admin-requests.js`,
   `scope-admin-records.js`, `scope-admin-settings.js`, `dashboards.js`,
   `sakuna-*.js` and the rest, loaded per page from `resources/js/app.js`.
-- Colours and type: `resources/css/app.css`.
-- Municipality, barangays and reference data: `config/esperanza*.php`.
+- Colours and type: `resources/css/app.css` (Castilla red, seal gold,
+  charcoal; Gothic A1 from `resources/fonts/`). See "Visual identity" in
+  `CLAUDE.md`.
+- Municipality, barangays and reference data: `config/castilla*.php`.
 - Routes: `routes/web.php`. A new route is exported automatically.
 
 ## Building the deployable site
@@ -113,7 +123,8 @@ In production there is no PHP: `export.php` renders every route to flat HTML in
 `dist/`. On Netlify, `netlify.toml` does this on every push (demo mode on; set
 `APP_KEY` as an environment variable in the Netlify UI).
 
-The SheetJS (`xlsx`) package installs from `cdn.sheetjs.com`, as in Esperanza;
+The SheetJS (`xlsx`) package installs from `cdn.sheetjs.com`, as in the
+Esperanza portal;
 a network that blocks that host will fail `npm ci`.
 
 ## Tests

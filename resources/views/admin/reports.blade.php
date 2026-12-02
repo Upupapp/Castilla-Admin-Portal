@@ -30,7 +30,7 @@
                 internal_forms_submissions: { icon: 'clipboard-list', color: 'text-indigo-600 bg-indigo-50', desc: 'Staff form activity by office.' },
                 sakuna_incident_reports: { icon: 'triangle-alert', color: 'text-orange-600 bg-orange-50', desc: 'Disaster incident volume and severity by barangay.' },
             },
-            officeColors: { MHRMO: '#2f62f5', MGSO: '#f59e0b', Agriculture: '#22c55e', MSWD: '#a855f7' },
+            officeColors: { MHRMO: '#c81e2c', MGSO: '#f59e0b', Agriculture: '#22c55e', MSWD: '#a855f7' },
             severityColors: { Critical: '#e11d48', High: '#f97316', Medium: '#f59e0b', Low: '#64748b' },
             get mayRuns() { return this.$store.session.canPerm('rep_population', 'view'); },
             async init() {
@@ -174,8 +174,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    { label: 'Dokyu', values: t.documents || [], color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.38 },
-                    { label: 'Tulong', values: t.assistance || [], color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.45 },
+                    { label: 'Dokyu', values: t.documents || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.38 },
+                    { label: 'Tulong', values: t.assistance || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.45 },
                 ] };
             },
             get incidentSeveritySplit() {
@@ -220,8 +220,8 @@
         </div>
 
         <div class="flex items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit mb-4">
-            <button @click="tab = 'reports'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'reports' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="file-chart-column" class="w-3.5 h-3.5"></i>Reports</button>
-            <button @click="tab = 'analytics'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'analytics' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i>Analytics</button>
+            <button @click="tab = 'reports'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'reports' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="file-chart-column" class="w-3.5 h-3.5"></i>Reports</button>
+            <button @click="tab = 'analytics'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'analytics' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i>Analytics</button>
         </div>
 
         <!-- Reports -->
@@ -310,7 +310,7 @@
 
                             <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
                                 <template x-for="r in group.rows" :key="r.key">
-                                    <button type="button" @click="mayOpen(r) && open(r)" :disabled="!mayOpen(r)" class="flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
+                                    <button type="button" @click="mayOpen(r) && open(r)" :disabled="!mayOpen(r)" class="flex items-start text-left rounded-[14px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
                                         <span class="flex items-start gap-3">
                                             <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                             <span class="min-w-0">

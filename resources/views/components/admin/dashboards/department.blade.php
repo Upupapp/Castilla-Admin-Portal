@@ -5,7 +5,7 @@
      only. Inside the Dashboard page's dashboardHost (subjects, catalog). --}}
 <div x-data="deptDashboard()" class="flex flex-col gap-[22px]">
 
-    <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
+    <div class="surface-glass rounded-[14px] px-4 py-4 sm:px-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
                 <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Office dashboard</p>
@@ -89,7 +89,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @for ($i = 0; $i < 6; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -191,8 +191,8 @@
                         <h3 class="text-lg font-extrabold text-ink">Where the open cases are</h3>
                         {{-- All of the office's open cases, or the officer's own (pipeline_mine). --}}
                         <div x-show="hasMine" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Whose cases">
-                            <button type="button" role="tab" :aria-selected="!pipeMine" @click="pipeMine = false" class="px-3 py-1 rounded-[10px] text-[12.5px] transition-all duration-200" :class="!pipeMine ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">All</button>
-                            <button type="button" role="tab" :aria-selected="pipeMine" @click="pipeMine = true" class="px-3 py-1 rounded-[10px] text-[12.5px] transition-all duration-200" :class="pipeMine ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Yours</button>
+                            <button type="button" role="tab" :aria-selected="!pipeMine" @click="pipeMine = false" class="px-3 py-1 rounded-[10px] text-[12.5px] transition-all duration-200" :class="!pipeMine ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">All</button>
+                            <button type="button" role="tab" :aria-selected="pipeMine" @click="pipeMine = true" class="px-3 py-1 rounded-[10px] text-[12.5px] transition-all duration-200" :class="pipeMine ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Yours</button>
                         </div>
                     </div>
                     <p x-show="pipeline.length" class="-mt-2 mb-3 flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Waiting on the office</p>
@@ -365,7 +365,7 @@
                 <p class="text-[13px] text-ink-muted mb-4">Ready to print in the LGU's report format, with the letterhead, totals and signature lines.</p>
                 <div class="flex flex-wrap gap-3">
                     <template x-for="r in reports()" :key="r.key">
-                        <button type="button" @click="mayOpen(r) && print(r.key)" :disabled="!mayOpen(r)" class="group grow basis-[300px] flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
+                        <button type="button" @click="mayOpen(r) && print(r.key)" :disabled="!mayOpen(r)" class="group grow basis-[300px] flex items-start text-left rounded-[14px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
                             <span class="flex items-start gap-3">
                                 <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                 <span class="min-w-0">

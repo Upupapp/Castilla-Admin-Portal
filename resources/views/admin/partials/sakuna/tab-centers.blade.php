@@ -123,7 +123,7 @@
 
     <h2 class="sr-only">Evacuation centers</h2>
     {{-- ── Centers Grid View ────────────────────────────────────────────────────────────── --}}
-    <div x-show="viewMode === 'grid'" class="grid gap-3 p-3 bg-[#F8FAFD]" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+    <div x-show="viewMode === 'grid'" class="grid gap-3 p-3 bg-[#FAFAFB]" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
         <template x-for="c in filteredCenters" :key="c.ref">
             <article class="sk-tile p-3 flex flex-col gap-2.5">
                 <div class="flex items-start justify-between gap-2">
@@ -139,7 +139,7 @@
                         <span class="text-ink-body tabular-nums"><strong x-text="c.individuals.toLocaleString()"></strong> <span class="sk-muted" x-text="'of ' + c.capacity.toLocaleString() + ' people'"></span></span>
                         <span class="tabular-nums" :class="(c.capacity - c.individuals) > 0 ? 'sk-muted' : 'text-amber-800 font-semibold'" x-text="(c.capacity - c.individuals) > 0 ? (c.capacity - c.individuals).toLocaleString() + ' free' : 'Full'"></span>
                     </div>
-                    <div class="h-[5px] rounded-full bg-[#E9EEF6] overflow-hidden">
+                    <div class="h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden">
                         <div class="h-full rounded-full transition-all" :class="occupancyBar(c.pct)" :style="'width:' + c.pct + '%'"></div>
                     </div>
                 </div>
@@ -198,7 +198,7 @@
                         <td class="whitespace-nowrap"><span :class="stayPill(c.status)" class="sk-pill" x-text="c.status === 'Processing' ? 'Open' : (c.status === 'Archived' ? 'Closed' : 'Registered')"></span></td>
                         <td class="whitespace-nowrap">
                             <div class="flex items-center gap-2">
-                                <div class="w-20 h-[5px] rounded-full bg-[#E9EEF6] overflow-hidden">
+                                <div class="w-20 h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden">
                                     <div class="h-full rounded-full" :class="occupancyBar(c.pct)" :style="'width:' + c.pct + '%'"></div>
                                 </div>
                                 <span class="tabular-nums" x-text="c.individuals + '/' + c.capacity"></span>
@@ -251,7 +251,7 @@
         x-transition:enter="transition duration-[200ms] ease-emphasized"
         x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-3xl max-h-[90vh] overflow-y-auto">
 
         <div class="flex items-start justify-between px-6 pt-6 pb-4 border-b border-brand-600/10 sticky top-0 bg-white rounded-t-2xl z-10">
             <div class="flex items-start gap-3">
@@ -384,7 +384,7 @@
         @keydown.escape.window="showOpenCenterConfirm = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-md p-6">
 
         <div class="flex items-center gap-3 mb-4">
             <span class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0"><i data-lucide="door-open" class="w-5 h-5 text-emerald-600"></i></span>
@@ -419,7 +419,7 @@
         @keydown.escape.window="showCloseCenterConfirm = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-md p-6">
 
         <div class="flex items-center gap-3 mb-4">
             <span class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center flex-shrink-0"><i data-lucide="circle-x" class="w-5 h-5 text-rose-600"></i></span>
@@ -461,7 +461,7 @@
         @keydown.escape.window="showCreateCenter = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl max-h-[90vh] overflow-y-auto">
+        class="bg-white rounded-[16px] shadow-float w-full max-w-xl max-h-[90vh] overflow-y-auto">
 
         <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand-600/10 sticky top-0 bg-white rounded-t-2xl z-10">
             <div class="flex items-center gap-3">
@@ -498,7 +498,7 @@
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="center-address">Address</label>
-                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Esperanza, Masbate"
+                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Castilla, Sorsogon"
                     class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
             </div>
             {{-- Where it stands (2026-10-26): required to register, so residents can find it. --}}

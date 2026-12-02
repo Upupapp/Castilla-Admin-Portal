@@ -70,7 +70,7 @@
                     mdrrmo_head: 'MDRRMO Head: you approve and publish the MDRRMO’s own Balita posts, such as disaster updates, and posts about missing persons; your MDRRMO Staff write them and send them for review. Other offices’ posts are for their own head or the Municipal Information Office. An urgent warning belongs in Sakuna > Alerts, which also reaches residents on their phones.',
                 }[this.$store.session.account?.roleKey] || '';
             },
-            barangayNames: @js(config('esperanza.barangays')),
+            barangayNames: @js(config('castilla.barangays')),
             initials(name) { return (name || '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase(); },
         }"
         x-init="landOnAllowedTab()"
@@ -113,7 +113,7 @@
              day itself is its Registrations window (event-desk partial). --}}
         <div
             x-show="tab === 'events'" x-cloak
-            x-data="adminEvents(@js(config('esperanza.barangays')))"
+            x-data="adminEvents(@js(config('castilla.barangays')))"
             x-init="$store.session.whenReady().then(() => tabAllowed('events') && load())"
             x-on:events-edit.window="editByKey($event.detail)"
         >
@@ -128,7 +128,7 @@
                 <x-ui.stat-card layout="compact" label="Reminders set by residents" valueBind="events.filter(e => e.status === 'Released' && e.upcoming).reduce((n, e) => n + (e.reminders_count || 0), 0)" icon="bell-ring" color="green" :delay="120" />
             </div>
 
-            <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+            <div class="surface-glass rounded-[16px] p-3 mb-4 space-y-3">
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="relative flex-1 min-w-[200px]">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -158,7 +158,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 <template x-for="e in filtered" :key="e.key">
-                    <div class="surface-glass rounded-[26px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
+                    <div class="surface-glass rounded-[16px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                         <img x-show="e.image_url" :src="e.image_url" alt="" loading="lazy" class="w-full h-32 object-cover">
                         <div class="p-3.5 flex items-start gap-3">
                             <div class="shrink-0 w-12 h-12 rounded-xl bg-slate-50 border border-brand-600/10 flex flex-col items-center justify-center overflow-hidden">
@@ -440,7 +440,7 @@
                 entries: [],
                 search: '', barangayFilter: 'All',
                 showAdd: false, processing: false, entryTried: false,
-                newEntry: { barangay: '{{ config('esperanza.barangays')[0] ?? '' }}', incident_date: '', incident_type: '', narrative: '' },
+                newEntry: { barangay: '{{ config('castilla.barangays')[0] ?? '' }}', incident_date: '', incident_type: '', narrative: '' },
                 // What Log entry still needs, said under the form: a click on an
                 // empty field used to do nothing at all (QA 2026-11-18).
                 get entryMissing() {
@@ -501,7 +501,7 @@
 
             <div class="space-y-2.5">
                 <template x-for="b in filtered" :key="b.ref">
-                    <div class="surface-glass rounded-[26px] p-4">
+                    <div class="surface-glass rounded-[16px] p-4">
                         <div class="flex items-start justify-between gap-3 mb-2">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="w-9 h-9 rounded-xl bg-slate-100 text-ink-muted flex items-center justify-center shrink-0"><i data-lucide="book-text" class="w-4 h-4"></i></span>

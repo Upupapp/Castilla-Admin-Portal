@@ -19,11 +19,11 @@
             dash: null,
             statusColors: {
                 'Draft': '#94a3b8', 'Submitted': '#3b82f6', 'Pending Review': '#f59e0b',
-                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#2f62f5',
+                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#c81e2c',
                 'Under Review': '#f97316', 'Resubmitted': '#0ea5e9', 'Approved': '#10b981',
                 'Rejected': '#f43f5e', 'Mark to Release': '#14b8a6', 'Released': '#06b6d4',
                 'Completed': '#22c55e', 'Cancelled': '#94a3b8', 'Archived': '#cbd5e1',
-                // Tulong's own case statuses (config/esperanza_tulong_lifecycle.php),
+                // Tulong's own case statuses (config/castilla_tulong_lifecycle.php),
                 // the same hues as its pages.
                 'Initial Screening': '#2563eb', 'Needs Requirements': '#f59e0b', 'Assessment': '#6366f1',
                 'For Approval': '#d97706', 'Returned for Reassessment': '#f97316',
@@ -53,7 +53,7 @@
             get waitingTulong() { return this.dash?.requests?.needing_action_by_type?.tulong ?? 0; },
             get scopeLabel() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal' ? 'Across 20 barangays' : 'In Brgy. ' + s;
+                return !s || s === 'Municipal' ? 'Across 34 barangays' : 'In Brgy. ' + s;
             },
             // Open requests by barangay, for the module the switch shows (README
             // 'Open requests by barangay'); the bar is relative to the busiest.
@@ -71,8 +71,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#2f62f5', fill: '#2f62f5', fillOpacity: 0.38 } : null,
-                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#e8c200', fill: '#f5cf00', fillOpacity: 0.45 } : null,
+                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.38 } : null,
+                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.45 } : null,
                 ].filter(Boolean) };
             },
             // One icon per kind of action (README 'Recent activity').
@@ -150,7 +150,9 @@
              the six-month trend, Sakuna alerts and recent activity. --}}
 
         <!-- Greeting banner — reflects the signed-in account -->
-        <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 py-7 sm:px-[34px] sm:py-[30px]">
+        <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 py-7 sm:px-8 sm:py-7">
+            {{-- The town hall, drawn in white lines (eBPCO's hall drawing). --}}
+            <img src="{{ asset('images/castilla/castilla-hall-sketch.png') }}" alt="" aria-hidden="true" class="hero-sketch hidden sm:block">
             <div class="flex flex-col lg:flex-row lg:items-center gap-6">
                 <div class="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
                     <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full clay-gold grid place-items-center text-xl sm:text-2xl font-extrabold shrink-0" x-text="$store.session.initials()"></div>
@@ -161,21 +163,27 @@
                         <h2 class="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
                             <span x-text="'Good day, ' + $store.session.account?.name"></span>
                         </h2>
-                        <p class="mt-1 text-[15px] text-[#dce5ff] flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <p class="mt-1 text-[15px] text-[#ffe3e3] flex flex-wrap items-center gap-x-2 gap-y-1">
                             <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
                             <span class="text-white/40 hidden sm:inline">·</span>
                             <span class="font-mono text-[13.5px]" x-text="$store.session.account?.id"></span>
                         </p>
                     </div>
                 </div>
-
+                <div class="hidden md:flex items-center gap-3 self-start lg:self-center rounded-[12px] bg-white/10 border border-white/20 px-3.5 py-2.5">
+                    <img src="{{ asset('images/castilla/castilla-seal-64.png') }}" alt="" aria-hidden="true" class="w-9 h-9 rounded-full bg-white/90 p-[2px]">
+                    <div class="leading-tight">
+                        <p class="text-[13px] font-extrabold text-white">Municipality of Castilla</p>
+                        <p class="text-[11.5px] text-white/75">Province of Sorsogon · 34 barangays</p>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div x-show="showTabs" x-cloak class="flex flex-wrap items-center gap-3">
             <div class="inline-flex flex-wrap p-1 rounded-2xl surface-pressed-sm max-w-full" role="tablist" aria-label="Dashboard">
                 <template x-for="v in views" :key="v">
-                    <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
+                    <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
                 </template>
             </div>
         </div>
@@ -189,7 +197,7 @@
         <div x-show="!subjectsReady || (!ready && view === 'overview')" x-transition.opacity.duration.300ms class="flex flex-col gap-5">
             <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
                 @for ($i = 0; $i < 6; $i++)
-                    <div class="surface-glass rounded-[22px] min-h-[136px] p-4 space-y-3">
+                    <div class="surface-glass rounded-[14px] min-h-[136px] p-4 space-y-3">
                         <x-ui.skeleton class="h-3 w-24" />
                         <x-ui.skeleton class="h-9 w-16" />
                         <x-ui.skeleton class="h-6 w-28 rounded-full" />
@@ -198,7 +206,7 @@
             </div>
             <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 @for ($i = 0; $i < 3; $i++)
-                    <div class="surface-glass rounded-[26px] p-5 space-y-4">
+                    <div class="surface-glass rounded-[16px] p-5 space-y-4">
                         <x-ui.skeleton class="h-4 w-40" />
                         <x-ui.skeleton class="h-[200px] w-[200px] rounded-full mx-auto" />
                     </div>
@@ -270,8 +278,8 @@
                     <div class="flex flex-col items-start gap-3 mb-5">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
-                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
-                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
+                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
+                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
                     <div class="space-y-4">

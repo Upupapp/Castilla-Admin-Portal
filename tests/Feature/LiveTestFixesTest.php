@@ -19,7 +19,7 @@ class LiveTestFixesTest extends TestCase
     public function test_the_export_writes_security_headers_for_its_own_api(): void
     {
         require_once base_path('build/export_manifest.php');
-        $headers = esperanza_response_headers('https://api.example.test');
+        $headers = castilla_response_headers('https://api.example.test');
 
         $this->assertStringContainsString("connect-src 'self' https://api.example.test", $headers);
         $this->assertStringContainsString("frame-ancestors 'none'", $headers);
@@ -27,7 +27,7 @@ class LiveTestFixesTest extends TestCase
         $this->assertStringContainsString('X-Content-Type-Options: nosniff', $headers);
         $this->assertStringContainsString("/admin/*\n  X-Robots-Tag: noindex, nofollow", $headers);
         $this->assertStringContainsString("/build/assets/*\n  Cache-Control: public, max-age=31536000, immutable", $headers);
-        $this->assertStringContainsString("file_put_contents(\$distDir.'/_headers', esperanza_response_headers(\$apiOrigin));", $this->source('export.php'));
+        $this->assertStringContainsString("file_put_contents(\$distDir.'/_headers', castilla_response_headers(\$apiOrigin));", $this->source('export.php'));
         $this->assertStringContainsString('Disallow: /admin/', $this->source('public/robots.txt'));
     }
 

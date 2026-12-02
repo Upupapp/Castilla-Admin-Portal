@@ -17,7 +17,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-4">
         @for ($i = 0; $i < 4; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -28,8 +28,8 @@
         <div class="flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
 
             <div x-show="showSection" class="inline-flex self-start flex-wrap p-1 rounded-2xl surface-pressed-sm max-w-full" role="tablist" aria-label="Sakuna dashboard section">
-                <button type="button" role="tab" :aria-selected="activeSection === 'response'" @click="section = 'response'; $nextTick(() => window.renderIcons?.())" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="activeSection === 'response' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="siren" class="w-4 h-4"></i>Incidents and response</button>
-                <button type="button" role="tab" :aria-selected="activeSection === 'relief'" @click="section = 'relief'; $nextTick(() => window.renderIcons?.())" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="activeSection === 'relief' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="house" class="w-4 h-4"></i>Evacuation and relief</button>
+                <button type="button" role="tab" :aria-selected="activeSection === 'response'" @click="section = 'response'; $nextTick(() => window.renderIcons?.())" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="activeSection === 'response' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="siren" class="w-4 h-4"></i>Incidents and response</button>
+                <button type="button" role="tab" :aria-selected="activeSection === 'relief'" @click="section = 'relief'; $nextTick(() => window.renderIcons?.())" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13.5px] transition-all duration-200" :class="activeSection === 'relief' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="house" class="w-4 h-4"></i>Evacuation and relief</button>
             </div>
 
             {{-- ───────────── Incidents and response ───────────── --}}

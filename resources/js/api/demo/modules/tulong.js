@@ -1,5 +1,5 @@
 // Tulong (citizen assistance) for the demo backend: the MSWDO's cases and
-// their own eleven-status lifecycle (config/esperanza_tulong_lifecycle.php), the
+// their own eleven-status lifecycle (config/castilla_tulong_lifecycle.php), the
 // requirements screened inside a case, case notes (services rendered), group
 // sessions with their e-certificates, and three small neighbours the welfare
 // pages also read: the DRRM livelihood list and its review queue, the ERPAT
@@ -40,13 +40,13 @@ const blank = (v) => v === undefined || v === null || String(v).trim() === '';
 
 /* ------------------------------------------------------------ reference */
 
-const TYPES = fixtures.esperanza_tulong_types?.types || [];
+const TYPES = fixtures.castilla_tulong_types?.types || [];
 const TYPE_BY_KEY = Object.fromEntries(TYPES.map((t) => [t.key, t]));
-const LIFECYCLE = fixtures.esperanza_tulong_lifecycle || {};
+const LIFECYCLE = fixtures.castilla_tulong_lifecycle || {};
 const TRANSITIONS = LIFECYCLE.transitions || {};
 const REQUIRES_REASON = LIFECYCLE.requires_reason || ['Rejected', 'Cancelled', 'Returned for Reassessment'];
 const TERMINAL = ['Completed', 'Rejected', 'Cancelled'];
-const ACCOUNTS = fixtures.esperanza_rbac?.accounts || [];
+const ACCOUNTS = fixtures.castilla_rbac?.accounts || [];
 const MSWDO = 'Municipal Social Welfare & Development Office';
 
 const typeOf = (key) => TYPE_BY_KEY[key] || { key, name: key || 'Assistance', processingKind: null, requirements: [], office: MSWDO, category: 'Social Protection' };
@@ -57,7 +57,7 @@ const reqLabels = (t) => (t.requirements || []).map((x) => (typeof x === 'string
 function me() {
     let id = null;
     try {
-        id = localStorage.getItem('esperanza_demo_v1:signed_in') || sessionStorage.getItem('esperanza_demo_v1:signed_in');
+        id = localStorage.getItem('castilla_demo_v1:signed_in') || sessionStorage.getItem('castilla_demo_v1:signed_in');
     } catch {
         id = null;
     }
@@ -93,7 +93,7 @@ function fileFor(label, ref) {
     else if (/business plan/.test(l)) url = FORMS + 'individual-business-plan.pdf';
     else if (/kabuhayan|livelihood/.test(l)) url = FORMS + 'kabuhayan-beneficiary-profile.pdf';
     else if (/burial|funeral/.test(l)) url = FORMS + 'burial-assistance.pdf';
-    else if (/\bid\b|photo|picture/.test(l)) return { name: slug + '.jpg', url: '/images/esperanza/esperanza_people.jpg', mime: 'image/jpeg', size: 182000 + (hash(ref + l) % 90000) };
+    else if (/\bid\b|photo|picture/.test(l)) return { name: slug + '.jpg', url: '/images/castilla/rectangle_trees.jpg', mime: 'image/jpeg', size: 182000 + (hash(ref + l) % 90000) };
     return { name: slug + '.pdf', url, mime: 'application/pdf', size: 96000 + (hash(ref + l) % 240000) };
 }
 
@@ -112,19 +112,19 @@ function requirementRows(t, ref) {
 /* ------------------------------------------------------------ case words */
 
 const HOSPITALS = [
-    ['Masbate Provincial Hospital', 'Masbate City, Masbate'],
+    ['Sorsogon Provincial Hospital', 'Sorsogon City, Sorsogon'],
     ['Bicol Regional Hospital and Medical Center', 'Daraga, Albay'],
-    ['Esperanza Rural Health Unit', 'LGU Complex, Labangtaytay, Esperanza, Masbate'],
+    ['Castilla Rural Health Unit', 'LGU Complex, Cogon, Castilla, Sorsogon'],
 ];
 const DIAGNOSES = ['Pneumonia', 'Dengue fever', 'Hypertensive cardiovascular disease', 'Chronic kidney disease (dialysis)', 'Diabetes mellitus type 2', 'Fracture, right femur (vehicular accident)', 'Acute gastroenteritis', 'Pulmonary tuberculosis'];
-const SCHOOLS = ['Villa National High School', 'Dr. Emilio B. Espinosa Sr. Memorial State College of Agriculture and Technology', 'Bicol University', 'Esperanza National Comprehensive High School', 'Masbate Colleges'];
+const SCHOOLS = ['Villa National High School', 'Sorsogon State University', 'Bicol University', 'Castilla National Comprehensive High School', 'Annunciation College of Bacon Sorsogon Unit'];
 const OCCUPATIONS = ['Fisherman', 'Farmer', 'Tricycle driver', 'Vendor', 'Construction worker', 'Copra maker', 'Housekeeper', 'Barangay health worker', 'Laundrywoman', 'None'];
 
 /** The applicant's answers, in the keys the type's own form uses where it has one. */
 function formDataFor(t, p, r, c) {
     const base = {
         purpose: '',
-        applicant_address: `${p.purok}, Brgy. ${p.barangay}, Esperanza, Masbate`,
+        applicant_address: `${p.purok}, Brgy. ${p.barangay}, Castilla, Sorsogon`,
         applicant_mobile: p.mobile,
     };
     const relative = person(r);
@@ -136,7 +136,7 @@ function formDataFor(t, p, r, c) {
             return { ...base, purpose: `Hospital bill and medicines (${dx.toLowerCase()})`, patient_name: self ? p.name : relative.name, patient_relationship: self ? 'Self' : pick(r, ['Son', 'Daughter', 'Mother', 'Father', 'Spouse']), hospital: h, diagnosis: dx, amount_of_bill: between(r, 8000, 85000, 50) };
         }
         case 'tulong_burial':
-            return { ...base, purpose: 'Funeral and burial expenses', deceased_name: relative.name, relationship_to_deceased: pick(r, ['Spouse', 'Son', 'Daughter', 'Parent', 'Sibling']), date_of_death: dayOffset(int(r, 3, 20) + c.age), place_of_death: pick(r, ['Residence', 'Masbate Provincial Hospital', 'Esperanza Rural Health Unit']), funeral_parlor: pick(r, ['St. Peter Funeral Homes, Masbate City', 'Esperanza Funeral Services', 'Divine Mercy Funeral Parlor, Cataingan']) };
+            return { ...base, purpose: 'Funeral and burial expenses', deceased_name: relative.name, relationship_to_deceased: pick(r, ['Spouse', 'Son', 'Daughter', 'Parent', 'Sibling']), date_of_death: dayOffset(int(r, 3, 20) + c.age), place_of_death: pick(r, ['Residence', 'Sorsogon Provincial Hospital', 'Castilla Rural Health Unit']), funeral_parlor: pick(r, ['St. Peter Funeral Homes, Sorsogon City', 'Castilla Funeral Services', 'Divine Mercy Funeral Parlor, Pilar']) };
         case 'tulong_educational':
             return { ...base, purpose: 'Tuition and school expenses, SY 2026-2027', schoolName: pick(r, SCHOOLS), yearOrGradeLevel: pick(r, ['Grade 11', 'Grade 12', '1st Year College', '2nd Year College', '3rd Year College']), degreeProgramOrCourse: pick(r, ['BS Education', 'BS Agriculture', 'BS Fisheries', 'BS Nursing', 'STEM', 'TVL - Agri-Fishery']), lastSchoolAverageGrade: int(r, 84, 95), fatherName: person(r).name, fatherOccupation: pick(r, OCCUPATIONS), motherName: person(r).name, motherOccupation: pick(r, OCCUPATIONS) };
         case 'tulong_financial':
@@ -168,9 +168,9 @@ function formDataFor(t, p, r, c) {
         case 'tulong_marriage_counseling':
             return { ...base, purpose: 'Marriage and family counseling', who_attends: 'Both spouses', partner_name: relative.name, concern: 'Communication problems' };
         case 'tulong_social_case_study':
-            return { ...base, purpose: 'Social case study report for a hospital assistance request', requesting_agency: 'Philippine Charity Sweepstakes Office, Masbate Branch' };
+            return { ...base, purpose: 'Social case study report for a hospital assistance request', requesting_agency: 'Philippine Charity Sweepstakes Office, Sorsogon Branch' };
         case 'tulong_referral_letter':
-            return { ...base, purpose: 'Guarantee letter for the hospital bill', letter_type: 'Guarantee Letter', addressed_to: 'Masbate Provincial Hospital', amount_requested: between(r, 5000, 20000, 500) };
+            return { ...base, purpose: 'Guarantee letter for the hospital bill', letter_type: 'Guarantee Letter', addressed_to: 'Sorsogon Provincial Hospital', amount_requested: between(r, 5000, 20000, 500) };
         case 'tulong_vawc':
             return { ...base, purpose: 'VAWC assistance and referral', referred_by: 'Barangay VAW Desk', children_involved: int(r, 0, 3) };
         case 'tulong_pfa':
@@ -216,7 +216,7 @@ const RETURN_REASONS = [
 const REJECT_REASONS = [
     'The applicant received Medical Assistance (AICS) for the same illness within the last three months. One grant per crisis in three months only.',
     'The household income verified at the home visit is above the threshold for Financial Assistance.',
-    'The documents do not establish residency in Esperanza. The applicant is a resident of Cataingan and was referred to the Cataingan MSWDO.',
+    'The documents do not establish residency in Castilla. The applicant is a resident of Pilar and was referred to the Pilar MSWDO.',
 ];
 const CANCEL_REASONS = [
     'The client withdrew the request: the Provincial Social Welfare Office already gave the assistance.',
@@ -284,8 +284,8 @@ function baseCase(r, key, status, ageDays, overrides = {}) {
         purok: p.purok,
         mobile: p.mobile,
         last_name: p.last_name,
-        resident_ref: r() < 0.82 ? `ESP-RES-2025-${1001 + int(r, 0, 3800)}` : null,
-        account_no: r() < 0.45 ? `ESP-${int(r, 100000, 999999)}` : null,
+        resident_ref: r() < 0.82 ? `CST-RES-2025-${1001 + int(r, 0, 3800)}` : null,
+        account_no: r() < 0.45 ? `CST-${int(r, 100000, 999999)}` : null,
         office: t.office || MSWDO,
         submitted_at: submitted.toISOString(),
         status,
@@ -330,7 +330,7 @@ function intakeFor(c, r) {
         source_of_funds: pick(r, ['Regular Funds', 'Regular Funds', 'Regular Funds', 'Donation']),
         legislator: '',
         payee_name: medical ? hospital[0] : c.applicant,
-        payee_address: medical ? hospital[1] : `${c.purok}, Brgy. ${c.barangay}, Esperanza, Masbate`,
+        payee_address: medical ? hospital[1] : `${c.purok}, Brgy. ${c.barangay}, Castilla, Sorsogon`,
     };
 }
 
@@ -372,7 +372,7 @@ function walk(c, r, path) {
             c.case.release_reference = ['counseling', 'referral', 'session'].includes(kindOf(c)) ? null : `ASSIST-2026-${pad(1000 + c.id * 7 + int(r, 0, 6), 4)}`;
             c.case.released_at = at;
             if (c.case.release_reference) {
-                c.proof = { captured: true, file: { name: `proof-of-release-${c.id}.jpg`, url: pick(r, ['/images/esperanza/esperanza_people.jpg', '/images/esperanza/esperanza-community.jpg', '/images/esperanza/esperanza_community1.jpg']), mime: 'image/jpeg' }, note: `Received by ${c.applicant} at the MSWDO, Esperanza Municipal Hall. Signed the acknowledgement receipt.` };
+                c.proof = { captured: true, file: { name: `proof-of-release-${c.id}.jpg`, url: pick(r, ['/images/castilla/rectangle_trees.jpg', '/images/castilla/rectangle_coconut.jpg', '/images/castilla/rectangle_trees.jpg']), mime: 'image/jpeg' }, note: `Received by ${c.applicant} at the MSWDO, Castilla Municipal Hall. Signed the acknowledgement receipt.` };
             }
             if (['counseling', 'referral'].includes(kindOf(c))) remark = 'Case closed: the client completed the sessions and the goals in the case plan were met.';
         }
@@ -458,17 +458,17 @@ function seedWelfare() {
             c.applicant_birth_date = dayOffset(int(r, youthful ? 7000 : 9500, youthful ? 9100 : 12500));
             c.form_data = {
                 purpose: 'Marriage license requirement',
-                applicant_address: `${c.purok}, Brgy. ${c.barangay}, Esperanza, Masbate`,
+                applicant_address: `${c.purok}, Brgy. ${c.barangay}, Castilla, Sorsogon`,
                 applicant_mobile: c.mobile,
                 partner_name: `${pick(r, partnerSex === 'Female' ? ['Maricel', 'Jenny', 'Kristine', 'Rhea', 'Aileen', 'Princess'] : ['Mark', 'Kevin', 'Jerome', 'Christian', 'Alvin', 'Dennis'])} ${partner.middle_name.charAt(0)}. ${partner.last_name}`,
                 partner_birth_date: dayOffset(int(r, 7300, 11000)),
                 partner_sex: partnerSex,
-                partner_address: `${partner.purok}, Brgy. ${partner.barangay}, Esperanza, Masbate`,
+                partner_address: `${partner.purok}, Brgy. ${partner.barangay}, Castilla, Sorsogon`,
                 planned_wedding_date: dayOffset(-int(r, 20, 120)),
-                ...(key === 'tulong_pmo' ? { license_status: pick(r, ['Applied', 'Not yet applied']) } : { pmo_certificate_no: `ESP-CERT-2026-${pad(int(r, 10, 60), 4)}` }),
+                ...(key === 'tulong_pmo' ? { license_status: pick(r, ['Applied', 'Not yet applied']) } : { pmo_certificate_no: `CST-CERT-2026-${pad(int(r, 10, 60), 4)}` }),
             };
         } else {
-            c.form_data = { purpose: 'Parent Effectiveness Service', applicant_address: `${c.purok}, Brgy. ${c.barangay}, Esperanza, Masbate`, applicant_mobile: c.mobile, role_in_family: pick(r, ['Mother', 'Father', 'Grandparent']), children_count: int(r, 1, 5), youngest_child_age: int(r, 1, 12) };
+            c.form_data = { purpose: 'Parent Effectiveness Service', applicant_address: `${c.purok}, Brgy. ${c.barangay}, Castilla, Sorsogon`, applicant_mobile: c.mobile, role_in_family: pick(r, ['Mother', 'Father', 'Grandparent']), children_count: int(r, 1, 5), youngest_child_age: int(r, 1, 12) };
         }
         c._slot = slot;
         // A case that closed with a finished session was worked before that day.
@@ -498,7 +498,7 @@ function seedWelfare() {
 
 /* ------------------------------------------------------------- sessions */
 
-const VENUES = ['MSWDO Conference Room, Esperanza Municipal Hall', 'Sangguniang Bayan Session Hall, Esperanza Municipal Hall', 'Esperanza Rural Health Unit Training Room, LGU Complex, Labangtaytay'];
+const VENUES = ['MSWDO Conference Room, Castilla Municipal Hall', 'Sangguniang Bayan Session Hall, Castilla Municipal Hall', 'Castilla Rural Health Unit Training Room, LGU Complex, Cogon'];
 const FACILITATORS = {
     team_leader: { name: OFFICE_STAFF[0].name, position: 'Municipal Social Welfare and Development Officer', role: 'team_leader', accreditation_no: null, accreditation_valid_until: null },
     counselor: { name: 'Ma. Teresa Gotladera, RSW', position: 'Social Welfare Officer II', role: 'counselor', accreditation_no: 'PMC-R5-2025-0142', accreditation_valid_until: `${new Date().getFullYear() + 1}-06-30` },
@@ -509,11 +509,11 @@ const FACILITATORS = {
 function certificateFor(s, c, names, seq, r) {
     const serial = (hash(c.ref + s.ref + seq).toString(16).toUpperCase() + 'A7C3').slice(0, 8);
     return {
-        control_number: `ESP-CERT-2026-${pad(seq, 4)}`,
+        control_number: `CST-CERT-2026-${pad(seq, 4)}`,
         document_type: s.service_key,
         serial,
         issued_on: s.date,
-        verify_url: `https://esperanza.gov.ph/verify/${serial}`,
+        verify_url: `https://castilla.gov.ph/verify/${serial}`,
         valid_until: null,
         revoked: false,
         revoked_at: null,
@@ -549,7 +549,7 @@ function seedSessions(r, cases) {
     const list = [
         mk('SES-2026-0031', 'tulong_pmo', 'Pre-Marriage Orientation and Counseling (PMOC)', 48, '08:00', '17:00', VENUES[0], 20, ['team_leader', 'health', 'population'], 'Done'),
         mk('SES-2026-0034', 'tulong_pes', 'Parent Effectiveness Service: Session 1, Roles of Parents', 35, '13:00', '16:00', VENUES[2], 25, ['team_leader', 'population'], 'Done'),
-        mk('SES-2026-0036', 'tulong_pmo', 'PMOC for couples, October batch', 30, '08:00', '17:00', VENUES[1], 20, ['team_leader', 'health'], 'Cancelled', { cancel_reason: 'Moved because of the typhoon signal no. 2 raised over Masbate. The couples were told of the new date.' }),
+        mk('SES-2026-0036', 'tulong_pmo', 'PMOC for couples, October batch', 30, '08:00', '17:00', VENUES[1], 20, ['team_leader', 'health'], 'Cancelled', { cancel_reason: 'Moved because of the typhoon signal no. 2 raised over Sorsogon. The couples were told of the new date.' }),
         mk('SES-2026-0038', 'tulong_pmc', 'Pre-Marriage Counseling (Art. 16)', 26, '09:00', '12:00', VENUES[0], 6, ['counselor', 'team_leader'], 'Done'),
         mk('SES-2026-0040', 'tulong_pmo', 'Pre-Marriage Orientation and Counseling (PMOC)', 22, '08:00', '17:00', VENUES[0], 20, ['team_leader', 'health', 'population'], 'Done'),
         mk('SES-2026-0043', 'tulong_pmo', 'PMOC for couples, December batch', 0, '08:00', '17:00', VENUES[0], 20, ['team_leader', 'health', 'population'], 'Scheduled', { notes: 'Bring the marriage license application form and one valid ID each.' }),
@@ -646,7 +646,7 @@ function seedNotes(r, cases) {
         if (['counseling', 'referral'].includes(kind) && ['Assessment', 'Completed'].includes(c.status)) {
             const a = c.history.find((h) => h.to === 'Assessment');
             out.push(noteRow(c, { rendered_on: at(a), mode: 'office', rendered_by_name: SOCIAL_WORKERS[0], details: kind === 'referral' ? 'Collateral interview with the Punong Barangay and the attending physician. Facts for the report gathered.' : 'Session 1: rapport building and assessment of the presenting problem. Client agreed to a case plan of four sessions.', created_at: a ? a.at : nowIso() }));
-            if (c.status === 'Completed' || r() < 0.5) out.push(noteRow(c, { rendered_on: at(a), mode: pick(r, ['online', 'home_visit']), rendered_by_name: SOCIAL_WORKERS[0], details: kind === 'referral' ? 'Referred to the Provincial Social Welfare and Development Office for additional hospital assistance.' : 'Session 2: coping strategies and family support discussed. Client reports better sleep and fewer conflicts at home.', referred_to: kind === 'referral' ? 'PSWDO Masbate' : null, created_at: a ? a.at : nowIso() }));
+            if (c.status === 'Completed' || r() < 0.5) out.push(noteRow(c, { rendered_on: at(a), mode: pick(r, ['online', 'home_visit']), rendered_by_name: SOCIAL_WORKERS[0], details: kind === 'referral' ? 'Referred to the Provincial Social Welfare and Development Office for additional hospital assistance.' : 'Session 2: coping strategies and family support discussed. Client reports better sleep and fewer conflicts at home.', referred_to: kind === 'referral' ? 'PSWDO Sorsogon' : null, created_at: a ? a.at : nowIso() }));
         }
         const done = c.history.find((h) => h.to === 'Completed');
         if (done && c.case.release_reference) {
@@ -850,7 +850,7 @@ function fileCase(body, { status = 'Submitted' } = {}) {
         assigned: null,
         assigned_employee_id: null,
         imported_from: null,
-        form_data: { applicant_address: `Brgy. ${p.barangay}, Esperanza, Masbate`, applicant_mobile: p.mobile || null, ...(body.form_data || {}) },
+        form_data: { applicant_address: `Brgy. ${p.barangay}, Castilla, Sorsogon`, applicant_mobile: p.mobile || null, ...(body.form_data || {}) },
         requirements: requirementRows(t, ref).map((q) => ({ ...q, file: null })),
         history: [],
         case: { recommended_amount: null, assessment_notes: null, intake: null, assessed_at: null, approved_amount: null, approved_at: null, released_to: null, released_amount: null, release_reference: null, released_at: null, cancelled_at: null, return_reason: null },
@@ -938,7 +938,7 @@ on('post', '/admin/tulong/imports/check', ({ body }) => {
         const errors = [];
         if (!p.first_name || !p.last_name) errors.push({ field: 'name', message: 'The first or last name is missing.' });
         if (!TYPE_BY_KEY[p.service_key]) errors.push({ field: 'service_key', message: 'This is not one of the Tulong types.' });
-        if (p.barangay && !BARANGAYS.includes(p.barangay)) errors.push({ field: 'barangay', message: `${p.barangay} is not a barangay of Esperanza.` });
+        if (p.barangay && !BARANGAYS.includes(p.barangay)) errors.push({ field: 'barangay', message: `${p.barangay} is not a barangay of Castilla.` });
         if (errors.length) return { status: 'error', errors, candidates: [], resident: null, duplicate_of: null };
         const first = String(p.first_name).trim().toLowerCase();
         const last = String(p.last_name).trim().toLowerCase();
@@ -999,7 +999,7 @@ on('post', '/admin/tulong/imports/:ref/rows', ({ params, body }) => {
             applicant_birth_date: p.dob || who?.birthdate || null, barangay, purok: p.sitio || who?.purok || null, mobile: p.contact || who?.mobile || null,
             last_name: p.last_name, resident_ref: who?.ref || null, account_no: null, office: t.office || MSWDO, submitted_at: submitted, status,
             assigned: null, assigned_employee_id: null, imported_from: imp.ref,
-            form_data: { applicant_address: `Brgy. ${barangay}, Esperanza, Masbate`, purpose: p.purpose || null, ...(p.source_ref ? { source_ref: p.source_ref } : {}), ...(p.remarks ? { remarks: p.remarks } : {}) },
+            form_data: { applicant_address: `Brgy. ${barangay}, Castilla, Sorsogon`, purpose: p.purpose || null, ...(p.source_ref ? { source_ref: p.source_ref } : {}), ...(p.remarks ? { remarks: p.remarks } : {}) },
             requirements: requirementRows(t, ref).map((q) => ({ ...q, file: null, status: 'Approved', remarks: 'On file at the office (imported record).' })),
             history: [{ from: null, to: status, trigger: 'import:record', actor_name: me().name, at: nowIso(), remark: `Imported from ${imp.filename}` }],
             case: { recommended_amount: null, assessment_notes: null, intake: null, assessed_at: null, approved_amount: done ? amount : null, approved_at: done ? doneAt : null, released_to: done ? (p.released_to || name) : null, released_amount: done ? amount : null, release_reference: null, released_at: done ? doneAt : null, cancelled_at: null, return_reason: null },
@@ -1119,7 +1119,7 @@ function replaceFile(c, q, upload, status) {
     archive(q);
     const name = (upload && upload.name) || `${q.key}.pdf`;
     const image = /\.(jpe?g|png|webp|heic)$/i.test(name);
-    q.file = { name, url: image ? '/images/esperanza/esperanza_people.jpg' : FORMS + 'barangay-certification.pdf', mime: image ? 'image/jpeg' : 'application/pdf', size: upload?.size || 120000 };
+    q.file = { name, url: image ? '/images/castilla/rectangle_trees.jpg' : FORMS + 'barangay-certification.pdf', mime: image ? 'image/jpeg' : 'application/pdf', size: upload?.size || 120000 };
     Object.assign(q, { status, reason: null, remarks: status === 'Approved' ? 'Uploaded at the office.' : null });
     resumeScreening(c);
 }
@@ -1181,7 +1181,7 @@ caseAction('complete', (c, body) => {
     });
     c.proof = {
         captured: true,
-        file: body.proof_file ? { name: body.proof_file.name || 'proof-of-release.jpg', url: '/images/esperanza/esperanza_people.jpg', mime: 'image/jpeg' } : null,
+        file: body.proof_file ? { name: body.proof_file.name || 'proof-of-release.jpg', url: '/images/castilla/rectangle_trees.jpg', mime: 'image/jpeg' } : null,
         note: blank(body.proof_note) ? null : String(body.proof_note).trim(),
     };
     notes().unshift(noteRow(c, { source: 'release', amount, details: `${typeOf(c.service_key).name} released to ${c.case.released_to}${amount ? ': ' + peso(amount) : ''}. Reference ${c.case.release_reference}.` }));
@@ -1506,7 +1506,7 @@ function lvRecords(row) {
     const out = [];
     for (let i = 0; i < row.residents + row.accounts; i += 1) {
         const p = person(r);
-        const ref = `ESP-RES-2025-${1001 + (hash(row.value) % 3000) + i}`;
+        const ref = `CST-RES-2025-${1001 + (hash(row.value) % 3000) + i}`;
         const linked = i >= row.residents || r() < 0.2;
         const accountCode = row.status === 'conflict' ? pick(r, ['C-2', 'C-1', 'B-3-1', 'D-2']) : null;
         out.push({
@@ -1516,7 +1516,7 @@ function lvRecords(row) {
             barangay: p.barangay,
             occupation: row.value,
             livelihood: null,
-            account: linked ? { account_no: `ESP-${int(r, 100000, 999999)}`, occupation: row.status === 'conflict' ? pick(r, ['Fisherfolk', 'Farmer', 'Tricycle driver', 'Housekeeper']) : row.value, livelihood: accountCode ? { code: accountCode, label: lvLabel(accountCode), other: null } : null } : null,
+            account: linked ? { account_no: `CST-${int(r, 100000, 999999)}`, occupation: row.status === 'conflict' ? pick(r, ['Fisherfolk', 'Farmer', 'Tricycle driver', 'Housekeeper']) : row.value, livelihood: accountCode ? { code: accountCode, label: lvLabel(accountCode), other: null } : null } : null,
         });
     }
     return out.filter((x) => !row.done.includes(x.ref));
@@ -1586,7 +1586,7 @@ function seedErpat() {
         kind,
         meeting_no: no,
         date: readable(dayOffset(ago)),
-        venue: pick(r, ['MSWDO Conference Room, Esperanza Municipal Hall', 'Sangguniang Bayan Session Hall, Esperanza Municipal Hall']),
+        venue: pick(r, ['MSWDO Conference Room, Castilla Municipal Hall', 'Sangguniang Bayan Session Hall, Castilla Municipal Hall']),
         next: i + 1 < all.length ? readable(dayOffset(all[i + 1][2])) : readable(dayOffset(-25)),
         status: 'Approved',
     })).reverse();
@@ -1605,7 +1605,7 @@ on('get', '/admin/associations/erpat', () => ({ data: collection('erpat_associat
 
 /* ================================================ occasions and pop-ups */
 
-const OCC = fixtures.esperanza_occasions || {};
+const OCC = fixtures.castilla_occasions || {};
 const OCC_TRANSITIONS = {
     Draft: { 'Pending Review': 'review', Archived: 'archive' },
     'Pending Review': { Approved: 'approve', Rejected: 'reject', Draft: 'edit' },
@@ -1623,7 +1623,7 @@ function audienceSummary(barangays = [], sectors = []) {
     const en = sectors.map((s) => sectorRows.find((x) => x.key === s)?.en || s).join(', ');
     const fil = sectors.map((s) => sectorRows.find((x) => x.key === s)?.fil || s).join(', ');
     const places = barangays.map((b) => 'Brgy. ' + b).join(', ');
-    if (!places && !en) return { en: 'All residents of Esperanza', fil: 'Lahat ng residente ng Esperanza' };
+    if (!places && !en) return { en: 'All residents of Castilla', fil: 'Lahat ng residente ng Castilla' };
     if (!places) return { en: `${en} in all barangays`, fil: `${fil} sa lahat ng barangay` };
     if (!en) return { en: 'Residents of ' + places, fil: 'Mga residente ng ' + places };
     return { en: `${en} in ${places}`, fil: `${fil} sa ${places}` };
@@ -1718,17 +1718,17 @@ function seedOccasions() {
     const img = (id, url) => ({ id, url, mime: 'image/jpeg', width: 1080, height: 1080 });
     const popup = (title, body, extra = {}) => ({ title, body, image: null, image_from_banner: false, button_label: null, button_url: null, post_id: null, post_title: null, frequency: 'once', dismissal: 'seen', ...extra });
     const rows = [
-        { name: 'Maligayang Kaarawan', type: 'birthday', trigger: 'birthday', status: 'Released', starts_at: null, ends_at: null, popup: popup('Maligayang kaarawan!', 'The Municipality of Esperanza greets you on your birthday. Senior citizens may claim their birthday cake at the OSCA office within the month.', { image: img(9101, '/images/esperanza/esperanza_festival.jpg') }), seen_by: 412 },
-        { name: 'Pasko sa Esperanza ' + year, type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-12-16`), ends_at: at(`${year}-12-26`, '23:59'), popup: popup('Maligayang Pasko, kababayan!', 'Join the Simbang Gabi at the parish church and the Christmas lighting at the municipal plaza. The Municipal Hall is closed on December 24 and 25.', { image: img(9102, '/images/esperanza/esperanza-community.jpg'), frequency: 'daily' }), seen_by: 0 },
-        { name: 'Fiesta ng Esperanza', type: 'municipal_fiesta', trigger: 'annual', status: 'Released', starts_at: at(`${year}-08-14`), ends_at: at(`${year}-08-21`, '23:59'), popup: popup('Viva Esperanza!', 'Happy Fiesta ng Esperanza (14–21 August)! See the schedule of the novena at the parish church, the street dancing, the cultural nights at the municipal plaza, and the fiesta procession.', { image: img(9103, '/images/esperanza/esperanza_event2.jpg'), button_label: 'See the schedule', button_url: 'https://esperanza.gov.ph/fiesta' }), seen_by: 2318 },
-        { name: 'Bagong Taon ' + (year + 1), type: 'national_holiday', trigger: 'window', status: 'Approved', starts_at: at(`${year}-12-31`), ends_at: at(`${year + 1}-01-01`, '23:59'), popup: popup('Manigong Bagong Taon!', 'Celebrate safely: no firecrackers inside the poblacion. Report injuries to the Esperanza RHU or call the MDRRMO hotline.'), seen_by: 0 },
-        { name: 'Brgy. Guadalupe Fiesta', type: 'barangay_fiesta', trigger: 'window', status: 'Pending Review', starts_at: at(dayOffset(-18)), ends_at: at(dayOffset(-20), '23:59'), barangays: ['Guadalupe'], popup: popup('Pista sa Guadalupe', 'Join the barangay fiesta: basketball finals, a fluvial procession and a free medical mission at the barangay hall.'), seen_by: 0 },
+        { name: 'Maligayang Kaarawan', type: 'birthday', trigger: 'birthday', status: 'Released', starts_at: null, ends_at: null, popup: popup('Maligayang kaarawan!', 'The Municipality of Castilla greets you on your birthday. Senior citizens may claim their birthday cake at the OSCA office within the month.', { image: img(9101, '/images/castilla/castilla-town-hall.jpg') }), seen_by: 412 },
+        { name: 'Pasko sa Castilla ' + year, type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-12-16`), ends_at: at(`${year}-12-26`, '23:59'), popup: popup('Maligayang Pasko, kababayan!', 'Join the Simbang Gabi at the parish church and the Christmas lighting at the municipal plaza. The Municipal Hall is closed on December 24 and 25.', { image: img(9102, '/images/castilla/rectangle_coconut.jpg'), frequency: 'daily' }), seen_by: 0 },
+        { name: 'Fiesta ng Castilla', type: 'municipal_fiesta', trigger: 'annual', status: 'Released', starts_at: at(`${year}-08-14`), ends_at: at(`${year}-08-21`, '23:59'), popup: popup('Viva Castilla!', 'Happy Fiesta ng Castilla (14–21 August)! See the schedule of the novena at the parish church, the street dancing, the cultural nights at the municipal plaza, and the fiesta procession.', { image: img(9103, '/images/castilla/rectangle_beach.jpg'), button_label: 'See the schedule', button_url: 'https://castilla.gov.ph/fiesta' }), seen_by: 2318 },
+        { name: 'Bagong Taon ' + (year + 1), type: 'national_holiday', trigger: 'window', status: 'Approved', starts_at: at(`${year}-12-31`), ends_at: at(`${year + 1}-01-01`, '23:59'), popup: popup('Manigong Bagong Taon!', 'Celebrate safely: no firecrackers inside the poblacion. Report injuries to the Castilla RHU or call the MDRRMO hotline.'), seen_by: 0 },
+        { name: 'Brgy. Burabod Fiesta', type: 'barangay_fiesta', trigger: 'window', status: 'Pending Review', starts_at: at(dayOffset(-18)), ends_at: at(dayOffset(-20), '23:59'), barangays: ['Burabod'], popup: popup('Pista sa Burabod', 'Join the barangay fiesta: basketball finals, a fluvial procession and a free medical mission at the barangay hall.'), seen_by: 0 },
         { name: 'Undas ' + year + ' paalala', type: 'national_holiday', trigger: 'window', status: 'Released', starts_at: at(`${year}-10-30`), ends_at: at(`${year}-11-02`, '23:59'), popup: popup('Undas reminders', 'Public cemetery hours are 5:00 AM to 10:00 PM. Bring water and an umbrella; no sharp objects and no liquor.', { frequency: 'daily' }), seen_by: 3104 },
         { name: 'Elderly Filipino Week', type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-10-01`), ends_at: at(`${year}-10-07`, '23:59'), sectors: ['senior'], popup: popup('Mabuhay ang ating mga lolo at lola!', 'Free check-ups at the RHU and the social pension payout schedule for the week, by barangay.'), seen_by: 688 },
-        { name: '18-Day Campaign to End VAW', type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-11-25`), ends_at: at(`${year}-12-12`, '23:59'), sectors: ['solo_parent'], paused_at: daysAgo(1), popup: popup('VAW-free Esperanza', 'Help is here: the MSWDO and the Women and Children Protection Desk of Esperanza MPS are open 24/7. Call or walk in.', { dismissal: 'until_dismissed' }), seen_by: 145 },
+        { name: '18-Day Campaign to End VAW', type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-11-25`), ends_at: at(`${year}-12-12`, '23:59'), sectors: ['solo_parent'], paused_at: daysAgo(1), popup: popup('VAW-free Castilla', 'Help is here: the MSWDO and the Women and Children Protection Desk of Castilla MPS are open 24/7. Call or walk in.', { dismissal: 'until_dismissed' }), seen_by: 145 },
         { name: 'Rizal Day', type: 'national_holiday', trigger: 'window', status: 'Draft', starts_at: at(`${year}-12-30`), ends_at: at(`${year}-12-30`, '23:59'), popup: popup('Rizal Day', 'The Municipal Hall is closed on December 30. Online services stay open.'), seen_by: 0 },
         { name: 'Christmas Bazaar at the Plaza', type: 'custom', trigger: 'window', status: 'Rejected', starts_at: at(dayOffset(-8)), ends_at: at(dayOffset(-20), '23:59'), review_remarks: 'Please add the vendor registration deadline and the contact number of the Market Supervisor before this is published.', popup: popup('Christmas Bazaar', 'Shop local at the plaza every weekend until Christmas.'), seen_by: 0 },
-        { name: 'Founding Anniversary of Esperanza', type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-08-06`), ends_at: at(`${year}-08-06`, '23:59'), popup: popup('Maligayang anibersaryo, Esperanza!', 'Join the thanksgiving Mass at the parish church and the program at the municipal plaza.', { image: img(9104, '/images/esperanza/esperanza_festival.jpg') }), seen_by: 1874 },
+        { name: 'Founding Anniversary of Castilla', type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-08-06`), ends_at: at(`${year}-08-06`, '23:59'), popup: popup('Maligayang anibersaryo, Castilla!', 'Join the thanksgiving Mass at the parish church and the program at the municipal plaza.', { image: img(9104, '/images/castilla/castilla-town-hall.jpg') }), seen_by: 1874 },
         { name: 'Nutrition Month ' + year, type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-07-01`), ends_at: at(`${year}-07-31`, '23:59'), sectors: ['4ps'], popup: popup('Nutrition Month', 'Free weighing for children under five at your barangay health station this July.'), seen_by: 901 },
     ];
     return rows.map((o, i) => ({
@@ -1783,8 +1783,8 @@ function occasionInput(body, o = null) {
     const keys = Object.keys(errors);
     if (keys.length) fail(422, errors[keys[0]][0], errors);
     let image = o?.popup?.image || null;
-    if ('media_id' in body) image = body.media_id ? (image && image.id === body.media_id ? image : { id: body.media_id, url: '/images/esperanza/esperanza_festival.jpg', mime: 'image/jpeg', width: 1080, height: 1080 }) : null;
-    if (body.picture_from_banner) image = { id: 9900 + (o?.id || 0), url: '/images/esperanza/rectangle_sunset.jpg', mime: 'image/jpeg', width: 1800, height: 600 };
+    if ('media_id' in body) image = body.media_id ? (image && image.id === body.media_id ? image : { id: body.media_id, url: '/images/castilla/castilla-town-hall.jpg', mime: 'image/jpeg', width: 1080, height: 1080 }) : null;
+    if (body.picture_from_banner) image = { id: 9900 + (o?.id || 0), url: '/images/castilla/rectangle_sunset.jpg', mime: 'image/jpeg', width: 1800, height: 600 };
     return {
         name: String(body.name).trim(),
         description: body.description || null,

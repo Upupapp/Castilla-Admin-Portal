@@ -776,5 +776,5 @@ export async function downloadTemplate(barangays) {
     const ns = XLSX.utils.aoa_to_sheet(notes);
     ns['!cols'] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, ns, 'Instructions');
-    XLSX.writeFile(wb, 'Esperanza resident import template.xlsx', { compression: true });
+    XLSX.writeFile(wb, 'Castilla resident import template.xlsx', { compression: true });
 }

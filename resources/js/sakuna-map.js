@@ -25,9 +25,9 @@ import '../css/sakuna-map.css';
 
 const env = import.meta.env;
 
-// Esperanza, Masbate: the town (OpenStreetMap node 198506055). Where a map
+// Castilla, Sorsogon: an approximate point at the town centre. Where a map
 // opens when there is nothing on it yet.
-export const HOME = { lat: 11.7369622, lng: 124.041699 };
+export const HOME = { lat: 12.9556, lng: 123.8767 };
 const HOME_ZOOM = 13;
 const PIN_ZOOM = 17;
 
@@ -199,7 +199,7 @@ let lastGeocode = 0;
 /**
  * Address search for staff, on the button only (never as-you-type: the
  * public Nominatim service allows one request a second and no autocomplete),
- * biased to Esperanza and kept to the Philippines.
+ * biased to Castilla and kept to the Philippines.
  */
 async function geocode(query) {
     const wait = lastGeocode + 1100 - Date.now();

@@ -1,5 +1,5 @@
 {{-- ============================================================
-     An event's Registrations window (Esperanza round 2, 2026-10-30), opened
+     An event's Registrations window (Castilla round 2, 2026-10-30), opened
      from a published event's card: who registered and who attended, for the
      municipality's record, and the certificates of those who attended.
      - Counts: registered (of the capacity), attended, not here yet.

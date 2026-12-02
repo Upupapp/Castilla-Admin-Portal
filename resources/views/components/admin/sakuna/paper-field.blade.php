@@ -9,7 +9,7 @@
     'model' => null,
     // The saved form's value (x-text).
     'view' => null,
-    // A fixed value, printed as on the paper (Region V, MASBATE ...).
+    // A fixed value, printed as on the paper (Region V, SORSOGON ...).
     'value' => null,
     'aria' => null,
     'readonly' => null,

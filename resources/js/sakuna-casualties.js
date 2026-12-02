@@ -1,11 +1,11 @@
 // Sakuna's Casualties tab (client request, 2026-11-14): the Missing Persons
 // record (owner, 2026-10-30) grown into the casualty record the NDRRMC
 // situation report counts - the dead, the injured and the missing - including
-// people who are not from Esperanza and residents hurt or killed outside it.
+// people who are not from Castilla and residents hurt or killed outside it.
 //
 //   The list and its figures   GET  /admin/sakuna/missing (+ /summary)
 //   One case                   GET  /admin/sakuna/missing/{ref}
-//   Record a person            POST /admin/sakuna/missing (incident_ref; none for a case outside Esperanza)
+//   Record a person            POST /admin/sakuna/missing (incident_ref; none for a case outside Castilla)
 //   Correct the details        PUT  /admin/sakuna/missing/{ref}
 //   Found, died, closed        POST /admin/sakuna/missing/{ref}/status
 //   For validation, Validated  POST /admin/sakuna/missing/{ref}/validation
@@ -25,9 +25,9 @@ const FILTERS = { q: '', category: '', validation: '', lives: '', happened: '', 
 
 function blankForm() {
     return {
-        kind: 'deceased', lives: 'esperanza', individual_ref: '', residentLabel: '',
+        kind: 'deceased', lives: 'castilla', individual_ref: '', residentLabel: '',
         name: '', sex: '', age: '', barangay: '', home_address: '', home_town: '', home_province: '',
-        place_scope: 'esperanza', incident: '', place_barangay: '', place_town: '', place_province: '', place_detail: '',
+        place_scope: 'castilla', incident: '', place_barangay: '', place_town: '', place_province: '', place_detail: '',
         occurred_at: '', cause: '', injury: '', treatment: '',
         remains_location: '', remains_ref: '', released_to: '', released_at: '', death_registry_no: '',
         last_seen_place: '', last_seen_at: '', description: '',
@@ -128,11 +128,11 @@ function sakunaCasualties() {
         filtered() { this.load(1); this.loadSummary(); },
         clear() { this.f = { ...FILTERS }; this.filtered(); },
         cat(key) { return this.summary?.casualties?.[key] || null; },
-        /** Residents hurt, killed or missing outside Esperanza: kept, not counted (2026-11-16). */
+        /** Residents hurt, killed or missing outside Castilla: kept, not counted (2026-11-16). */
         elsewhereLine() {
             const e = this.summary?.elsewhere || {};
             const parts = [['dead', 'dead'], ['injured', 'injured'], ['missing', 'missing']].filter(([k]) => e[k]).map(([k, label]) => e[k] + ' ' + label);
-            return (e.total === 1 ? '1 Esperanza resident' : e.total + ' Esperanza residents') + ' hurt, killed or missing outside Esperanza (' + parts.join(', ') + ') '
+            return (e.total === 1 ? '1 Castilla resident' : e.total + ' Castilla residents') + ' hurt, killed or missing outside Castilla (' + parts.join(', ') + ') '
                 + (e.total === 1 ? 'is' : 'are') + ' not in these figures: the town where it happened counts them. They are kept here for welfare follow-up.';
         },
 
@@ -140,15 +140,15 @@ function sakunaCasualties() {
         personName(r) { return r.name || (r.kind === 'unidentified' ? 'Unidentified body' : 'No name yet'); },
         livesLine(r) {
             const l = r.lives || {};
-            if (l.scope === 'outside') return 'Not from Esperanza · ' + ([l.town, l.province].filter(Boolean).join(', ') || 'town not given');
+            if (l.scope === 'outside') return 'Not from Castilla · ' + ([l.town, l.province].filter(Boolean).join(', ') || 'town not given');
             // Non-breaking hyphens: a RES- number never splits across two lines.
-            if (l.scope === 'esperanza') return 'Esperanza' + (r.barangay ? ' · Brgy. ' + r.barangay : '') + (r.registry_ref ? ' · ' + r.registry_ref.replace(/-/g, '‑') : '');
+            if (l.scope === 'castilla') return 'Castilla' + (r.barangay ? ' · Brgy. ' + r.barangay : '') + (r.registry_ref ? ' · ' + r.registry_ref.replace(/-/g, '‑') : '');
             return 'Home not known';
         },
-        /** Where it happened; `full` (the detail window) adds the exact place outside Esperanza too. */
+        /** Where it happened; `full` (the detail window) adds the exact place outside Castilla too. */
         placeLine(r, full = false) {
             const h = r.happened || {};
-            if (h.scope === 'outside') return 'Outside Esperanza · ' + ([h.town, h.province].filter(Boolean).join(', ') || '—') + (full && h.detail ? ' · ' + h.detail : '');
+            if (h.scope === 'outside') return 'Outside Castilla · ' + ([h.town, h.province].filter(Boolean).join(', ') || '—') + (full && h.detail ? ' · ' + h.detail : '');
             return (h.barangay ? 'Brgy. ' + h.barangay : '—') + (h.detail ? ' · ' + h.detail : '');
         },
         whenShort(iso) { return iso ? new Date(iso).toLocaleString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : ''; },
@@ -262,9 +262,9 @@ function sakunaCasualties() {
             this.form = {
                 ...blankForm(),
                 kind: o.kind, lives: l.scope || 'unknown', individual_ref: '', residentLabel: o.registry_ref ? o.name + ' (' + o.registry_ref + ')' : '',
-                name: o.name || '', sex: o.sex || '', age: o.age ?? '', barangay: l.scope === 'esperanza' ? (o.barangay || '') : '',
+                name: o.name || '', sex: o.sex || '', age: o.age ?? '', barangay: l.scope === 'castilla' ? (o.barangay || '') : '',
                 home_address: l.address || '', home_town: l.town || '', home_province: l.province || '',
-                place_scope: h.scope || 'esperanza', incident: o.incident?.ref || '', place_barangay: h.barangay || '',
+                place_scope: h.scope || 'castilla', incident: o.incident?.ref || '', place_barangay: h.barangay || '',
                 place_town: h.town || '', place_province: h.province || '', place_detail: h.detail || '',
                 occurred_at: toLocalInput(o.occurred_at), cause: o.cause || '', injury: o.injury || '', treatment: o.treatment || '',
                 remains_location: o.remains_location || '', remains_ref: o.remains_ref || '', released_to: o.released_to || '',
@@ -287,7 +287,7 @@ function sakunaCasualties() {
         unpickResident() { this.form.individual_ref = ''; this.form.residentLabel = ''; },
         incidentChosen() {
             const i = this.incidents.find((x) => x.ref === this.form.incident);
-            if (i && this.form.place_scope === 'esperanza' && !this.form.place_barangay) this.form.place_barangay = i.barangay || '';
+            if (i && this.form.place_scope === 'castilla' && !this.form.place_barangay) this.form.place_barangay = i.barangay || '';
         },
         get dead() { return ['deceased', 'unidentified'].includes(this.form.kind); },
         /** What is still needed before Record, in words; empty when ready. */
@@ -295,7 +295,7 @@ function sakunaCasualties() {
             const f = this.form; const need = [];
             if (!this.editing && f.kind !== 'unidentified' && !f.name.trim() && !f.individual_ref) need.push('the name');
             if (f.lives === 'outside' && !f.home_town.trim()) need.push('the home town');
-            if (f.place_scope === 'esperanza' && !f.incident && !this.editing) need.push('the incident');
+            if (f.place_scope === 'castilla' && !f.incident && !this.editing) need.push('the incident');
             if (f.place_scope === 'outside' && !f.place_town.trim()) need.push('the town where it happened');
             return need;
         },
@@ -307,11 +307,11 @@ function sakunaCasualties() {
             if (!f.individual_ref || f.name) put('name', f.name.trim());
             put('sex', f.sex); put('age', f.age === '' ? '' : Number(f.age));
             put('home_scope', f.lives === 'unknown' ? '' : f.lives);
-            if (f.lives === 'esperanza') put('barangay', f.barangay);
+            if (f.lives === 'castilla') put('barangay', f.barangay);
             put('home_address', f.lives === 'unknown' ? '' : f.home_address);
             put('home_town', f.lives === 'outside' ? f.home_town : ''); put('home_province', f.lives === 'outside' ? f.home_province : '');
             put('place_scope', f.place_scope);
-            put('place_barangay', f.place_scope === 'esperanza' ? f.place_barangay : '');
+            put('place_barangay', f.place_scope === 'castilla' ? f.place_barangay : '');
             put('place_town', f.place_scope === 'outside' ? f.place_town : ''); put('place_province', f.place_scope === 'outside' ? f.place_province : '');
             put('place_detail', f.place_detail); put('occurred_at', toIso(f.occurred_at)); put('cause', f.cause);
             put('injury', f.kind === 'injured' ? f.injury : ''); put('treatment', f.kind === 'injured' ? f.treatment : '');
@@ -340,14 +340,14 @@ function sakunaCasualties() {
         // ------------------------------------------------ The casualty list
         // The NDRRMC name list's columns (CSV or PDF), dead first. Audited by
         // the server by count, never by name. Counted where it happened
-        // (2026-11-16): residents hurt, killed or missing outside Esperanza come
+        // (2026-11-16): residents hurt, killed or missing outside Castilla come
         // last, apart; the PDF ends with the signatures NDRRMC MC 19 s.2016
         // §7.4.1 asks of the LGU's report (the Mayor, countersigned by the MHO).
         async exportList(as) {
             try {
                 const res = await api.get('/admin/sakuna/missing/export', { params: this.filters() });
                 const data = res.data || {};
-                const COUNTED = "In Esperanza's count";
+                const COUNTED = "In Castilla's count";
                 // The NDRRMC name list's order (... Cause, Remarks, Source of data, Validated), then ours.
                 const rows = (data.rows || []).map((r) => ({
                     Category: this.categoryLabel[r.category] || r.category,
@@ -357,7 +357,7 @@ function sakunaCasualties() {
                     Name: r.name || 'Unidentified',
                     Age: r.age ?? '',
                     Sex: r.sex || '',
-                    Address: r.address || (r.lives === 'outside' ? 'Not from Esperanza' : ''),
+                    Address: r.address || (r.lives === 'outside' ? 'Not from Castilla' : ''),
                     Cause: r.cause || '',
                     Remarks: r.remarks || '',
                     'Source of data': r.source || '',
@@ -381,7 +381,7 @@ function sakunaCasualties() {
                 const line = (k, label) => label + ': ' + (c[k]?.total ?? 0) + ' (' + (c[k]?.validated ?? 0) + ' validated, ' + (c[k]?.for_validation ?? 0) + ' for validation)';
                 const here = rows.filter((r) => r[COUNTED] === 'Yes');
                 const away = rows.filter((r) => r[COUNTED] === 'No');
-                const awayTitle = 'Esperanza residents hurt, killed or missing outside Esperanza';
+                const awayTitle = 'Castilla residents hurt, killed or missing outside Castilla';
                 const awayNote = 'Not in the count above: the town where it happened counts them. Kept for welfare follow-up, such as burial assistance and benefit claims.';
                 await window.tablePdf(here.length ? here : away, {
                     filename: 'casualty-list.pdf',

@@ -5,93 +5,100 @@
     x-transition.opacity
     x-cloak
     @click="mobileOpen = false"
-    class="fixed inset-0 bg-navy-950/60 z-40 lg:hidden"
+    class="fixed inset-0 bg-navy-950/50 z-40 lg:hidden"
+    role="button"
+    tabindex="0"
+    @keydown.enter.prevent="mobileOpen = false"
+    @keydown.space.prevent="mobileOpen = false"></div>
 
-        role="button"
-        tabindex="0"
-        @keydown.enter.prevent="mobileOpen = false"
-        @keydown.space.prevent="mobileOpen = false"></div>
-
-{{-- Clay design (STYLE_GUIDE §2): a dark glass panel, rounded and inset from
-     the page on large screens; the mobile drawer stays full height and square. --}}
+{{-- Castilla design (2026-12-02): a white sidebar the full height of the
+     window, the seal's three colours as a rule along its top, navigation in
+     named groups with a red rail on the open page, and the signed-in account
+     at the foot. The phone drawer slides over the page. --}}
 @php
     // The Dokyu and Tulong badges count what each page's "Needs Action" card
-    // counts, from the same lists (live test 2026-10-13: the badge said 1
-    // while the page said 3 needed action).
+    // counts, from the same lists.
     $needsAction = [
         'dokyu' => (require base_path('resources/data/admin/document-requests.php'))['actionStatuses'],
         'tulong' => (require base_path('resources/data/admin/assistance-requests.php'))['actionStatuses'],
     ];
+    $group = 'block px-3 pt-3 pb-1 text-[10.5px] font-bold uppercase tracking-[.1em] text-sidebar-label';
 @endphp
 <aside
     x-init="$store.queueCounts.load('admin', @js($needsAction))"
-    class="fixed lg:static inset-y-0 left-0 z-50 flex flex-col sidebar-glass lg:rounded-[30px] lg:my-0 lg:h-[calc(100vh-2.5rem)] text-white shrink-0 w-64 px-3 py-3 transition-transform duration-[260ms] ease-standard -translate-x-full lg:translate-x-0"
-    :class="[collapsed ? 'lg:w-[76px]' : 'lg:w-64', mobileOpen ? 'translate-x-0' : '-translate-x-full']"
+    class="fixed lg:static inset-y-0 left-0 z-50 flex flex-col sidebar-glass h-full shrink-0 w-[264px] transition-[transform,width] duration-[260ms] ease-standard -translate-x-full lg:translate-x-0"
+    :class="[collapsed ? 'lg:w-[78px]' : 'lg:w-[264px]', mobileOpen ? 'translate-x-0 shadow-float' : '-translate-x-full']"
 >
-    <div class="flex items-center gap-3 px-0.5 pb-2 shrink-0">
-        <span class="w-[46px] h-[46px] rounded-full bg-gold-400 shadow-clay-gold p-[2px] shrink-0">
-            <img
-                src="{{ asset('images/esperanza/esperanza-seal-128.png') }}"
-                alt="Municipality of Esperanza Seal"
-                class="w-full h-full rounded-full object-cover"
-            >
-        </span>
+    <div class="seal-stripe h-1 shrink-0" aria-hidden="true"></div>
+
+    <div class="flex items-center gap-3 px-4 pt-4 pb-3 shrink-0" :class="collapsed && 'lg:justify-center lg:px-0'">
+        <img
+            src="{{ asset('images/castilla/castilla-seal-128.png') }}"
+            alt="Municipality of Castilla Seal"
+            class="w-11 h-11 rounded-full object-contain shrink-0 drop-shadow-[0_2px_4px_rgb(134_22_39/.25)]"
+        >
         <div x-show="!collapsed" x-transition.opacity.duration.150ms class="min-w-0">
-            <p class="text-[15px] font-extrabold leading-tight text-white truncate" data-brand-name>Esperanza LGU</p>
-            <p class="text-xs text-sidebar-muted truncate">Administrative Portal</p>
+            <p class="text-[17px] font-extrabold leading-tight tracking-[-.01em] text-ink truncate" data-brand-name>Castilla LGU</p>
+            <p class="text-[11px] font-bold uppercase tracking-[.09em] text-brand-700 truncate">Administrative Portal</p>
         </div>
-        <button aria-label="Close" @click="mobileOpen = false" class="ml-auto lg:hidden w-9 h-9 rounded-xl grid place-items-center text-sidebar-text hover:bg-white/10 hover:text-white">
+        <button aria-label="Close" @click="mobileOpen = false" class="ml-auto lg:hidden w-9 h-9 rounded-[10px] grid place-items-center text-ink-muted hover:bg-well hover:text-ink">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
     </div>
 
-    <!-- Signed-in account + access scope -->
-    <div x-show="$store.session.account && !collapsed" x-cloak class="sidebar-well rounded-[20px] px-3.5 py-3 mt-0.5 mb-1.5 shrink-0">
-        <p class="text-[10.5px] font-bold uppercase tracking-[.08em] text-sidebar-label mb-0.5">Signed in as</p>
-        <p class="text-[14.5px] font-bold text-white truncate" x-text="$store.session.account?.name"></p>
-        <p class="text-xs text-sidebar-muted truncate mb-1.5" x-text="$store.session.account?.id + ' · ' + $store.session.account?.role"></p>
-        <span
-            class="inline-flex items-center gap-1.5 text-[11.5px] font-bold rounded-full px-2.5 py-[3px] border whitespace-nowrap"
-            :class="$store.session.account?.scope === 'Municipal' ? 'bg-gold-400/15 border-gold-400/35 text-gold-400' : 'bg-purple-400/15 border-purple-300/35 text-purple-200'"
-        >
-            <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-3 h-3"></i>
-            <span x-text="$store.session.scopePill()"></span>
-        </span>
-    </div>
-
-    <nav class="flex-1 overflow-y-auto scrollbar-dark -mx-1 px-1 pt-1 pb-2 space-y-[2px]">
+    <nav class="flex-1 overflow-y-auto scrollbar-thin px-3 pb-3 space-y-[2px]" aria-label="Main">
+        <span class="{{ $group }}" x-show="!collapsed">Overview</span>
         <x-ui.nav-item dense :href="route('admin.dashboard')" icon="layout-dashboard" label="Dashboard" :active="$active === 'dashboard'" />
-        <x-ui.nav-item dense :href="route('admin.constituents')" icon="users" label="Constituents" :active="$active === 'constituents'" moduleKey="constituents" />
-        <x-ui.nav-item dense :href="route('admin.papeles')" icon="folder-open" label="Papeles" :active="$active === 'papeles'" moduleKey="papeles" />
+
+        <span class="{{ $group }}" x-show="!collapsed && ($store.session.can('dokyu') || $store.session.can('tulong') || $store.session.can('payments') || $store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view'))" x-cloak>Services</span>
+        <div x-show="collapsed" class="mx-3 my-2 border-t border-line" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.document-requests')" icon="file-text" label="Dokyu" badgeBind="$store.queueCounts.dokyu" badgeTitle="$store.queueCounts.needsAction($store.queueCounts.dokyu)" :active="$active === 'document-requests'" moduleKey="dokyu" />
         <x-ui.nav-item dense :href="route('admin.assistance-requests')" icon="hand-heart" label="Tulong" badgeBind="$store.queueCounts.tulong" badgeTitle="$store.queueCounts.needsAction($store.queueCounts.tulong)" :active="$active === 'assistance-requests'" moduleKey="tulong" />
-        {{-- Its own entry at the owner's request (2026-10-15), for whoever runs bookings or schedules. --}}
+        {{-- Its own entry, for whoever runs bookings or schedules. --}}
         <x-ui.nav-item dense :href="route('admin.appointments')" icon="calendar-clock" label="Appointments" :active="$active === 'appointments'"
             showIf="$store.session.canPerm('appt_bookings', 'view') || $store.session.canPerm('appt_schedules', 'view')" />
-        <x-ui.nav-item dense :href="route('admin.sakuna')" icon="shield-alert" label="Sakuna" :active="$active === 'sakuna'" moduleKey="sakuna" />
         <x-ui.nav-item dense :href="route('admin.payments')" icon="receipt" label="Payments" :active="$active === 'payments'" moduleKey="payments" />
+
+        <span class="{{ $group }}" x-show="!collapsed && ($store.session.can('constituents') || $store.session.can('papeles'))" x-cloak>Records</span>
+        <div x-show="collapsed" class="mx-3 my-2 border-t border-line" aria-hidden="true"></div>
+        <x-ui.nav-item dense :href="route('admin.constituents')" icon="users" label="Constituents" :active="$active === 'constituents'" moduleKey="constituents" />
+        <x-ui.nav-item dense :href="route('admin.papeles')" icon="folder-open" label="Papeles" :active="$active === 'papeles'" moduleKey="papeles" />
+
+        <span class="{{ $group }}" x-show="!collapsed && ($store.session.can('sakuna') || ($store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))))" x-cloak>Operations</span>
+        <div x-show="collapsed" class="mx-3 my-2 border-t border-line" aria-hidden="true"></div>
+        <x-ui.nav-item dense :href="route('admin.sakuna')" icon="shield-alert" label="Sakuna" :active="$active === 'sakuna'" moduleKey="sakuna" />
         {{-- One entry: the Blotter is a tab of Balita (the directory is
-             Settings > Direktoryo since 2026-10-21). The
-             owner wants as few sidebar entries as possible (2026-10-07), so the
-             separate Directory and Blotter entries of the live test (NAV-2) are
-             gone again. Shown to a role holding any of Balita's tabs. --}}
+             Settings > Direktoryo). Shown to a role holding any of Balita's tabs. --}}
         <x-ui.nav-item dense :href="route('admin.communications')" icon="megaphone" label="Balita" :active="$active === 'communications'"
             showIf="$store.session.can('communications') && ['comm_news','comm_banners','comm_events','comm_directory'].some((s) => $store.session.canPerm(s, 'view'))" />
-        {{-- Residents' Feedback is a tab of Settings (owner, 2026-11-18), in the
-             profile menu like the rest of Settings: no entry of its own here,
-             for anyone, with or without Balita. --}}
+
+        <span class="{{ $group }}" x-show="!collapsed">Administration</span>
+        <div x-show="collapsed" class="mx-3 my-2 border-t border-line" aria-hidden="true"></div>
         <x-ui.nav-item dense :href="route('admin.reports')" icon="file-chart-column" label="Reports & Analytics" :active="$active === 'reports'" moduleKey="reports" />
         <x-ui.nav-item dense :href="route('admin.users')" icon="user-cog" label="User Management" :active="$active === 'users'" moduleKey="user_management" />
         <x-ui.nav-item dense :href="route('admin.internal-forms')" icon="clipboard-list" label="Internal Forms" :active="$active === 'internal-forms'" />
         {{-- Settings, with its Feedback and Audit Logs tabs, is in the
-             profile menu at the top right: the owner wants as few sidebar
-             entries as possible (2026-10-07). --}}
+             account menu at the top right. --}}
     </nav>
 
-    <div class="pt-1.5 shrink-0">
+    <div class="px-3 pt-3 pb-4 border-t border-line shrink-0 space-y-2">
+        {{-- The signed-in account and its access scope. --}}
+        <div x-show="$store.session.account && !collapsed" x-cloak class="sidebar-well rounded-[12px] px-3 py-2.5 flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full clay-blue grid place-items-center text-[12.5px] font-extrabold shrink-0" x-text="$store.session.initials()"></span>
+            <div class="min-w-0">
+                <p class="text-[13px] font-bold text-ink truncate" x-text="$store.session.account?.name"></p>
+                <span
+                    class="inline-flex items-center gap-1 text-[10.5px] font-bold rounded-full px-2 py-[2px] mt-0.5 max-w-full"
+                    :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
+                >
+                    <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5 shrink-0"></i>
+                    <span x-text="$store.session.scopePill()"></span>
+                </span>
+            </div>
+        </div>
         <button
             @click="collapsed = !collapsed"
-            class="w-full h-11 hidden lg:flex items-center justify-center gap-2 rounded-2xl bg-white/[.06] border border-white/[.08] text-[13px] font-semibold text-sidebar-text hover:text-white hover:bg-white/[.09] shadow-[0_1px_3px_rgb(0_0_0/.15)] active:shadow-pressed-dark transition-colors"
+            class="w-full h-10 hidden lg:flex items-center justify-center gap-2 rounded-[10px] text-[13px] font-semibold text-ink-muted hover:text-ink hover:bg-well transition-colors"
         >
             <i data-lucide="panel-left-close" class="w-4 h-4 transition-transform duration-[160ms] ease-standard" :class="collapsed && 'rotate-180'"></i>
             <span x-show="!collapsed">Collapse</span>

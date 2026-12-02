@@ -299,7 +299,7 @@
                 x-data="{
                     loading: true, failed: false,
                     themes: [],
-                    theme: 'Brand Blue',
+                    theme: 'Castilla Red',
                     municipalityName: '',
                     current: null,
                     saving: false,
@@ -309,7 +309,7 @@
                             const res = await $api.get('/admin/settings/branding');
                             this.themes = res.data.themes || [];
                             this.current = res.data.current;
-                            this.theme = res.data.current?.theme || this.themes[0] || 'Brand Blue';
+                            this.theme = res.data.current?.theme || this.themes[0] || 'Castilla Red';
                             this.municipalityName = res.data.current?.municipality_name || '';
                         } catch { this.failed = true; } finally { this.loading = false; }
                     },
@@ -345,9 +345,9 @@
                     <x-ui.card>
                         <h3 class="text-sm font-semibold text-ink mb-4">Municipal Seal</h3>
                         <div class="flex items-center gap-5">
-                            <img src="{{ asset('images/esperanza/esperanza-seal.png') }}" alt="Municipal Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
+                            <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Municipal Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
                             <div>
-                                <p class="text-sm text-slate-600">esperanza-seal.png</p>
+                                <p class="text-sm text-slate-600">castilla-seal.png</p>
                                 <p class="text-xs text-ink-muted mt-0.5">512×512px · PNG · Used across both portals</p>
                                 <p class="text-[11px] text-ink-muted mt-2">To change the seal, send the new image to the ICT Office: it is part of the site, not a setting.</p>
                             </div>
@@ -367,7 +367,7 @@
                                     <template x-for="t in themes" :key="t"><option :value="t" x-text="t"></option></template>
                                 </select>
                             </div>
-                            <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Esperanza" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Esperanza." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
+                            <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Castilla" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Castilla." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
                             <p class="text-[11px] text-ink-muted" x-show="current?.version">Current version <span x-text="current?.version"></span><span x-show="current?.effective_date"> · effective <span x-text="current?.effective_date"></span></span></p>
                             <x-ui.button icon="check" x-bind:disabled="saving" @click="save()" x-show="can('set_branding','edit')" x-text="saving ? 'Publishing…' : 'Publish new version'"></x-ui.button>
                         </div>
@@ -376,7 +376,7 @@
                     <x-ui.card class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-sm font-medium text-ink">Municipality Information</p>
-                            <p class="text-xs text-ink-muted mt-0.5">{{ config('esperanza.municipality') }}, {{ config('esperanza.province') }} · {{ count(config('esperanza.barangays')) }} barangays</p>
+                            <p class="text-xs text-ink-muted mt-0.5">{{ config('castilla.municipality') }}, {{ config('castilla.province') }} · {{ count(config('castilla.barangays')) }} barangays</p>
                         </div>
                     </x-ui.card>
                 </div>

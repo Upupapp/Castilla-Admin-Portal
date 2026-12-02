@@ -1,18 +1,18 @@
 /**
- * Demo backend core: an in-browser stand-in for the Esperanza API, so the
+ * Demo backend core: an in-browser stand-in for the Castilla API, so the
  * Administrative Portal can be used with no server (VITE_DEMO_MODE=true).
  *
  * Module files under ./modules register handlers with on(); client.js swaps
  * axios's adapter for handle() below. Data is seeded once and kept in this
  * browser's localStorage, so an approval on one page is still there on the
- * next. "Reset demo data" = clear site data, or call window.esperanzaDemoReset().
+ * next. "Reset demo data" = clear site data, or call window.castillaDemoReset().
  */
 import fixtures from './fixtures.json';
 
 export { fixtures };
 
 const routes = [];
-const PREFIX = 'esperanza_demo_v3:';
+const PREFIX = 'castilla_demo_v3:';
 
 /** Register a handler: on('get', '/admin/residents/:id', ({ params, query, body }) => ...). */
 export function on(method, pattern, handler) {
@@ -60,7 +60,7 @@ export function persist(name) {
     }
 }
 
-window.esperanzaDemoReset = () => {
+window.castillaDemoReset = () => {
     const store = storage();
     if (store) Object.keys(store).filter((k) => k.startsWith(PREFIX)).forEach((k) => store.removeItem(k));
     memory.clear();
@@ -92,11 +92,11 @@ export function daysAgo(days, r = Math.random) {
 
 export const dateOnly = (iso) => iso.slice(0, 10);
 
-/* ---------- Esperanza reference data ---------- */
+/* ---------- Castilla reference data ---------- */
 
-export const BARANGAYS = fixtures.esperanza.barangays;
-export const MUNICIPALITY = 'Esperanza';
-export const PROVINCE = 'Masbate';
+export const BARANGAYS = fixtures.castilla.barangays;
+export const MUNICIPALITY = 'Castilla';
+export const PROVINCE = 'Sorsogon';
 
 // Common Bicol given names and surnames. Fictional people only.
 export const FIRST_NAMES_F = ['Maricel', 'Liza', 'Rosario', 'Joy', 'Grace', 'Analyn', 'Cristina', 'Josephine', 'Marites', 'Lorna', 'Rowena', 'Jocelyn', 'Elvira', 'Nenita', 'Shiela', 'Kristine', 'Mylene', 'Aileen', 'Princess', 'Jenny', 'Teresita', 'Erlinda', 'Rhea', 'Divina'];

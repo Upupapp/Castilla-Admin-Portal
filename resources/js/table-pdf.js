@@ -85,7 +85,7 @@ async function startDoc(title, subtitleText, office = '') {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(90);
-    doc.text('Republic of the Philippines  •  Province of Masbate  •  Municipality of Esperanza', page.w / 2, st.y + 2, { align: 'center' });
+    doc.text('Republic of the Philippines  •  Province of Sorsogon  •  Municipality of Castilla', page.w / 2, st.y + 2, { align: 'center' });
     if (office) {
         st.y += 4;
         doc.setFont('helvetica', 'bold');
@@ -117,7 +117,7 @@ function drawTable(st, columns, body) {
         doc.setFontSize(size);
         const wrapped = columns.map((c, i) => doc.splitTextToSize(c.label, widths[i] - pad * 2));
         const h = Math.max(...wrapped.map((w) => w.length)) * line + pad * 2;
-        doc.setFillColor(30, 58, 138);
+        doc.setFillColor(134, 22, 39);
         doc.rect(margin, st.y, width, h, 'F');
         doc.setTextColor(255);
         let x = margin;
@@ -136,7 +136,7 @@ function drawTable(st, columns, body) {
             head();
         }
         if (n % 2) {
-            doc.setFillColor(241, 245, 249);
+            doc.setFillColor(244, 245, 247);
             doc.rect(margin, st.y, width, h, 'F');
         }
         let x = margin;
@@ -154,7 +154,7 @@ function drawSummary(st, paragraphs) {
     st.y += 2;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(11, 23, 48);
+    doc.setTextColor(31, 36, 48);
     doc.text('Executive Summary', margin, st.y + 3);
     st.y += 6.5;
     doc.setFont('helvetica', 'normal');
@@ -183,7 +183,7 @@ function finish(st, title, filename) {
 
 /**
  * A titled part after the main table, in the same columns (the casualty list's
- * residents hurt or killed outside Esperanza, 2026-11-16): heading, note, rows.
+ * residents hurt or killed outside Castilla, 2026-11-16): heading, note, rows.
  */
 function drawPart(st, columns, part) {
     const { doc, page, margin, width } = st;
@@ -196,7 +196,7 @@ function drawPart(st, columns, part) {
     st.y += 5;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(11, 23, 48);
+    doc.setTextColor(31, 36, 48);
     doc.text(clean(part.title), margin, st.y + 3);
     st.y += 6;
     if (note.length) {
@@ -290,7 +290,7 @@ function sectionHeading(st, textValue) {
     const { doc, margin } = st;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10.5);
-    doc.setTextColor(11, 23, 48);
+    doc.setTextColor(31, 36, 48);
     doc.text(clean(textValue), margin, st.y + 3);
     st.y += 6.5;
 }
@@ -338,7 +338,7 @@ function drawKpis(st, kpis) {
         doc.setFillColor(255);
         doc.setDrawColor(214, 223, 238);
         doc.roundedRect(x, y, w, h, 1.5, 1.5, 'FD');
-        doc.setFillColor(30, 58, 138);
+        doc.setFillColor(134, 22, 39);
         doc.rect(x, y + 2, 1.1, h - 4, 'F');
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.5);
@@ -346,7 +346,7 @@ function drawKpis(st, kpis) {
         doc.text(clean(k.label), x + 4, y + 4.8);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(14);
-        doc.setTextColor(11, 23, 48);
+        doc.setTextColor(31, 36, 48);
         doc.text(clean(k.value), x + 4, y + 11.2);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
@@ -364,7 +364,7 @@ function drawChart(doc, x, y, w, h, c) {
     doc.roundedRect(x, y, w, h, 1.5, 1.5, 'FD');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.setTextColor(11, 23, 48);
+    doc.setTextColor(31, 36, 48);
     doc.text(clean(c.title), x + 3, y + 5);
     let top = y + 8;
     if (c.note) {
@@ -511,7 +511,7 @@ export async function reportPdf(sections, options = {}) {
         st.y += 3;
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10.5);
-        doc.setTextColor(11, 23, 48);
+        doc.setTextColor(31, 36, 48);
         doc.text(clean(s.heading), margin, st.y + 3);
         st.y += 6;
         if (s.note) {

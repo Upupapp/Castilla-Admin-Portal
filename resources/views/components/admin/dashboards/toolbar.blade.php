@@ -3,7 +3,7 @@
      name alone for a barangay's own), the period, and the report button for
      an account that may open Reports. Reads the areaDashboard x-data. --}}
 @props(['eyebrow', 'title' => 'scopeTitle', 'sakunaReports' => false])
-<div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-col gap-3">
+<div class="surface-glass rounded-[14px] px-4 py-4 sm:px-5 flex flex-col gap-3">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
             <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">{{ $eyebrow }}</p>
