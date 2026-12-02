@@ -60,7 +60,10 @@ tab, window and form is clickable.
   | `IO-001` | Information Officer | Municipal |
   | `BS-001` … `BS-020` | Barangay Secretary | one barangay each (20 of the 34) |
 
-  All personnel are in `config/castilla_rbac.php`.
+  All personnel are in `config/castilla_rbac.php`. An ID that matches no one
+  is refused, and so are `DS-001` (archived) and `FD-001` (waiting for
+  approval), so the sign-in screen's error messages can be seen. After Sign
+  Out, any admin address goes back to the sign-in page.
 - Changes you make (approvals, new records, edits) are kept in this browser's
   localStorage. To start over, run `castillaDemoReset()` in the browser
   console and reload.

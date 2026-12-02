@@ -270,7 +270,7 @@ let registryLoading = null;
 async function listAll(url, params = {}) {
     const rows = [];
     for (let p = 1; p <= 60; p += 1) {
-        const res = await handle({ method: 'get', url, params: { ...params, per_page: 100, page: p }, keepalive: true });
+        const res = await handle({ method: 'get', url, params: { ...params, per_page: 100, page: p }, keepalive: true, internal: true });
         const body = res?.data || {};
         rows.push(...(body.data || []));
         if (!body.meta || p >= (body.meta.last_page || 1)) break;
