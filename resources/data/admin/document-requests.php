@@ -338,9 +338,9 @@ return [
             'decorative' => 'cogon',
         ],
         [
-            'key' => 'barangay_villa',
+            'key' => 'barangay_san_vicente',
             'name' => 'Barangay San Vicente',
-            'description' => 'Official Villa letterhead',
+            'description' => 'Official San Vicente letterhead',
             'thumbnail' => asset('images/castilla/templates/castilla-municipal-seal.png'),
             'leftSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),
             'rightSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),

@@ -1141,7 +1141,7 @@
                 <span
                     :title="verificationQueueBreakdown"
                     x-show="pendingCitizenVerificationCount > 0"
-                    class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-600"
+                    class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800"
                     x-text="pendingCitizenVerificationCount"
                 ></span>
             </button>

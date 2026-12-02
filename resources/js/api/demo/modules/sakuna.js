@@ -5,7 +5,7 @@
 // The story: Typhoon Ambo (fictional) made landfall over Castilla about 30 hours
 // ago. Its incidents are still being worked: storm surge on the bay front
 // (Poblacion, San Roque, Sogoy), the Macalaya River over its banks and
-// landslides on the Loreto and Magsaysay roads. Seven evacuation centres
+// landslides on the Loreto and Libtong roads. Seven evacuation centres
 // (public schools and barangay halls) are open with about seventy families
 // inside, relief is going out and the damage reports are coming in. The
 // history holds a few recent, fictional incidents and the real past events
@@ -108,8 +108,15 @@ const nameOf = (id) => (id === null || id === undefined || id === '' ? null : AS
 
 /* ---------- places (all on land in Castilla) ---------- */
 
-// Each barangay's centre (PSGC / PhilAtlas, config/castilla.php barangay_profiles).
+// Each barangay's approximate point (config/castilla.php barangay_profiles).
 const PROFILES = fixtures.castilla?.barangay_profiles || {};
+/** An evacuation centre's point: set off to the north-west of the barangay's
+ *  point, so its pin does not sit on top of the incidents pinned there. */
+function centreNear(barangay, r) {
+    const p = PROFILES[barangay];
+    if (!p || typeof p.lat !== 'number') return { lat: null, lng: null };
+    return { lat: +(p.lat + 0.0062 + (r() - 0.5) * 0.0015).toFixed(6), lng: +(p.lng - 0.0062 + (r() - 0.5) * 0.0015).toFixed(6) };
+}
 /** A point in the barangay: its centre plus a small jitter (spread 0.006 = up to ±0.003°). */
 function pinNear(barangay, r, spread = 0.006) {
     const p = PROFILES[barangay];
@@ -242,7 +249,7 @@ const INCIDENT_SPECS = [
     { h: 28, title: 'Waves wash out houses along the San Roque shoreline', type: 'Flood', severity: 'High', barangay: 'San Roque', sitio: 'Purok 2 (bay front)', source: 'Barangay', status: 'Processing', description: 'Big waves reached the houses along the bay; several houses made of light materials were washed out. Residents are moving to San Roque Elementary School.' },
     { h: 26, title: 'Family of five stranded on a rooftop', type: 'Rescue Request', severity: 'Critical', barangay: 'Sogoy', sitio: 'Purok 4', source: 'Mobile App', status: 'Completed', citizen: true, description: 'Caller says the sea water is still rising around the house and there are two small children with them.' },
     { h: 22, title: 'Landslide blocks the Loreto barangay road', type: 'Landslide', severity: 'High', barangay: 'Loreto', sitio: 'Purok 6 (upland)', source: 'Field Responder', status: 'Assigned', description: 'Soil and boulders cover about 30 metres of the barangay road; the road is impassable. Houses below the slope were evacuated; one resident is not yet accounted for.' },
-    { h: 20, title: 'Slope failure and fallen trees close the Magsaysay road', type: 'Landslide', severity: 'Medium', barangay: 'Libtong', sitio: 'Purok 3', source: 'Police', status: 'Under Verification', description: 'Soil and two coconut trees are blocking both lanes of the barangay road. Chainsaw and clearing team requested.' },
+    { h: 20, title: 'Slope failure and fallen trees close the Libtong road', type: 'Landslide', severity: 'Medium', barangay: 'Libtong', sitio: 'Purok 3', source: 'Police', status: 'Under Verification', description: 'Soil and two coconut trees are blocking both lanes of the barangay road. Chainsaw and clearing team requested.' },
     { h: 18, title: 'Power line down near the chapel', type: 'Downed Power Line', severity: 'High', barangay: 'Tomalaytay', sitio: 'Purok 2', source: 'Citizen Portal', status: 'Submitted', citizen: true, description: 'A live wire is lying on the flooded street in front of the chapel. Children were seen playing nearby. SORECO informed.' },
     { h: 15, title: 'Fisherman not back since the storm', type: 'Missing Person', severity: 'High', barangay: 'Mayon', sitio: 'Purok 5', source: 'Barangay', status: 'Processing', description: 'Left before dawn two days ago in a small banca to fish in Sorsogon Bay and has not returned. Coast Guard informed.' },
     { h: 12, title: 'Macalaya River overflows its banks', type: 'Flood', severity: 'High', barangay: 'Macalaya', sitio: 'Purok 2 (riverbank)', source: 'Barangay', status: 'Processing', description: 'The river passed the red (peak) marker this morning. Houses along the riverbank are flooded knee- to waist-deep; families are moving to Castilla II Central School.' },
@@ -253,12 +260,12 @@ const INCIDENT_SPECS = [
     { d: 9, title: 'Motorcycle and tricycle collision on the national highway', type: 'Vehicular Accident', severity: 'High', barangay: 'San Vicente', sitio: 'Purok 6', source: 'Police', status: 'Archived', description: 'Two vehicles collided at the curve near the barangay hall. Three persons hurt and brought to the hospital.' },
     { d: 18, title: 'House fire in Purok 2', type: 'Fire', severity: 'High', barangay: 'Buenavista', sitio: 'Purok 2', source: 'Fire', status: 'Archived', description: 'One house fully burned and the house next to it partly. The fire was out after 40 minutes. One resident with burns.' },
     { d: 26, title: 'Flash flood after a night of heavy rain', type: 'Flood', severity: 'Medium', barangay: 'Burabod', sitio: 'Purok 3', source: 'Barangay', status: 'Completed', description: 'The creek overflowed; 12 families moved to the barangay hall overnight and went home the next day.' },
-    { d: 41, title: 'Small landslide behind Sta. Fe Elementary School', type: 'Landslide', severity: 'Medium', barangay: 'Buenavista', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Soil slipped onto the back fence of the school. No one hurt; the area is cordoned off.' },
+    { d: 41, title: 'Small landslide behind Buenavista Elementary School', type: 'Landslide', severity: 'Medium', barangay: 'Buenavista', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Soil slipped onto the back fence of the school. No one hurt; the area is cordoned off.' },
     { d: 55, title: 'Fire at a copra drier', type: 'Fire', severity: 'Medium', barangay: 'Caburacan', sitio: 'Purok 3', source: 'Fire', status: 'Archived', description: 'A copra drier caught fire; the BFP contained it before it reached the houses.' },
     { at: '2019-12-03T07:00:00+08:00', ref: 'INC-2019-0001', event: 'Typhoon Tisoy (Kammuri)', title: 'Typhoon Tisoy (Kammuri): houses washed out along the bay front', type: 'Flood', severity: 'Critical', barangay: 'Poblacion', sitio: 'Bay front', source: 'MDRRMO Hotline', status: 'Archived', description: 'Houses in the bay-front Barangays Poblacion and San Roque were washed out. A week later, 62 families were still in evacuation centres.' },
     { at: '2023-03-13T14:00:00+08:00', ref: 'INC-2023-0001', title: 'House fire in Purok 4 (Mulac Bugac)', type: 'Fire', severity: 'Medium', barangay: 'Bagalayag', sitio: 'Purok 4 (Mulac Bugac)', source: 'Fire', status: 'Archived', description: 'One family (6 persons) affected.' },
     { at: '2024-10-23T08:00:00+08:00', ref: 'INC-2024-0001', event: 'Severe Tropical Storm Kristine (Trami)', title: 'Severe Tropical Storm Kristine (Trami): flooding', type: 'Flood', severity: 'High', barangay: 'Macalaya', sitio: '', source: 'MDRRMO Hotline', status: 'Archived', unpinned: true, description: 'Severe flooding across Sorsogon, with 8,658 evacuees province-wide. The provincial social welfare office distributed food packs in Castilla. No barangay-level count was published.' },
-    { at: '2025-01-08T07:30:00+08:00', ref: 'INC-2025-0001', event: 'Shear-line rains', title: 'Minor landslide on the Buenavista road', type: 'Landslide', severity: 'Medium', barangay: 'Buenavista', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Shear-line rains. The road was passable only to motorcycles and tricycles; the roads to Magsaysay and Loreto were impassable.' },
+    { at: '2025-01-08T07:30:00+08:00', ref: 'INC-2025-0001', event: 'Shear-line rains', title: 'Minor landslide on the Buenavista road', type: 'Landslide', severity: 'Medium', barangay: 'Buenavista', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Shear-line rains. The road was passable only to motorcycles and tricycles; the roads to Libtong and Loreto were impassable.' },
     { at: '2025-01-08T09:05:00+08:00', ref: 'INC-2025-0002', event: 'Shear-line rains', title: 'Macalaya River reaches the red (peak) marker', type: 'Flood', severity: 'High', barangay: 'Macalaya', sitio: 'Riverbank', source: 'Barangay', status: 'Archived', description: 'Shear-line rains. The Macalaya River reached the red (peak) marker at 9:05 a.m.' },
     { at: '2025-03-13T13:00:00+08:00', ref: 'INC-2025-0003', title: 'Fire in Purok 1: 191 houses totally damaged', type: 'Fire', severity: 'Critical', barangay: 'Burabod', sitio: 'Purok 1', source: 'Fire', status: 'Archived', description: '196 families (588 persons) affected and 191 houses totally damaged. Cause: faulty electrical wiring. Total assistance of PHP 13.87 million, PHP 2.11 million of it from the LGU.' },
 ];
@@ -343,20 +350,20 @@ const CENTER_SPECS = [
     ['Sogoy Covered Court', 'Sogoy', 'Beside the barangay hall, Brgy. Sogoy', 220, 'Processing', ['Toilets', 'Electricity', 'Security Post']],
     ['Loreto Barangay Hall', 'Loreto', 'Purok 1, Brgy. Loreto', 52, 'Processing', ['Potable Water', 'Toilets']],
     ['Castilla II Central School', 'Macalaya', 'Brgy. Macalaya, Castilla, Sorsogon', 300, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility']],
-    ['Santiago National High School', 'San Rafael', 'Brgy. San Rafael, Castilla, Sorsogon', 320, 'Archived', ['Toilets', 'Electricity']],
+    ['San Rafael National High School', 'San Rafael', 'Brgy. San Rafael, Castilla, Sorsogon', 320, 'Archived', ['Toilets', 'Electricity']],
     ['Milagrosa National High School', 'Milagrosa', 'Brgy. Milagrosa, Castilla, Sorsogon', 280, 'Draft', ['Toilets', 'PWD-Accessible'], false],
-    ['Villa National High School', 'San Vicente', 'Brgy. San Vicente, Castilla, Sorsogon', 350, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
-    ['Tingco National High School', 'Amomonting', 'Brgy. Amomonting, Castilla, Sorsogon', 300, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
+    ['San Vicente National High School', 'San Vicente', 'Brgy. San Vicente, Castilla, Sorsogon', 350, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
+    ['Amomonting National High School', 'Amomonting', 'Brgy. Amomonting, Castilla, Sorsogon', 300, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
     ['Bagalayag National High School', 'Bagalayag', 'Brgy. Bagalayag, Castilla, Sorsogon', 280, 'Draft', ['Toilets', 'Electricity']],
-    ['Sta. Fe Elementary School', 'Buenavista', 'Brgy. Buenavista, Castilla, Sorsogon', 160, 'Draft', ['Potable Water', 'Toilets']],
-    ['Magsaysay Barangay Hall', 'Libtong', 'Purok 2, Brgy. Libtong', 60, 'Processing', ['Potable Water', 'Toilets']],
+    ['Buenavista Elementary School', 'Buenavista', 'Brgy. Buenavista, Castilla, Sorsogon', 160, 'Draft', ['Potable Water', 'Toilets']],
+    ['Libtong Barangay Hall', 'Libtong', 'Purok 2, Brgy. Libtong', 60, 'Processing', ['Potable Water', 'Toilets']],
 ];
 
 function seedCenters() {
     const r = rng(SEED + 3);
     return CENTER_SPECS.map((s, i) => ({
         id: i + 1, ref: `EVC-${pad(i + 1, 3)}`, name: s[0], barangay: s[1], address: s[2], capacity: s[3], status: s[4], services: s[5],
-        ...(s[6] === false ? { lat: null, lng: null } : pinNear(s[1], r, 0.004)), created_at: daysAgo(int(r, 200, 400), r),
+        ...(s[6] === false ? { lat: null, lng: null } : centreNear(s[1], r)), created_at: daysAgo(int(r, 200, 400), r),
     }));
 }
 function occupancy(c) {
@@ -819,7 +826,7 @@ const whenOf = (p) => p.occurred_at || p.last_seen_at || p.recorded_at;
 
 // inc: incident index; when: hours ago; home: barangay in Castilla, or { town, province }.
 const CASE_SPECS = [
-    { inc: 6, kind: 'missing', status: 'Missing', sex: 'Male', age: 47, home: 'Mayon', place: 'Mayon', detail: 'Fishing grounds in Sorsogon Bay off Rizal', seen: 40, recorded: 15, cause: 'Went out fishing before the storm warning', source: 'Wife, through the barangay', kin: 'Wife', description: 'Wearing a yellow raincoat; small blue and white banca with no engine.' },
+    { inc: 6, kind: 'missing', status: 'Missing', sex: 'Male', age: 47, home: 'Mayon', place: 'Mayon', detail: 'Fishing grounds in Sorsogon Bay off the Poblacion', seen: 40, recorded: 15, cause: 'Went out fishing before the storm warning', source: 'Wife, through the barangay', kin: 'Wife', description: 'Wearing a yellow raincoat; small blue and white banca with no engine.' },
     { inc: 1, kind: 'missing', status: 'Found safe', sex: 'Female', age: 14, home: 'San Roque', place: 'San Roque', detail: 'Purok 2, along the bay front', seen: 27, recorded: 26, found: 21, foundPlace: 'San Roque Elementary School (evacuation centre)', validated: ['Barangay report', 'Brgy. Captain'], source: 'Mother', kin: 'Mother' },
     { inc: 0, kind: 'injured', status: 'Injured', sex: 'Male', age: 35, home: 'Poblacion', place: 'Poblacion', detail: 'Purok 1 (bay front)', occurred: 29, recorded: 24, cause: 'Hit by debris during the storm surge', injury: 'Deep cut on the left leg', treatment: 'Sutured at RHU Castilla and sent home', validated: ['Rural Health Unit record', `RHU ${YEAR}-114`], source: 'RHU Castilla', kin: 'Spouse' },
     { inc: 0, kind: 'deceased', status: 'Deceased', sex: 'Male', age: 68, home: 'Poblacion', place: 'Poblacion', detail: 'Purok 2, inside his house', occurred: 29, recorded: 22, cause: 'Drowning', remains: ['Funeral home, Poblacion', 'B-01'], released: ['Family (son)', 10], registry: `${YEAR}-087`, validated: ['Death certificate from the MHO', `MHO ${YEAR}-087`], source: 'PNP Castilla', kin: 'Son' },

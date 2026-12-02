@@ -17,9 +17,9 @@
      `background` is the same Alpine expression object every other prop on
      this component tree receives (see barangay-certificate-preview's own
      header comment) — only `.decorative` is read here. Each key renders
-     its own asset; a key with no matching branch (Villa, Standard, or no
-     template at all) renders nothing, which is deliberately how Villa
-     stays on plain paper until a real Villa reference is available. --}}
+     its own asset; a key with no matching branch (San Vicente, Standard, or no
+     template at all) renders nothing, so those stay on plain paper until a
+     real reference artwork is available. --}}
 @props([
     'background' => "{ decorative: null }",
 ])

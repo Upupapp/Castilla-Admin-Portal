@@ -112,10 +112,10 @@
     --color-ink: #1f2430;        /* headings */
     --color-ink-body: #454a58;
     --color-ink-muted: #565c6b;
-    --color-ink-faint: #7a7f8c;
+    --color-ink-faint: #6b7080;
     --color-sidebar-text: #565c6b;
     --color-sidebar-muted: #6b7080;
-    --color-sidebar-label: #9297a3;
+    --color-sidebar-label: #6b7080;
 
     /* Shadows: soft and neutral. Card for containers, pressed for wells,
        clay for anything pressable, float for menus, windows and toasts. */

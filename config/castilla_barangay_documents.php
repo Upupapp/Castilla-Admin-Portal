@@ -356,7 +356,7 @@ return [
         'contact' => '(056) 333-2011',
         'documents' => $standardDocuments,
     ],
-    // Poblacion and Santiago already have Barangay Secretary admin accounts
+    // Poblacion and San Rafael already have Barangay Secretary admin accounts
     // (BS-001, BS-002) from earlier RBAC seeding — Punong Barangay names
     // added here to complete their letterhead.
     'poblacion' => [

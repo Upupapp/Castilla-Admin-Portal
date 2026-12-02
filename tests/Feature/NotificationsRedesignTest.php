@@ -24,7 +24,7 @@ class NotificationsRedesignTest extends TestCase
     {
         $row = $this->source('resources/views/components/notifications/row.blade.php');
 
-        $this->assertStringContainsString(":class=\"n.unread ? 'bg-brand-100/70 hover:bg-brand-100' : 'hover:bg-white/80'\"", $row);
+        $this->assertStringContainsString(":class=\"n.unread ? 'bg-brand-50 hover:bg-brand-100/60' : 'hover:bg-white/80'\"", $row);
         $this->assertStringContainsString(":class=\"n.unread ? 'font-bold' : 'font-medium'\" x-text=\"n.title\"", $row);
         $this->assertStringContainsString('<button type="button" x-show="n.unread" @click.stop="{{ $S }}.markRead(n.id)"', $row);
         $this->assertStringContainsString('<span class="w-2.5 h-2.5 rounded-full bg-brand-600" aria-hidden="true"></span>', $row);

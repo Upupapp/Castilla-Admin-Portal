@@ -49,7 +49,7 @@
                     <div class="absolute inset-0 flex flex-col justify-end p-3">
                         <p class="text-white font-semibold text-xs leading-snug line-clamp-2" x-text="b.title"></p>
                     </div>
-                    <span x-show="b.live" class="absolute top-2 left-2 text-[9px] font-bold text-white bg-emerald-600 rounded-full px-2 py-0.5">LIVE</span>
+                    <span x-show="b.live" class="absolute top-2 left-2 text-[9px] font-bold text-white bg-emerald-700 rounded-full px-2 py-0.5">LIVE</span>
                     <span x-show="!b.image" class="absolute top-2 right-2 text-[9px] font-semibold text-white bg-navy-950/60 rounded-full px-2 py-0.5">No picture</span>
                 </div>
                 <div class="flex-1 p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">

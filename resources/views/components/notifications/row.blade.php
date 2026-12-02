@@ -13,7 +13,7 @@
     $S = $citizen ? '$store.citizenNotifications' : '$store.adminNotifications';
 @endphp
 <div class="relative flex items-start gap-1 transition-colors {{ $dense ? 'pl-4 pr-2 py-3' : 'pl-4 sm:pl-5 pr-2 sm:pr-3 py-3.5' }}"
-     :class="n.unread ? 'bg-brand-100/70 hover:bg-brand-100' : 'hover:bg-white/80'">
+     :class="n.unread ? 'bg-brand-50 hover:bg-brand-100/60' : 'hover:bg-white/80'">
     <a :href="{{ $S }}.href(n)" @click="{{ $S }}.open(n){{ $dense ? '; close()' : '' }}"
        class="flex items-start gap-3 flex-1 min-w-0 rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-brand-100">
         <span class="{{ $dense ? 'w-9 h-9 rounded-xl' : 'w-10 h-10 rounded-2xl' }} flex items-center justify-center shrink-0"

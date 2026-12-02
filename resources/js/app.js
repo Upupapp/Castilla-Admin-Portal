@@ -1830,7 +1830,7 @@ document.addEventListener('alpine:init', () => {
                 for (let t = 0; t <= 4; t++) {
                     const v = step * t, yy = y(v);
                     svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: 'rgba(200,30,44,.12)', 'stroke-dasharray': '4 6' }));
-                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#7a7f8c' });
+                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#6b7080' });
                     label.textContent = String(v);
                     svg.append(label);
                 }
@@ -1839,7 +1839,7 @@ document.addEventListener('alpine:init', () => {
                 const every = Math.max(1, Math.ceil((n * 46) / (W - left - right)));
                 data.labels.forEach((m, i) => {
                     if ((n - 1 - i) % every) return;
-                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#7a7f8c', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' });
+                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#6b7080', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' });
                     label.textContent = trendMonth(m);
                     svg.append(label);
                 });

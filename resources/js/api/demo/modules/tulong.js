@@ -117,7 +117,7 @@ const HOSPITALS = [
     ['Castilla Rural Health Unit', 'LGU Complex, Cogon, Castilla, Sorsogon'],
 ];
 const DIAGNOSES = ['Pneumonia', 'Dengue fever', 'Hypertensive cardiovascular disease', 'Chronic kidney disease (dialysis)', 'Diabetes mellitus type 2', 'Fracture, right femur (vehicular accident)', 'Acute gastroenteritis', 'Pulmonary tuberculosis'];
-const SCHOOLS = ['Villa National High School', 'Sorsogon State University', 'Bicol University', 'Castilla National Comprehensive High School', 'Annunciation College of Bacon Sorsogon Unit'];
+const SCHOOLS = ['San Vicente National High School', 'Sorsogon State University', 'Bicol University', 'Castilla National Comprehensive High School', 'Annunciation College of Bacon Sorsogon Unit'];
 const OCCUPATIONS = ['Fisherman', 'Farmer', 'Tricycle driver', 'Vendor', 'Construction worker', 'Copra maker', 'Housekeeper', 'Barangay health worker', 'Laundrywoman', 'None'];
 
 /** The applicant's answers, in the keys the type's own form uses where it has one. */

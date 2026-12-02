@@ -429,11 +429,11 @@
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-ink-muted">Collected</span>
-                            <span class="font-semibold text-emerald-600 tabular-nums" x-text="revenue ? peso(revenue.totals?.collected) : '—'"></span>
+                            <span class="font-semibold text-emerald-700 tabular-nums" x-text="revenue ? peso(revenue.totals?.collected) : '—'"></span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-ink-muted">Outstanding</span>
-                            <span class="font-semibold text-orange-600 tabular-nums" x-text="revenue ? peso(revenue.totals?.outstanding) : '—'"></span>
+                            <span class="font-semibold text-orange-700 tabular-nums" x-text="revenue ? peso(revenue.totals?.outstanding) : '—'"></span>
                         </div>
                         <div class="flex items-center justify-between text-sm pt-3 border-t border-brand-600/10">
                             <span class="text-ink-muted">Receipts Issued</span>
