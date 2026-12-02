@@ -64,6 +64,7 @@
                         this.$nextTick(() => this.$refs.mfaCode?.focus());
                         return;
                     }
+                    window.castillaLoading?.show('Signing you in');
                     window.location.href = '{{ route('admin.dashboard') }}';
                 } catch (err) {
                     this.loading = false;

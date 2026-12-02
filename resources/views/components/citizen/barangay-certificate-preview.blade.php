@@ -114,7 +114,7 @@
         <p class="text-xs font-medium text-slate-500 mt-1" x-show="$store.docTemplates.subtitle({{ $docKey }}, {{ $subtitle }})" x-text="$store.docTemplates.subtitle({{ $docKey }}, {{ $subtitle }})"></p>
     </div>
 
-    {{-- The paper's ways (Barangay Cogon's seven templates, LABANGTATAY
+    {{-- The paper's ways (Barangay Cogon's seven templates, a barangay
          BRGY TEMPLATES, 2026-11-03): the date it was issued (the issued copy's
          own date, else today) written "3rd day of November, 2026"; the
          residency and purposes printed as the paper's tick list, "( / )" on

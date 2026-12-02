@@ -1925,3 +1925,86 @@ body.dp-printing .doc-paper.faced-sheet {
 .fixed.inset-0 {
     margin: 0;
 }
+
+/* ---------------------------------------------------------------- loading
+   Loading screen (owner, 2026-12-03): x-ui.loading-screen. The full splash
+   the first time the portal opens in a session (and after signing in); the
+   thin bar along the top while moving between screens after that. Unlayered,
+   so no utility on the page can show or hide it by accident. */
+.cst-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(60rem 30rem at 50% -10%, rgb(200 30 44 / .07), transparent 70%),
+        radial-gradient(40rem 24rem at 50% 110%, rgb(245 179 1 / .08), transparent 70%),
+        #fff;
+    transition: opacity .45s cubic-bezier(.2, .8, .2, 1), visibility .45s;
+    /* Failsafe: gone after 8 s even if no script ever lifts it. */
+    animation: cst-splash-failsafe 0s linear 8s forwards;
+}
+.cst-splash.is-done,
+.cst-splash.is-idle {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.cst-splash.is-idle { transition: none; animation: none; }
+.cst-splash.is-shown { opacity: 1; visibility: visible; pointer-events: auto; animation: none; transition: opacity .25s ease; }
+html.cst-booted .cst-splash:not(.is-shown) { display: none; }
+@keyframes cst-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.cst-splash__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cst-splash__mark { position: relative; width: 120px; height: 120px; display: grid; place-items: center; }
+.cst-splash__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cst-splash__ring circle { fill: none; transform-origin: 60px 60px; }
+.cst-splash__track { stroke: var(--color-track); stroke-width: 3; }
+.cst-splash__arc { stroke-linecap: round; }
+.cst-splash__arc--red { stroke: var(--color-brand-600); stroke-width: 4; stroke-dasharray: 96 250; animation: cst-spin 1.4s cubic-bezier(.55, .15, .45, .85) infinite; }
+.cst-splash__arc--gold { stroke: var(--color-gold-500); stroke-width: 3; stroke-dasharray: 58 238; animation: cst-spin-back 2.1s linear infinite; }
+.cst-splash__seal {
+    width: 74px; height: 74px; border-radius: 9999px; background: #fff;
+    box-shadow: 0 6px 18px -6px rgb(110 21 36 / .35);
+    animation: cst-seal-in .6s cubic-bezier(.2, .8, .2, 1) both, cst-seal-breathe 2.4s ease-in-out .6s infinite;
+}
+.cst-splash__name { margin-top: 22px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--color-ink); animation: cst-rise .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__sub { margin-top: 2px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--color-brand-700); animation: cst-rise .5s .18s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__bar { position: relative; width: 184px; height: 4px; margin-top: 22px; border-radius: 9999px; background: var(--color-track); overflow: hidden; animation: cst-rise .5s .24s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__bar span { position: absolute; inset: 0 auto 0 0; width: 42%; border-radius: inherit; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500)); animation: cst-slide 1.25s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cst-splash__msg { margin-top: 12px; font-size: 13px; color: var(--color-ink-muted); animation: cst-rise .5s .3s cubic-bezier(.2, .8, .2, 1) both; }
+.cst-splash__dots i { font-style: normal; animation: cst-dot 1.2s infinite; }
+.cst-splash__dots i:nth-child(2) { animation-delay: .2s; }
+.cst-splash__dots i:nth-child(3) { animation-delay: .4s; }
+.cst-splash__stripe { position: absolute; inset: auto 0 0 0; height: 6px; }
+
+@keyframes cst-spin { to { transform: rotate(360deg); } }
+@keyframes cst-spin-back { to { transform: rotate(-360deg); } }
+@keyframes cst-seal-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes cst-seal-breathe { 50% { transform: scale(1.045); } }
+@keyframes cst-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cst-slide { from { transform: translateX(-100%); } to { transform: translateX(240%); } }
+@keyframes cst-dot { 0%, 20% { opacity: .2; } 50% { opacity: 1; } 100% { opacity: .2; } }
+
+/* The thin bar along the top: while a later page loads, and from the moment
+   a link to another screen is clicked. */
+.cst-topbar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 301; pointer-events: none; opacity: 0; transition: opacity .3s ease .15s; }
+.cst-topbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500)); box-shadow: 0 0 10px rgb(200 30 44 / .45); border-radius: 0 9999px 9999px 0; }
+html.cst-booted .cst-topbar:not(.is-done),
+html.cst-navigating .cst-topbar { opacity: 1; transition: none; }
+html.cst-booted .cst-topbar:not(.is-done) span { animation: cst-grow 1.6s cubic-bezier(.1, .7, .2, 1) forwards; }
+html.cst-navigating .cst-topbar span { animation: cst-grow 3s cubic-bezier(.1, .7, .2, 1) forwards; }
+.cst-topbar.is-done span { width: 100%; transition: width .25s ease; }
+@keyframes cst-grow { from { width: 0; } to { width: 82%; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .cst-splash__arc--red, .cst-splash__arc--gold, .cst-splash__bar span, .cst-splash__dots i, .cst-topbar span { animation: none !important; }
+    .cst-splash__seal { animation: none; }
+    .cst-splash__bar span { width: 100%; }
+    .cst-topbar span { width: 60%; }
+}
+@media print {
+    .cst-splash, .cst-topbar { display: none !important; }
+}

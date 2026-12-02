@@ -119,6 +119,8 @@ if (!function_exists('castilla_export_skip_uris')) {
             'public/images'    => 'dist/images',
             'public/fonts'     => 'dist/fonts',
             'public/documents' => 'dist/documents',
+            // The loading screen's <head> script (x-ui.loading-screen, 2026-12-03).
+            'public/js'        => 'dist/js',
         ];
     }
 

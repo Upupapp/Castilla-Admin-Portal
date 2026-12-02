@@ -6,7 +6,7 @@ use Tests\TestCase;
 
 /**
  * The six BDRRMC capture forms follow Barangay Cogon's paper files
- * (public/documents/email documents/LABANGTATAY BDRRMC), owner decisions of
+ * (a barangay BDRRMC's sample papers, not kept in this repository), owner decisions of
  * 2026-10-27: the paper's wording (two spelling corrections only), A4 in the
  * file's orientation, the files' rows, column groups, highlights, TOTAL rows
  * and signature lines; the recorded headcount as a note, not a column; one

@@ -1,5 +1,5 @@
 // The six BDRRMC capture forms as Barangay Cogon's paper files lay them
-// out (public/documents/email documents/LABANGTATAY BDRRMC), owner decision
+// out (a barangay BDRRMC's sample papers, not kept in this repository), owner decision
 // 2026-10-27: entry, printing and reprinting all draw the paper form from this
 // one description, so the three cannot drift apart.
 //

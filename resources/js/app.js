@@ -309,6 +309,8 @@ window.addEventListener('afterprint', () => document.body.classList.remove('dp-p
 function endSession() {
     const token = api.getToken();
     api.setToken(null);
+    // The next sign-in opens with the full loading screen again.
+    try { sessionStorage.removeItem('cst_booted'); } catch { /* storage blocked */ }
     // Demo mode has no server session to end.
     if (!token || DEMO_MODE) return;
     try {
@@ -1983,6 +1985,58 @@ renderIcons();
 // it during its initial walk, so icons inside modals aren't in the live DOM
 // yet when renderIcons() runs above — catch them once Alpine finishes init.
 document.addEventListener('alpine:initialized', () => renderIcons());
+
+// Loading screen (owner, 2026-12-03; x-ui.loading-screen). The splash lifts
+// once Alpine has drawn the page and the fonts are in, but no sooner than
+// about a second after the page began loading the first time, so it reads as
+// a moment of arrival rather than a flicker. After that the session counts as
+// booted: later pages show only the thin bar along the top, which also starts
+// the moment a link to another screen is clicked.
+const LOADER_MIN_MS = 1100;
+function liftLoadingScreen() {
+    const html = document.documentElement;
+    const first = !html.classList.contains('cst-booted');
+    const wait = first ? Math.max(0, LOADER_MIN_MS - performance.now()) : 0;
+    setTimeout(() => {
+        const splash = document.getElementById('cst-splash');
+        document.querySelector('.cst-topbar')?.classList.add('is-done');
+        // Raised on purpose since (sign-in, on success): leave it up.
+        if (!splash || splash.classList.contains('is-shown')) return;
+        // Only a page that opened with the splash marks the session booted:
+        // an admin page, not the sign-in page (where it starts idle).
+        if (!splash.classList.contains('is-idle')) {
+            try { sessionStorage.setItem('cst_booted', '1'); } catch { /* storage blocked */ }
+        }
+        splash.classList.add('is-done');
+    }, wait);
+}
+document.addEventListener('alpine:initialized', () => {
+    const fonts = document.fonts?.ready || Promise.resolve();
+    Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).finally(liftLoadingScreen);
+});
+/** Raise the full loading screen with a message (sign-in, on success). */
+window.castillaLoading = {
+    show(message) {
+        const el = document.getElementById('cst-splash');
+        if (!el) return;
+        const msg = el.querySelector('[data-splash-message]');
+        if (msg && message) msg.textContent = message;
+        el.classList.remove('is-idle', 'is-done');
+        el.classList.add('is-shown');
+    },
+};
+document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch { return; }
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // same page / anchor
+    document.documentElement.classList.add('cst-navigating');
+});
+// Back to a page from the browser's cache: nothing is loading.
+window.addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('cst-navigating'); });
 
 // Rows and cards Alpine draws later (a list that loads from the API, a tab
 // opened later) bring new <i data-lucide> placeholders, which stayed blank
