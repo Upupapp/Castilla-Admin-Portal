@@ -19,9 +19,23 @@
              at the top behind the seal and name, a deep red one at the bottom
              behind the tagline; the seal's colours as a rule along the bottom. --}}
         <div class="hidden lg:flex lg:w-[48%] relative overflow-hidden shrink-0 bg-[#2a070d]">
+            {{-- HD (2026-12-03): the town hall photo was upscaled 4x (Real-ESRGAN) to
+                 1920x2560, with 1440 and 960 wide copies beside it; the browser takes
+                 the one that is sharp for the panel's size and the screen's density
+                 (and the smallest on a phone, where the panel is hidden). --}}
+            @php
+                $photoBase = pathinfo($image, PATHINFO_FILENAME);
+                $photoSet = collect([960, 1440])
+                    ->filter(fn ($w) => is_file(public_path("images/castilla/{$photoBase}-{$w}.jpg")))
+                    ->map(fn ($w) => asset("images/castilla/{$photoBase}-{$w}.jpg")." {$w}w");
+                $photoSrcset = $photoSet->isEmpty() ? null : $photoSet->push(asset('images/castilla/'.$image).' 1920w')->implode(', ');
+            @endphp
             <img
                 src="{{ asset('images/castilla/' . $image) }}"
+                @if ($photoSrcset) srcset="{{ $photoSrcset }}" sizes="(min-width: 1024px) 48vw, 1px" @endif
                 alt="Castilla Town Hall"
+                decoding="async"
+                fetchpriority="high"
                 class="absolute inset-0 w-full h-full object-cover object-[center_35%]"
             >
             <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/60 to-transparent" aria-hidden="true"></div>

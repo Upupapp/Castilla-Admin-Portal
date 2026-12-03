@@ -1,8 +1,9 @@
 // Sign-in and the session (GET /auth/me). Any password works. The identifier
 // picks the account: a personnel id, email or name from config/castilla_rbac.php
-// (SA-001, MA-001, DH-001, DS-001, BS-...) signs in as that person, with that
-// role's permissions. An identifier that matches no one is refused, so the
-// sign-in screen's error state can be seen; archived or rejected accounts too.
+// (SA-001, MA-001, DH-001, BS-...) signs in as that person, with that role's
+// permissions; ANY other identifier signs in as the Super Administrator (owner,
+// 2026-12-03: "let me log in with any credentials for now"). Archived and
+// pending accounts sign in too while that holds.
 import { on, fixtures, fail } from '../core';
 
 const ACCOUNTS = fixtures.castilla_rbac.accounts;
@@ -45,10 +46,10 @@ function current() {
 
 on('post', '/auth/personnel/login', ({ body }) => {
     if (!body.identifier || !body.password) fail(422, 'Enter your employee ID or email and your password.', { identifier: ['Required.'] });
-    const a = findAccount(body.identifier);
-    if (!a) fail(422, 'No personnel account matches that Employee ID or email. Check it, or contact the ICT Office.');
-    if (['Archived', 'Rejected'].includes(a.status)) fail(403, 'This account has been archived and cannot sign in. Contact the ICT Office.');
-    if (a.status === 'Pending Review') fail(403, 'This account is still waiting for approval. You can sign in once an administrator approves it.');
+    // Any credentials for now (owner, 2026-12-03): an unknown ID is the Super
+    // Administrator. To bring back the refusals (unknown ID, archived, waiting
+    // for approval), see git history for this function.
+    const a = accountFor(body.identifier);
     try {
         localStorage.setItem(KEY, a.id);
     } catch {
