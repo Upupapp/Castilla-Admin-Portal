@@ -11,8 +11,9 @@ try {
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }
 
 // A cap: the splash never stays up longer than this, however slowly the page's
-// scripts arrive (owner, 2026-12-03: "loading so slow" on a local server).
+// scripts arrive. With the 3-second minimum in resources/js/app.js the splash
+// shows for 3 to 4 seconds (owner, 2026-12-03: "make loading screen 3-4 seconds").
 setTimeout(function () {
     var el = document.getElementById('cst-splash');
     if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
-}, 2500);
+}, 4000);

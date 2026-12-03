@@ -1988,12 +1988,13 @@ document.addEventListener('alpine:initialized', () => renderIcons());
 
 // Loading screen (owner, 2026-12-03; x-ui.loading-screen). The splash lifts
 // once Alpine has drawn the page and the fonts are in, but no sooner than
-// about a second after the page began loading the first time, so it reads as
-// a moment of arrival rather than a flicker. After that the session counts as
-// booted: later pages show only the thin bar along the top, which also starts
-// the moment a link to another screen is clicked.
-const LOADER_MIN_MS = 500;
-const LOADER_INTRO_MS = 900; // the opening splash before sign-in (owner: "loading so slow", 2026-12-03)
+// 3 seconds after the page began loading the first time, and no later than 4
+// (the cap in public/js/loading-boot.js): owner, 2026-12-03, "make loading
+// screen 3-4 seconds". After that the session counts as booted: later pages
+// show only the thin bar along the top, which also starts the moment a link
+// to another screen is clicked.
+const LOADER_MIN_MS = 3000;
+const LOADER_INTRO_MS = 3000; // the opening splash before sign-in
 function liftLoadingScreen() {
     const html = document.documentElement;
     const intro = document.getElementById('cst-splash')?.classList.contains('is-intro');
