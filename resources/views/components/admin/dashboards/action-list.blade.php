@@ -2,9 +2,9 @@
      each row counted and scoped by the server (GET /admin/dashboard/inbox,
      loaded once by dashboardHost) and opening the list it counts. Only items
      with a count come; none at all reads "Nothing waiting on you." --}}
-<div {{ $attributes }}>
-    <x-ui.card class="h-full">
-        <div class="flex items-center justify-between gap-3 mb-2">
+<div {{ $attributes->merge(['class' => 'min-h-0']) }}>
+    <x-ui.card class="h-full flex flex-col">
+        <div class="flex items-center justify-between gap-3 mb-2 shrink-0">
             <h3 class="text-lg font-extrabold text-ink">Needs your action</h3>
             <span x-show="shownInbox.length" x-cloak class="min-w-[26px] h-[26px] px-2 rounded-full clay-gold grid place-items-center text-[12.5px] font-extrabold tabular-nums" x-text="inboxTotal"></span>
         </div>
@@ -13,7 +13,15 @@
                 <div class="flex items-center gap-3"><x-ui.skeleton class="h-[38px] w-[38px] rounded-full" /><x-ui.skeleton class="h-4 flex-1" /></div>
             @endfor
         </div>
-        <div x-show="inboxReady" x-cloak>
+        {{-- Where the row gives the card a fixed height (the main dashboard, wide
+             screens) the list scrolls inside it, with a fade while more is below.
+             Elsewhere the card grows with the list as before. --}}
+        <div x-show="inboxReady" x-cloak
+            x-data="{ more: false, check() { const el = this.$el; this.more = el.scrollHeight - el.scrollTop - el.clientHeight > 4 } }"
+            x-init="new ResizeObserver(() => check()).observe($el)"
+            x-effect="shownInbox.length; inboxReady; $nextTick(() => check())"
+            @scroll.passive="check()"
+            class="relative flex-1 min-h-0 overflow-y-auto scrollbar-thin -mx-1 px-1">
             <template x-for="(item, i) in shownInbox" :key="item.key">
                 <a :href="item.href" class="group flex items-center gap-3 px-1 py-2.5 rounded-xl hover:bg-white/55 transition-colors duration-200" :class="i && 'border-t border-brand-600/[.09]'">
                     <span class="w-[38px] h-[38px] rounded-full grid place-items-center shrink-0" :class="inboxTone(item).icon">
@@ -32,6 +40,7 @@
                 <p class="text-[14.5px] font-bold text-ink">Nothing waiting on you.</p>
                 <p class="mt-1 text-[12.5px] text-ink-muted">New work shows here as soon as it comes in.</p>
             </div>
+            <div x-show="more" x-transition.opacity class="pointer-events-none sticky bottom-0 -mt-12 h-12 bg-gradient-to-t from-white to-transparent"></div>
         </div>
     </x-ui.card>
 </div>

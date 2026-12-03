@@ -1788,11 +1788,14 @@ document.addEventListener('alpine:init', () => {
             // narrow card (a fixed 600-wide viewBox shrank them to ~5px).
             init() {
                 this.$nextTick(() => { if (last && !this.$refs.svg?.childNodes.length) this.draw(last); });
-                let width = 0, frame = 0;
+                // In fill mode the height is the container's too, so a change in
+                // either redraws.
+                let size = '', frame = 0;
                 new ResizeObserver(() => {
                     const w = Math.round(this.$refs.svg?.clientWidth || 0);
-                    if (!w || w === width) return;
-                    width = w;
+                    const h = this.$el.dataset.fill !== undefined ? Math.round(this.$refs.svg?.clientHeight || 0) : 0;
+                    if (!w || `${w}x${h}` === size) return;
+                    size = `${w}x${h}`;
                     cancelAnimationFrame(frame);
                     frame = requestAnimationFrame(() => { if (last) this.draw(last); });
                 }).observe(this.$el);
@@ -1807,7 +1810,7 @@ document.addEventListener('alpine:init', () => {
                 this.tip = null;
                 const n = data.labels.length;
                 if (!n) return;
-                const W = Math.max(280, Math.round(svg.clientWidth) || 600), H = 250, left = 40, right = 16, top = 16, bottom = 34;
+                const W = Math.max(280, Math.round(svg.clientWidth) || 600), H = this.$el.dataset.fill !== undefined ? Math.max(200, Math.round(svg.clientHeight) || 250) : 250, left = 40, right = 16, top = 16, bottom = 34;
                 svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
                 const max = Math.max(1, ...data.series.flatMap((s) => s.values));
                 const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => s * 4 >= max) || Math.ceil(max / 4);

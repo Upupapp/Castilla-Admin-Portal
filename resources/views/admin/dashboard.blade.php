@@ -305,9 +305,11 @@
                 <p class="mt-1 text-[12.5px] text-ink-muted">What waits on you and your recent activity are below.</p>
             </div>
 
-            <!-- Row 2: the trend and what waits on this account -->
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <div x-show="hasCounts" x-cloak class="xl:col-span-3">
+            <!-- Row 2: the trend and what waits on this account. On wide screens the
+                 two share one height (owner, 4 Dec): the chart fills its card and
+                 a long action list scrolls inside its own. -->
+            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5" :class="hasCounts && 'xl:h-[480px]'">
+                <div x-show="hasCounts" x-cloak class="xl:col-span-3 min-h-0">
                 <x-ui.card class="flex flex-col h-full">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
@@ -317,7 +319,7 @@
                             <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Tulong</span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" />
+                    <x-ui.clay-trend fill class="flex-1" data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" />
                 </x-ui.card>
                 </div>
 
