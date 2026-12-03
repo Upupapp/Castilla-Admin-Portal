@@ -64,7 +64,10 @@
                         this.$nextTick(() => this.$refs.mfaCode?.focus());
                         return;
                     }
-                    window.castillaLoading?.show('Signing you in');
+                    // No full splash after sign-in (owner, 2026-12-03): the dashboard
+                    // opens with the thin bar along the top only.
+                    try { sessionStorage.setItem('cst_booted', '1'); } catch (e) {}
+                    document.documentElement.classList.add('cst-navigating');
                     window.location.href = '{{ route('admin.dashboard') }}';
                 } catch (err) {
                     this.loading = false;

@@ -1992,8 +1992,8 @@ document.addEventListener('alpine:initialized', () => renderIcons());
 // a moment of arrival rather than a flicker. After that the session counts as
 // booted: later pages show only the thin bar along the top, which also starts
 // the moment a link to another screen is clicked.
-const LOADER_MIN_MS = 1100;
-const LOADER_INTRO_MS = 1800; // the opening splash before sign-in: a moment longer
+const LOADER_MIN_MS = 500;
+const LOADER_INTRO_MS = 900; // the opening splash before sign-in (owner: "loading so slow", 2026-12-03)
 function liftLoadingScreen() {
     const html = document.documentElement;
     const intro = document.getElementById('cst-splash')?.classList.contains('is-intro');
@@ -2004,9 +2004,9 @@ function liftLoadingScreen() {
         document.querySelector('.cst-topbar')?.classList.add('is-done');
         // Raised on purpose since (sign-in, on success): leave it up.
         if (!splash || splash.classList.contains('is-shown')) return;
-        // The sign-in page's opening splash is remembered on its own, so the
-        // dashboard after sign-in still opens with the full splash. Only an
-        // admin page that opened with it marks the session booted.
+        // The sign-in page's opening splash is remembered on its own. Signing
+        // in marks the session booted, so the dashboard opens with the thin
+        // bar only (owner, 2026-12-03: no full splash after sign-in).
         try {
             if (splash.classList.contains('is-intro')) sessionStorage.setItem('cst_intro', '1');
             else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('cst_booted', '1');

@@ -9,3 +9,10 @@ try {
     // The sign-in page's opening splash plays once per browser session.
     if (sessionStorage.getItem('cst_intro')) document.documentElement.classList.add('cst-intro-seen');
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }
+
+// A cap: the splash never stays up longer than this, however slowly the page's
+// scripts arrive (owner, 2026-12-03: "loading so slow" on a local server).
+setTimeout(function () {
+    var el = document.getElementById('cst-splash');
+    if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
+}, 2500);
