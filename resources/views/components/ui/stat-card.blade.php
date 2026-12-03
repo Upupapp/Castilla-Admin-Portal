@@ -18,9 +18,13 @@
 ])
 
 @php
-    // Castilla KPI card (2026-12-02): a white card with the label, an icon
-    // chip in the card's tone, the number in charcoal and a tone rail along
-    // the bottom. Tones keep their old names so every call site still works.
+    // Castilla KPI card, "Option F" (owner, 2026-12-03): a card washed in its
+    // tone (soft tint into white, a border in the tone), a small icon in the
+    // tone beside the label on one line, the number large in the tone's deep
+    // ink, and the icon again, large and faint, in the bottom-right corner.
+    // No note line under the number (owner: "remove the last row texts in all
+    // cards"): sublabel / sublabelBind stay accepted, so every call site still
+    // works, but are no longer shown. Tones keep their old names.
     $toneMap = [
         'brand' => 'brand', 'light' => 'sky', 'deep' => 'deep', 'slate' => 'navy',
         'purple' => 'violet', 'green' => 'teal', 'gold' => 'gold', 'orange' => 'amber', 'red' => 'rose',
@@ -38,8 +42,8 @@
     $iconName = $icon ?: ($objectIcon[$object ?? 'document'] ?? 'file-text');
 
     $compact = $layout === 'compact';
-    $cardClass = 'kpi kpi-' . $kpiTone . ' group relative overflow-hidden flex flex-col rounded-[14px] transition-[transform,box-shadow,border-color] duration-[220ms] hover:-translate-y-[2px] animate-fade-up '
-        . ($compact ? 'gap-1.5 min-h-[128px] p-4 pb-[18px]' : 'gap-2 min-h-[118px] px-5 pt-4 pb-[18px]');
+    $cardClass = 'kpi kpi-' . $kpiTone . ' group relative overflow-hidden isolate flex flex-col rounded-[16px] transition-[transform,box-shadow,border-color] duration-[220ms] hover:-translate-y-[2px] animate-fade-up '
+        . ($compact ? 'gap-3 min-h-[112px] p-4 pb-[18px]' : 'gap-3.5 min-h-[118px] px-5 pt-[18px] pb-5');
 
     $tag = $href ? 'a' : 'div';
     $clickExpr = $attributes->get('@click') ?? $attributes->get('x-on:click');
@@ -57,15 +61,17 @@
     @endif
     style="animation-delay: {{ $delay }}ms"
 >
-    <div class="flex items-start justify-between gap-3">
-        <p class="{{ $compact ? 'text-[11.5px]' : 'text-[12.5px]' }} font-semibold leading-snug text-ink-muted min-w-0" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
-        <span aria-hidden="true" class="kpi-icon {{ $compact ? 'w-8 h-8 rounded-[9px]' : 'w-9 h-9 rounded-[10px]' }} grid place-items-center shrink-0 transition-transform duration-[220ms] group-hover:scale-105">
-            <i data-lucide="{{ $iconName }}" class="{{ $compact ? 'w-4 h-4' : 'w-[18px] h-[18px]' }}"></i>
-        </span>
-    </div>
+    {{-- The icon again, large and faint, in the corner. --}}
+    <span aria-hidden="true" class="kpi-mark pointer-events-none absolute -right-4 -bottom-5 -z-10 transition-transform duration-[300ms] group-hover:scale-110 group-hover:-rotate-6">
+        <i data-lucide="{{ $iconName }}" class="{{ $compact ? 'w-20 h-20' : 'w-24 h-24' }}"></i>
+    </span>
+    <p class="kpi-title flex items-center gap-2 {{ $compact ? 'text-[12px]' : 'text-[12.5px]' }} font-semibold leading-snug text-ink-muted min-w-0">
+        <i data-lucide="{{ $iconName }}" aria-hidden="true" class="kpi-glyph w-4 h-4 shrink-0"></i>
+        <span class="min-w-0" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</span>
+    </p>
     <div class="flex items-baseline gap-2 flex-wrap {{ $compact ? 'mt-auto' : '' }}">
         {{-- compact: the number shrinks on phones, so a peso total like ₱2,340.00 stays inside its card --}}
-        <p class="{{ $compact ? 'text-[length:clamp(20px,6vw,28px)] sm:text-[28px] min-w-0 [overflow-wrap:anywhere]' : 'text-[30px]' }} font-extrabold tracking-[-.02em] leading-none tabular-nums text-ink" @if($valueBind) x-text="{{ $valueBind }}" @endif>{{ $value }}</p>
+        <p class="kpi-value {{ $compact ? 'text-[length:clamp(22px,6.4vw,32px)] sm:text-[32px] min-w-0 [overflow-wrap:anywhere]' : 'text-[38px]' }} font-extrabold tracking-[-.025em] leading-none tabular-nums" @if($valueBind) x-text="{{ $valueBind }}" @endif>{{ $value }}</p>
         @if($trend)
             <span class="inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5 kpi-icon">
                 <i data-lucide="{{ $trendDirection === 'up' ? 'trending-up' : 'trending-down' }}" class="w-3.5 h-3.5"></i>
@@ -73,12 +79,4 @@
             </span>
         @endif
     </div>
-    @if($sublabelBind)
-        <p class="{{ $compact ? 'text-[11.5px] leading-snug min-h-[30px] text-balance' : 'text-xs' }} text-ink-muted" x-text="String(({{ $sublabelBind }}) ?? '').replace(/ · /g, '\u00a0· ')"></p>
-    @elseif($sublabel)
-        <p class="{{ $compact ? 'text-[11.5px] leading-snug min-h-[30px] text-balance' : 'text-xs' }} text-ink-muted" x-text="$store.lang.current === 'en' ? @js($sublabelEn ?? $sublabel) : @js($sublabel)">{{ $sublabel }}</p>
-    @elseif($compact)
-        {{-- keep the number on one baseline across a row of compact cards --}}
-        <p class="text-[11.5px] leading-snug min-h-[30px]" aria-hidden="true"></p>
-    @endif
 </{{ $tag }}>

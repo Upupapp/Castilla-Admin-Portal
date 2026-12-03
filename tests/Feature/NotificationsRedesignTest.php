@@ -42,7 +42,8 @@ class NotificationsRedesignTest extends TestCase
 
     public function test_both_pages_render(): void
     {
-        $this->get('/admin/notifications')->assertOk()->assertSee('x-data="notificationsPage(\'adminNotifications\')"', false)->assertSee('>Dashboard</a></li>', false);
+        // No breadcrumb under the title since 2026-12-03 (owner): the top bar names the page.
+        $this->get('/admin/notifications')->assertOk()->assertSee('x-data="notificationsPage(\'adminNotifications\')"', false)->assertDontSee('aria-label="Breadcrumb"', false);
     }
 
     public function test_the_server_filters_and_an_older_server_is_filtered_here(): void

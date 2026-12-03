@@ -1993,20 +1993,24 @@ document.addEventListener('alpine:initialized', () => renderIcons());
 // booted: later pages show only the thin bar along the top, which also starts
 // the moment a link to another screen is clicked.
 const LOADER_MIN_MS = 1100;
+const LOADER_INTRO_MS = 1800; // the opening splash before sign-in: a moment longer
 function liftLoadingScreen() {
     const html = document.documentElement;
-    const first = !html.classList.contains('cst-booted');
-    const wait = first ? Math.max(0, LOADER_MIN_MS - performance.now()) : 0;
+    const intro = document.getElementById('cst-splash')?.classList.contains('is-intro');
+    const first = intro ? !html.classList.contains('cst-intro-seen') : !html.classList.contains('cst-booted');
+    const wait = first ? Math.max(0, (intro ? LOADER_INTRO_MS : LOADER_MIN_MS) - performance.now()) : 0;
     setTimeout(() => {
         const splash = document.getElementById('cst-splash');
         document.querySelector('.cst-topbar')?.classList.add('is-done');
         // Raised on purpose since (sign-in, on success): leave it up.
         if (!splash || splash.classList.contains('is-shown')) return;
-        // Only a page that opened with the splash marks the session booted:
-        // an admin page, not the sign-in page (where it starts idle).
-        if (!splash.classList.contains('is-idle')) {
-            try { sessionStorage.setItem('cst_booted', '1'); } catch { /* storage blocked */ }
-        }
+        // The sign-in page's opening splash is remembered on its own, so the
+        // dashboard after sign-in still opens with the full splash. Only an
+        // admin page that opened with it marks the session booted.
+        try {
+            if (splash.classList.contains('is-intro')) sessionStorage.setItem('cst_intro', '1');
+            else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('cst_booted', '1');
+        } catch { /* storage blocked */ }
         splash.classList.add('is-done');
     }, wait);
 }

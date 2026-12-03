@@ -6,4 +6,6 @@
  */
 try {
     if (sessionStorage.getItem('cst_booted')) document.documentElement.classList.add('cst-booted');
+    // The sign-in page's opening splash plays once per browser session.
+    if (sessionStorage.getItem('cst_intro')) document.documentElement.classList.add('cst-intro-seen');
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }

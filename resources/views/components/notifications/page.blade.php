@@ -22,13 +22,7 @@
     $field = 'text-xs rounded-2xl py-2 border-0 surface-pressed-sm outline-none focus:bg-white/90 focus:ring-4 focus:ring-brand-100 transition-all duration-[160ms] ease-standard';
 @endphp
 <div x-data="notificationsPage('{{ $store }}')" class="animate-fade-up">
-    <nav @if($citizen) :aria-label="$store.lang.current === 'en' ? 'Breadcrumb' : 'Kinalalagyan'" @else aria-label="Breadcrumb" @endif class="mb-3 px-1">
-        <ol class="flex items-center gap-1.5 text-[13px]">
-            <li><a href="{{ $home }}" class="font-semibold text-ink-muted hover:text-brand-600 transition-colors">{{ $t('Dashboard', 'Home') }}</a></li>
-            <li class="text-ink-faint" aria-hidden="true">/</li>
-            <li class="font-semibold text-ink" aria-current="page">{{ $t('Notifications', 'Mga Abiso') }}</li>
-        </ol>
-    </nav>
+    {{-- No breadcrumb (owner, 2026-12-03): the top bar already names the page. --}}
 
     <div class="surface-glass rounded-[16px] p-3 mb-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">

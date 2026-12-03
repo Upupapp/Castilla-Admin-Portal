@@ -1,5 +1,5 @@
 {{-- LGU personnel sign-in, the only way into the Castilla Administrative Portal. --}}
-<x-layouts.guest title="LGU Personnel Login" image="castilla-town-hall-front.jpg" fullscreen bare :lang-switch="false">
+<x-layouts.guest title="LGU Personnel Login" image="castilla-town-hall-front.jpg" fullscreen bare intro :lang-switch="false">
     <div
         x-data="{
             barangayNames: [],

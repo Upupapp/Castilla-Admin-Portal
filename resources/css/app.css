@@ -407,20 +407,28 @@
 
     /* KPI cards (x-ui.stat-card): white, an icon chip and a rail in the
        card's tone along the bottom, the number in charcoal. */
-    .kpi { --kpi: var(--color-brand-600); --kpi-soft: var(--color-brand-50); --kpi-ink: var(--color-brand-700); background: #fff; border: 1px solid var(--color-line); box-shadow: 0 1px 2px rgb(20 20 40 / .04); }
-    .kpi:hover { box-shadow: 0 10px 24px -6px rgb(20 20 40 / .12); border-color: color-mix(in oklch, var(--kpi) 30%, var(--color-line)); }
-    .kpi::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--kpi), color-mix(in oklch, var(--kpi) 35%, transparent)); }
+    /* KPI card, "Option F" (owner, 2026-12-03): washed in its tone, a border
+       in the tone, the number in the tone's deep ink, a faint icon in the
+       corner. --kpi the tone, --kpi-wash the tint, --kpi-line the border,
+       --kpi-deep the number, --kpi-soft/--kpi-ink the trend chip. */
+    .kpi { --kpi: #c81e2c; --kpi-wash: #fdf4f4; --kpi-line: #fde4e4; --kpi-deep: #861627; --kpi-soft: #fde4e4; --kpi-ink: #a5182a;
+        background: linear-gradient(160deg, var(--kpi-wash) 0%, #fff 78%); border: 1px solid var(--kpi-line); }
+    .kpi:hover { box-shadow: 0 12px 26px -10px color-mix(in oklch, var(--kpi) 32%, transparent); border-color: color-mix(in oklch, var(--kpi) 30%, var(--kpi-line)); }
+    .kpi-glyph { color: var(--kpi); }
+    .kpi-value { color: var(--kpi-deep); }
+    .kpi-mark { color: var(--kpi); opacity: .09; }
+    .kpi-mark svg { stroke-width: 1.5; }
     .kpi-icon { background: var(--kpi-soft); color: var(--kpi-ink); }
-    .kpi-red    { --kpi: #c81e2c; --kpi-soft: #fdf1f1; --kpi-ink: #a5182a; }
-    .kpi-blue   { --kpi: #2563eb; --kpi-soft: #eef4ff; --kpi-ink: #1d4ed8; }
-    .kpi-maroon { --kpi: #861627; --kpi-soft: #f8eded; --kpi-ink: #861627; }
-    .kpi-ink    { --kpi: #3a3f4c; --kpi-soft: #f1f2f5; --kpi-ink: #2b2f3a; }
-    .kpi-violet { --kpi: #7c3aed; --kpi-soft: #f4f0ff; --kpi-ink: #6d28d9; }
-    .kpi-green  { --kpi: #0f9f6e; --kpi-soft: #ecfbf4; --kpi-ink: #047857; }
-    .kpi-gold   { --kpi: #e09b07; --kpi-soft: #fff6df; --kpi-ink: #8a5a00; }
-    .kpi-orange { --kpi: #ea580c; --kpi-soft: #fff2ea; --kpi-ink: #c2410c; }
-    .kpi-rose   { --kpi: #e11d48; --kpi-soft: #fff1f4; --kpi-ink: #be123c; }
-    @media (prefers-reduced-motion: reduce) { .kpi { transition: none; } }
+    .kpi-red    { --kpi: #c81e2c; --kpi-wash: #fdf4f4; --kpi-line: #fde4e4; --kpi-deep: #861627; --kpi-soft: #fde4e4; --kpi-ink: #a5182a; }
+    .kpi-blue   { --kpi: #2563eb; --kpi-wash: #eff6ff; --kpi-line: #dbeafe; --kpi-deep: #1e40af; --kpi-soft: #dbeafe; --kpi-ink: #1d4ed8; }
+    .kpi-maroon { --kpi: #861627; --kpi-wash: #f9eeee; --kpi-line: #f1dcdc; --kpi-deep: #6e1524; --kpi-soft: #f1dcdc; --kpi-ink: #861627; }
+    .kpi-ink    { --kpi: #3a3f4c; --kpi-wash: #f4f5f7; --kpi-line: #e6e8ed; --kpi-deep: #1f2430; --kpi-soft: #e6e8ed; --kpi-ink: #2b2f3a; }
+    .kpi-violet { --kpi: #7c3aed; --kpi-wash: #f5f3ff; --kpi-line: #ede9fe; --kpi-deep: #4c1d95; --kpi-soft: #ede9fe; --kpi-ink: #6d28d9; }
+    .kpi-green  { --kpi: #0f9f6e; --kpi-wash: #ecfdf5; --kpi-line: #d1fae5; --kpi-deep: #065f46; --kpi-soft: #d1fae5; --kpi-ink: #047857; }
+    .kpi-gold   { --kpi: #d18a00; --kpi-wash: #fff8e6; --kpi-line: #ffefc2; --kpi-deep: #7a4f00; --kpi-soft: #ffefc2; --kpi-ink: #8a5a00; }
+    .kpi-orange { --kpi: #ea580c; --kpi-wash: #fff7ed; --kpi-line: #ffedd5; --kpi-deep: #9a3412; --kpi-soft: #ffedd5; --kpi-ink: #c2410c; }
+    .kpi-rose   { --kpi: #e11d48; --kpi-wash: #fff1f2; --kpi-line: #ffe4e6; --kpi-deep: #9f1239; --kpi-soft: #ffe4e6; --kpi-ink: #be123c; }
+    @media (prefers-reduced-motion: reduce) { .kpi, .kpi-mark { transition: none; } }
 }
 
 /*
@@ -1950,7 +1958,8 @@ body.dp-printing .doc-paper.faced-sheet {
 .cst-splash.is-done .cst-splash__inner { transform: scale(1.06); opacity: 0; }
 .cst-splash.is-idle { transition: none; animation: none; }
 .cst-splash.is-shown { opacity: 1; visibility: visible; pointer-events: auto; animation: none; transition: opacity .25s ease; }
-html.cst-booted .cst-splash:not(.is-shown) { display: none; }
+html.cst-booted .cst-splash:not(.is-shown):not(.is-intro) { display: none; }
+html.cst-intro-seen .cst-splash.is-intro:not(.is-shown) { display: none; }
 @keyframes cst-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
 /* Two soft glows drifting behind, and the town hall sketch along the bottom. */

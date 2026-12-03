@@ -268,7 +268,10 @@ class RoleDashboardsUiTest extends TestCase
                 }
             }
         }
-        $this->assertStringContainsString("x-text=\"String(({{ \$sublabelBind }}) ?? '').replace(/ · /g, '\\u00a0· ')\"", $this->source('resources/views/components/ui/stat-card.blade.php'));
+        // The KPI card shows no note line under the number since 2026-12-03 (owner); the
+        // sublabel props stay accepted at the call sites but are not rendered.
+        $this->assertStringNotContainsString('{{ $sublabel }}', $this->source('resources/views/components/ui/stat-card.blade.php'));
+        $this->assertStringNotContainsString('{{ $sublabelBind }}', $this->source('resources/views/components/ui/stat-card.blade.php'));
         $app = $this->source('resources/js/app.js');
         $this->assertStringContainsString("if (p === 0) return '<1';", $app);
         $this->assertStringContainsString("return p === 100 && row.value < this.total ? '>99' : p;", $app);

@@ -1,4 +1,4 @@
-@props(['message' => 'Loading your workspace', 'idle' => false])
+@props(['message' => 'Loading your workspace', 'idle' => false, 'intro' => false])
 {{-- Loading screen (owner, 2026-12-03; richer the same day: "too plain").
 
      The full splash covers the page the first time the portal opens in a
@@ -16,8 +16,10 @@
      Plain markup and CSS, so it paints and moves before any script runs; a
      CSS failsafe hides it after 8 seconds even if no script ever does. `idle`
      renders it hidden, for a page that raises it itself (sign-in, on success).
+     `intro` (the sign-in page, owner 2026-12-03): it plays when the portal
+     opens, before the sign-in form shows, once per browser session.
      Hidden when printing; still with reduced motion. --}}
-<div id="cst-splash" @class(['cst-splash', 'is-idle' => $idle]) role="status" aria-live="polite">
+<div id="cst-splash" @class(['cst-splash', 'is-idle' => $idle, 'is-intro' => $intro]) role="status" aria-live="polite">
     <div class="cst-splash__glow cst-splash__glow--gold" aria-hidden="true"></div>
     <div class="cst-splash__glow cst-splash__glow--red" aria-hidden="true"></div>
     <img src="{{ asset('images/castilla/castilla-hall-sketch.png') }}" alt="" class="cst-splash__sketch" aria-hidden="true">

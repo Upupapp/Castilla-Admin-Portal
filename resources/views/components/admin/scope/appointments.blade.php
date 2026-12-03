@@ -14,7 +14,7 @@
 
     <div class="surface-glass rounded-[14px] px-4 py-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
-            <p class="text-[11.5px] font-bold uppercase tracking-[.08em] text-ink-muted">Appointments</p>
+            {{-- No "Appointments" label over this: the top bar already says it (owner, 2026-12-03). --}}
             <h3 class="text-xl font-extrabold text-ink leading-tight" x-text="section === 'bookings' ? 'Bookings' : 'Schedules and closed days'">Appointments</h3>
         </div>
         <div x-show="mayBookings && maySchedules" x-cloak class="inline-flex p-1 rounded-2xl surface-pressed-sm" role="tablist" aria-label="Appointments">

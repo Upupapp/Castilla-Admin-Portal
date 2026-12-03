@@ -1,4 +1,4 @@
-@props(['title' => 'Welcome', 'image' => 'castilla-town-hall-front.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false])
+@props(['title' => 'Welcome', 'image' => 'castilla-town-hall-front.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -6,13 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }} — Castilla LGU Administrative Portal</title>
     <link rel="icon" href="{{ asset('images/castilla/castilla-seal-64.png') }}">
+    <script src="{{ asset('js/loading-boot.js') }}"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full font-sans antialiased {{ $fullscreen ? 'overflow-hidden' : '' }}">
     {{-- First on the page: a keyboard or screen-reader user jumps past the navigation (WCAG 2.4.1, 2026-10-17). --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brand-700 focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-brand-200"><span x-text="$store.lang.current === 'en' ? 'Skip to content' : 'Lumaktaw sa nilalaman'">Lumaktaw sa nilalaman</span></a>
-    {{-- Hidden here; the sign-in raises it on success, before the dashboard loads. --}}
-    <x-ui.loading-screen idle message="Signing you in" />
+    {{-- With `intro` (sign-in): plays first when the portal opens, then shows the form;
+         otherwise hidden. Either way the sign-in raises it on success, before the dashboard. --}}
+    @if ($intro)
+        <x-ui.loading-screen intro message="Opening the portal" />
+    @else
+        <x-ui.loading-screen idle message="Signing you in" />
+    @endif
     <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
         {{-- Castilla design (2026-12-02; photo 2026-12-03): the front of the town
              hall by day, kept clear in the middle so its sign reads; a dark shade
