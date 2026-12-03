@@ -169,7 +169,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText"', $page);
         // 7.4: no requests card for an account without Dokyu or Tulong.
         $this->assertStringContainsString("get hasCounts() { return this.\$store.session.can('dokyu') || this.\$store.session.can('tulong'); },", $page);
-        $this->assertStringContainsString('<div x-show="hasCounts" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $page);
+        $this->assertStringContainsString('<div x-show="hasCounts" class="@container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $page);
     }
 
     public function test_the_office_dashboard_tells_a_head_from_staff(): void

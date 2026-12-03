@@ -14,14 +14,9 @@
             @endfor
         </div>
         {{-- Where the row gives the card a fixed height (the main dashboard, wide
-             screens) the list scrolls inside it, with a fade while more is below.
-             Elsewhere the card grows with the list as before. --}}
-        <div x-show="inboxReady" x-cloak
-            x-data="{ more: false, check() { const el = this.$el; this.more = el.scrollHeight - el.scrollTop - el.clientHeight > 4 } }"
-            x-init="new ResizeObserver(() => check()).observe($el)"
-            x-effect="shownInbox.length; inboxReady; $nextTick(() => check())"
-            @scroll.passive="check()"
-            class="relative flex-1 min-h-0 overflow-y-auto scrollbar-thin -mx-1 px-1">
+             screens) the list scrolls inside it. Elsewhere the card grows with
+             the list as before. --}}
+        <x-ui.scroll-area x-show="inboxReady" x-cloak watch="shownInbox.length; inboxReady" class="flex-1 -mx-1 px-1">
             <template x-for="(item, i) in shownInbox" :key="item.key">
                 <a :href="item.href" class="group flex items-center gap-3 px-1 py-2.5 rounded-xl hover:bg-white/55 transition-colors duration-200" :class="i && 'border-t border-brand-600/[.09]'">
                     <span class="w-[38px] h-[38px] rounded-full grid place-items-center shrink-0" :class="inboxTone(item).icon">
@@ -40,7 +35,6 @@
                 <p class="text-[14.5px] font-bold text-ink">Nothing waiting on you.</p>
                 <p class="mt-1 text-[12.5px] text-ink-muted">New work shows here as soon as it comes in.</p>
             </div>
-            <div x-show="more" x-transition.opacity class="pointer-events-none sticky bottom-0 -mt-12 h-12 bg-gradient-to-t from-white to-transparent"></div>
-        </div>
+        </x-ui.scroll-area>
     </x-ui.card>
 </div>

@@ -253,8 +253,11 @@
                 <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText" :delay="200" /></div>
             </div>
 
-            <!-- Row 1: doughnuts + barangays -->
-            <div x-show="hasCounts" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <!-- Row 1: doughnuts + barangays. Where the cards share a row (the row is
+                 940px or wider) the barangay card takes the doughnut cards' height
+                 and its list scrolls inside it (owner, 4 Dec): h-0 keeps the long
+                 list from setting the row's height, min-h-full fills the row. -->
+            <div x-show="hasCounts" class="@container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <div x-show="$store.session.can('dokyu')" x-cloak>
                 <x-ui.card class="h-full">
                     <div class="flex items-center justify-between gap-3 mb-4">
@@ -275,26 +278,26 @@
                 </x-ui.card>
                 </div>
 
-                <div x-show="hasCounts" x-cloak>
-                <x-ui.card class="h-full">
-                    <div class="flex flex-col items-start gap-3 mb-5">
+                <div x-show="hasCounts" x-cloak class="min-h-0 @min-[940px]:h-0 @min-[940px]:min-h-full">
+                <x-ui.card class="h-full flex flex-col">
+                    <div class="flex flex-col items-start gap-3 mb-5 shrink-0">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
                             <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
                             <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
-                    <div class="space-y-4">
+                    <x-ui.scroll-area watch="barangayRows.length; brgyTab" class="flex-1 -mx-1 px-1">
                         <x-ui.clay-bars rows="barangayRows" x-show="barangayRows.length" />
                         <div x-show="!barangayRows.length" class="surface-pressed rounded-2xl px-4 py-5 text-center">
                             <p class="text-[14.5px] font-bold text-ink" x-text="{ dokyu: 'No open Dokyu requests', tulong: 'No open Tulong requests' }[brgyTab] || 'No open requests'"></p>
                             <p class="mt-1 text-[12.5px] text-ink-muted">Every request in your scope is released, completed or closed.</p>
                         </div>
-                        {{-- The open requests of the module shown, one click away. --}}
-                        <a x-show="brgyTab !== 'all'" :href="brgyTab === 'dokyu' ? '{{ route('admin.document-requests') }}?open=1' : '{{ route('admin.assistance-requests') }}?open=1'" class="inline-flex items-center gap-1 text-[13.5px] font-bold text-brand-600 hover:text-brand-700">
-                            <span x-text="brgyTab === 'dokyu' ? 'Open Dokyu requests' : 'Open Tulong requests'"></span><i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
+                    </x-ui.scroll-area>
+                    {{-- The open requests of the module shown, one click away. --}}
+                    <a x-show="brgyTab !== 'all'" :href="brgyTab === 'dokyu' ? '{{ route('admin.document-requests') }}?open=1' : '{{ route('admin.assistance-requests') }}?open=1'" class="mt-4 shrink-0 self-start inline-flex items-center gap-1 text-[13.5px] font-bold text-brand-600 hover:text-brand-700">
+                        <span x-text="brgyTab === 'dokyu' ? 'Open Dokyu requests' : 'Open Tulong requests'"></span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
                 </x-ui.card>
                 </div>
             </div>

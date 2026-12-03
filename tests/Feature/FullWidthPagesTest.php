@@ -28,7 +28,7 @@ class FullWidthPagesTest extends TestCase
         $this->assertStringContainsString('<div x-show="'.$cond.'" class="grid gap-4 grid-cols-2', $dash);
         // The requests row only with Dokyu or Tulong (18 Nov: a residents-only
         // account read "No open requests" forever beside one stretched tile).
-        $this->assertStringContainsString('<div x-show="hasCounts" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $dash);
+        $this->assertStringContainsString('<div x-show="hasCounts" class="@container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $dash);
         // A row of one card spans the page: Needs your action alone is not held to two fifths.
         $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $dash);
     }
