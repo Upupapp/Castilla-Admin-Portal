@@ -1055,43 +1055,6 @@
             <p class="text-xs text-purple-700">Barangay-scoped access — data outside <strong x-text="'Brgy. '+$store.session.account?.scope"></strong> is hidden.</p>
         </div>
 
-        {{-- Page actions. No heading or sub line under the screen title (owner, 2026-12-02). --}}
-        <div class="flex flex-wrap items-start justify-end gap-3 mb-5">
-            <div class="flex items-center gap-2 relative" x-show="can('const_resident','create') || can('const_family','create') || can('const_household','create')">
-                <button @click="showAddMenu=!showAddMenu" @click.outside="showAddMenu=false"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold clay-blue hover:brightness-95 transition-all">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>Add record
-                    <i data-lucide="chevron-down" class="w-3 h-3 opacity-70 transition-transform" :class="showAddMenu&&'rotate-180'"></i>
-                </button>
-                <div x-show="showAddMenu" x-transition.origin.top.right x-cloak
-                     class="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-xl border border-slate-200 shadow-lg z-30 overflow-hidden">
-                    <button x-show="can('const_resident','create')" @click="addIndividualStep=1;showAddIndividual=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
-                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
-                        <i data-lucide="user-plus" class="w-3.5 h-3.5 text-brand-500"></i>New resident
-                    </button>
-                    <button x-show="can('const_family','create')" @click="addFamilyStep=1;showAddFamily=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
-                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
-                        <i data-lucide="users" class="w-3.5 h-3.5 text-purple-500"></i>New family
-                    </button>
-                    <button x-show="can('const_household','create')" @click="addHouseholdStep=1;showAddHousehold=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
-                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
-                        <i data-lucide="house" class="w-3.5 h-3.5 text-emerald-500"></i>New household
-                    </button>
-                    {{-- The LGU's own resident lists, in bulk (owner, 2026-10-09). --}}
-                    <div x-show="can('const_resident','create')" class="border-t border-slate-100">
-                        <button @click="showAddMenu=false;$dispatch('open-resident-import')"
-                                class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
-                            <i data-lucide="file-up" class="w-3.5 h-3.5 text-gold-600"></i>Import from a file
-                        </button>
-                        <button @click="showAddMenu=false;$dispatch('open-resident-import',{panel:'history'})"
-                                class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
-                            <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i>Past imports
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         {{-- Summary cards --}}
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
             <x-ui.stat-card layout="compact" @click="tab='registry';view='individuals';clearFilters()" class="cursor-pointer" label="Registered Residents" valueBind="activeStats.residents"  icon="users"          color="brand"  :delay="0"   />
@@ -1104,7 +1067,10 @@
 
         {{-- Primary tab bar. On a phone the tabs wrap onto a second line, so every
              section stays in view (NAV-4: tabs wrap, never hide off screen). --}}
-        <div class="flex flex-wrap items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit max-w-full mb-5">
+        {{-- Tabs and the page action share one row: Add record sits at the end of the
+             tab row instead of on a row of its own (owner, 2026-12-03). --}}
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+        <div class="flex flex-wrap items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit max-w-full">
             <button @click="tab='registry';clearFilters()"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap"
                     :class="tab==='registry'     ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'text-ink-muted hover:text-ink'">
@@ -1141,6 +1107,40 @@
                     x-text="pendingCitizenVerificationCount"
                 ></span>
             </button>
+        </div>
+            <div class="flex items-center gap-2 relative ml-auto shrink-0" x-show="can('const_resident','create') || can('const_family','create') || can('const_household','create')">
+                <button @click="showAddMenu=!showAddMenu" @click.outside="showAddMenu=false"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold clay-blue hover:brightness-95 transition-all">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>Add record
+                    <i data-lucide="chevron-down" class="w-3 h-3 opacity-70 transition-transform" :class="showAddMenu&&'rotate-180'"></i>
+                </button>
+                <div x-show="showAddMenu" x-transition.origin.top.right x-cloak
+                     class="absolute right-0 top-full mt-1.5 w-52 bg-white rounded-xl border border-slate-200 shadow-lg z-30 overflow-hidden">
+                    <button x-show="can('const_resident','create')" @click="addIndividualStep=1;showAddIndividual=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
+                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
+                        <i data-lucide="user-plus" class="w-3.5 h-3.5 text-brand-500"></i>New resident
+                    </button>
+                    <button x-show="can('const_family','create')" @click="addFamilyStep=1;showAddFamily=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
+                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-purple-500"></i>New family
+                    </button>
+                    <button x-show="can('const_household','create')" @click="addHouseholdStep=1;showAddHousehold=true;showAddMenu=false;$nextTick(()=>window.renderIcons?.())"
+                            class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
+                        <i data-lucide="house" class="w-3.5 h-3.5 text-emerald-500"></i>New household
+                    </button>
+                    {{-- The LGU's own resident lists, in bulk (owner, 2026-10-09). --}}
+                    <div x-show="can('const_resident','create')" class="border-t border-slate-100">
+                        <button @click="showAddMenu=false;$dispatch('open-resident-import')"
+                                class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
+                            <i data-lucide="file-up" class="w-3.5 h-3.5 text-gold-600"></i>Import from a file
+                        </button>
+                        <button @click="showAddMenu=false;$dispatch('open-resident-import',{panel:'history'})"
+                                class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-white/60 flex items-center gap-2.5">
+                            <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i>Past imports
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div x-show="loading" class="space-y-2"><x-ui.skeleton class="h-12" /><x-ui.skeleton class="h-40 opacity-80" /></div>
