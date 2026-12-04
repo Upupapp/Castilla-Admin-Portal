@@ -123,29 +123,35 @@
 
     <h2 class="sr-only">Evacuation centers</h2>
     {{-- ── Centers Grid View ────────────────────────────────────────────────────────────── --}}
-    <div x-show="viewMode === 'grid'" class="grid gap-3 p-3 bg-[#FAFAFB]" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+    {{-- Easier on the eye (owner, 4 Dec, as on Vulnerability): wider cards, each
+         part on one line and in one place so a row lines up, the colour kept
+         for the status and the occupancy bar. --}}
+    <div x-show="viewMode === 'grid'" class="grid gap-4 p-4 bg-[#FAFAFB]" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
         <template x-for="c in filteredCenters" :key="c.ref">
-            <article class="sk-tile p-3 flex flex-col gap-2.5">
-                <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                        <h3 class="sk-b text-[13px] leading-snug text-balance" x-text="c.name"></h3>
-                        <p class="sk-sub" x-text="c.barangay + (c.status === 'Processing' ? ' · ' + c.families + (c.families === 1 ? ' family' : ' families') : ' · room for ' + c.capacity.toLocaleString())"></p>
+            <article class="sk-tile overflow-hidden flex flex-col">
+                <div class="px-4 pt-3.5 pb-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="sk-b text-[15px] truncate" :title="c.name" x-text="c.name"></h3>
+                        <span :class="stayPill(c.status)" class="sk-pill flex-shrink-0" x-text="c.status === 'Processing' ? 'Open' : (c.status === 'Archived' ? 'Closed' : 'Registered')"></span>
                     </div>
-                    <span :class="stayPill(c.status)" class="sk-pill flex-shrink-0" x-text="c.status === 'Processing' ? 'Open' : (c.status === 'Archived' ? 'Closed' : 'Registered')"></span>
+                    <p class="sk-sub mt-0.5 truncate" x-text="'Brgy. ' + c.barangay + (c.status === 'Processing' ? ' · ' + c.families + (c.families === 1 ? ' family' : ' families') : '')"></p>
                 </div>
 
-                <div class="space-y-1" x-show="c.status === 'Processing'">
-                    <div class="flex justify-between gap-2 text-xs">
-                        <span class="text-ink-body tabular-nums"><strong x-text="c.individuals.toLocaleString()"></strong> <span class="sk-muted" x-text="'of ' + c.capacity.toLocaleString() + ' people'"></span></span>
-                        <span class="tabular-nums" :class="(c.capacity - c.individuals) > 0 ? 'sk-muted' : 'text-amber-800 font-semibold'" x-text="(c.capacity - c.individuals) > 0 ? (c.capacity - c.individuals).toLocaleString() + ' free' : 'Full'"></span>
+                {{-- Occupancy: the same box open or not, so the cards of a row line up --}}
+                <div class="mx-4 rounded-xl bg-[#F6F6F8] px-3 py-2.5">
+                    <div class="flex items-baseline justify-between gap-2 text-xs">
+                        <span class="tabular-nums text-slate-600" x-show="c.status === 'Processing'"><b class="text-[15px] text-slate-900" x-text="c.individuals.toLocaleString()"></b> of <span x-text="c.capacity.toLocaleString()"></span> people</span>
+                        <span class="tabular-nums text-slate-600" x-show="c.status !== 'Processing'">Room for <b class="text-[15px] text-slate-900" x-text="c.capacity.toLocaleString()"></b> people</span>
+                        <span x-show="c.status === 'Processing'" class="tabular-nums font-semibold" :class="(c.capacity - c.individuals) > 0 ? 'text-slate-600' : 'text-amber-800'" x-text="(c.capacity - c.individuals) > 0 ? (c.capacity - c.individuals).toLocaleString() + ' free' : 'Full'"></span>
+                        <span x-show="c.status !== 'Processing'" class="sk-muted">Not open</span>
                     </div>
-                    <div class="h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden">
-                        <div class="h-full rounded-full transition-all" :class="occupancyBar(c.pct)" :style="'width:' + c.pct + '%'"></div>
+                    <div class="mt-1.5 h-2 rounded-full bg-[#E8E9EE] overflow-hidden">
+                        <div class="h-full rounded-full transition-all" :class="occupancyBar(c.pct)" :style="'width:' + (c.status === 'Processing' ? c.pct : 0) + '%'"></div>
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-1 text-xs">
-                    <span class="sk-muted inline-flex items-center gap-1" x-show="c.address"><i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i><span x-text="c.address"></span></span>
+                <div class="px-4 pt-3 flex flex-col gap-1.5 text-xs">
+                    <span class="sk-muted flex items-center gap-1.5 min-w-0"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate" :title="c.address" x-text="c.address || 'No address recorded'"></span></span>
                     {{-- On the residents' map, or not yet (registered before the map, 2026-10-26). --}}
                     <button type="button" x-show="hasMapPin(c)" @click="openCenterDetail(c)" class="sk-link self-start" style="font-size: 12px;"><i data-lucide="map-pin-check"></i> View on map</button>
                     <span x-show="!hasMapPin(c)" class="flex items-center justify-between gap-1.5">
@@ -154,7 +160,8 @@
                     </span>
                 </div>
 
-                <div class="flex flex-wrap gap-1.5 mt-auto">
+                <div class="flex-1 min-h-3"></div>
+                <div class="flex flex-wrap gap-1.5 px-4 py-3 border-t border-[#F1F2F5]">
                     <button type="button" @click="openCenterDetail(c)" class="sk-btn sk-btn-sm sk-btn-soft flex-1">
                         <i data-lucide="eye"></i> View details
                     </button>
