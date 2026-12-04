@@ -296,6 +296,16 @@ export function sakunaReport() {
                 ['Alerts issued', s.alerts.issued, ''],
             ].map((c) => [c[0], Number(c[1] || 0), c[2]]);
         },
+        // The figure strip fills every row it starts (owner, 4 Dec 2026: 13
+        // tiles in six columns left one alone on a third row). Up to seven
+        // columns, as few rows as fit, and the last tile spans what is left.
+        figureGrid() {
+            const n = this.figureCards().length;
+            if (!n) return '';
+            const rows = Math.ceil(n / 7), cols = Math.ceil(n / rows);
+            const rest = (c) => c - ((n - 1) % c);
+            return `--fig-cols:${cols};--fig-last:${rows * cols - n + 1};--fig-last-3:${rest(3)};--fig-last-2:${rest(2)}`;
+        },
         // A table's rows as the PDF prints them: money with two decimals.
         printable(tbl) {
             const money = tbl.columns.filter((c) => c.money).map((c) => c.key);

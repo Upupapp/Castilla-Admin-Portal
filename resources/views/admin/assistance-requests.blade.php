@@ -1115,8 +1115,11 @@
         {{-- Cases | Sessions (welfare round, 2026-10-29): views of this page,
              never sidebar entries (owner rule). Services rendered left in
              round 2 (2026-10-30): it was the cases again. --}}
-        <div class="flex flex-wrap items-center gap-2 mb-4" x-show="$store.session.canPerm('tulong_sessions', 'view') || $store.session.canPerm('set_service_catalog', 'view') || $store.session.canStaffAccess()" x-cloak>
-            <div class="flex flex-wrap items-center gap-1 surface-pressed rounded-2xl p-1 w-fit max-w-full" role="group" aria-label="Tulong views">
+        {{-- Apply for new Tulong ends this row, as Add record does on Constituents,
+             instead of wrapping onto a line of its own under the filters
+             (owner, 4 Dec 2026). --}}
+        <div class="flex flex-wrap items-center gap-2 mb-4" x-show="$store.session.canPerm('tulong_sessions', 'view') || $store.session.canPerm('set_service_catalog', 'view') || $store.session.canStaffAccess() || (view === 'cases' && canApplyAny())" x-cloak>
+            <div x-show="$store.session.canPerm('tulong_sessions', 'view') || $store.session.canPerm('set_service_catalog', 'view') || $store.session.canStaffAccess()" class="flex flex-wrap items-center gap-1 surface-pressed rounded-2xl p-1 w-fit max-w-full" role="group" aria-label="Tulong views">
                 @foreach(['cases' => ['Cases', 'folder-open', null], 'sessions' => ['Sessions', 'calendar-days', 'tulong_sessions']] as $viewKey => [$viewLabel, $viewIcon, $viewPerm])
                     <button type="button" @click="setView('{{ $viewKey }}')" :aria-pressed="view === '{{ $viewKey }}'" @if($viewPerm) x-show="$store.session.canPerm('{{ $viewPerm }}', 'view')" @endif
                             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap"
@@ -1135,6 +1138,13 @@
                     <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>Staff access
                 </a>
             </div>
+            {{-- File for a person at the office (welfare round, 2026-10-29); the
+                 window (admin/tulong/apply) sits after the session window. --}}
+            <button type="button" x-show="view === 'cases' && canApplyAny()" x-cloak @click="$dispatch('tulong-apply', {})"
+                    title="File a Tulong case for a person at the office, or record assistance already given."
+                    class="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold rounded-2xl px-3.5 py-2 clay-blue btn-shine hover:brightness-95 transition-colors shrink-0">
+                <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> Apply for new Tulong
+            </button>
         </div>
 
         <div x-show="view === 'cases'">
@@ -1180,13 +1190,6 @@
                 @include('admin.partials.modal-request-import', ['importType' => 'tulong'])
                 {{-- The office's standard Summary Report for Tulong (2026-11-20). --}}
                 @include('admin.partials.modal-tulong-report')
-                {{-- File for a person at the office (welfare round, 2026-10-29); the
-                     window (admin/tulong/apply) sits after the session window. --}}
-                <button type="button" x-show="canApplyAny()" x-cloak @click="$dispatch('tulong-apply', {})"
-                        title="File a Tulong case for a person at the office, or record assistance already given."
-                        class="inline-flex items-center gap-1.5 text-xs font-semibold rounded-2xl px-3 py-2 clay-blue btn-shine hover:brightness-95 transition-colors shrink-0">
-                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> Apply for new Tulong
-                </button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
                 {{-- The status tabs with Assigned to me and Overdue right beside them (owner, 25 Nov). --}}

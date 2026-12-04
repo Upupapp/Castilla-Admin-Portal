@@ -23,11 +23,28 @@
 
 <div x-data="sakunaReport" class="space-y-3">
 
-    {{-- Sakuna Redesign (2026-11-02): filters and export in one row, as the
-         design draws it; when they don't fit, the row wraps and the export
-         buttons drop to a second line (2026-11-05). The dates sit behind one
-         button (presets, From/To, Apply). All the filters apply together. --}}
+    {{-- The export buttons sit in the card's header, the filters in one row
+         under it (owner, 4 Dec 2026: the exports used to wrap onto a line of
+         their own under the filters). The dates sit behind one button
+         (presets, From/To, Apply). All the filters apply together. --}}
     <section class="sk-card relative" @keydown.escape.window="cancelRange()">
+        <div class="sk-chead" style="border-bottom: 0; padding-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 4px; min-width: 0;">
+                <h2 class="sk-ctitle">Situation report</h2>
+                <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare"
+                    aria-label="About this report"
+                    title="The situation report: incidents, evacuation, relief, resources, damage, missing persons and alerts, from the records, under the filters.">
+                    <i data-lucide="info"></i>
+                </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0;">
+            <button type="button" @click="clear()" class="sk-clear">Clear filters</button>
+            <div class="sk-btngrp" role="group" aria-label="Export" x-show="can('sakuna_reports','export')" style="flex-shrink: 0;">
+                <button type="button" class="sk-btn" :disabled="!!exporting || !!rangeError" @click="exportAs('XLSX')"><i data-lucide="download"></i><span x-text="exporting === 'XLSX' ? 'Exporting…' : 'Export XLSX'"></span></button>
+                <button type="button" class="sk-btn" :disabled="!!exporting || !!rangeError" @click="exportAs('PDF')"><i data-lucide="file-text"></i><span x-text="exporting === 'PDF' ? 'Exporting…' : 'Export PDF'"></span></button>
+            </div>
+            </div>
+        </div>
         <div class="sk-toolbar sk-toolbar-row">
             <select x-model="f.barangay" @change="load(1)" aria-label="Barangay" class="sk-sel" style="flex: 1 1 126px; min-width: 96px;">
                 <option value="">All barangays</option>
@@ -64,16 +81,6 @@
                 <option value="" x-text="f.livelihood_group ? 'All in the group' : 'All occupations'">All occupations</option>
                 <template x-for="i in $store.livelihood.items(f.livelihood_group)" :key="i.code"><option :value="i.code" x-text="(i.heading ? i.heading + ' › ' : '') + i.label"></option></template>
             </select>
-            <button type="button" @click="clear()" class="sk-clear">Clear</button>
-            <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare"
-                aria-label="About this report"
-                title="The situation report: incidents, evacuation, relief, resources, damage, missing persons and alerts, from the records, under the filters.">
-                <i data-lucide="info"></i>
-            </button>
-            <div class="sk-btngrp" role="group" aria-label="Export" x-show="can('sakuna_reports','export')" style="flex-shrink: 0;">
-                <button type="button" class="sk-btn" :disabled="!!exporting || !!rangeError" @click="exportAs('XLSX')"><i data-lucide="download"></i><span x-text="exporting === 'XLSX' ? 'Exporting…' : 'Export XLSX'"></span></button>
-                <button type="button" class="sk-btn" :disabled="!!exporting || !!rangeError" @click="exportAs('PDF')"><i data-lucide="file-text"></i><span x-text="exporting === 'PDF' ? 'Exporting…' : 'Export PDF'"></span></button>
-            </div>
         </div>
 
         {{-- The date range: presets apply at once; From/To wait for Apply.
@@ -111,7 +118,7 @@
     <div class="space-y-3">
         {{-- Figures: incidents, people and families each on their own. --}}
         <section class="sk-card overflow-hidden">
-            <div class="sk-g6">
+            <div class="sk-g6 sk-figs" :style="figureGrid()">
                 {{-- The person tiles only with their figures (figureCards, sakuna-report.js). --}}
                 <template x-for="card in figureCards()" :key="card[0]">
                     <div class="sk-stat">

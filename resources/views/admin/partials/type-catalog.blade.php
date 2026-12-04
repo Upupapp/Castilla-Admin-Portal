@@ -54,11 +54,10 @@
                 <option value="on">Offered</option>
                 <option value="off">Switched off</option>
             </select>
-        </div>
-
-        {{-- A new type starts switched off, to be finished first (2026-10-17). --}}
-        <div x-show="canEdit && loaded" x-cloak class="flex justify-end">
-            <x-ui.button size="sm" icon="plus" @click="startAdding()">Add a {{ $words['one'] }}</x-ui.button>
+            {{-- A new type starts switched off, to be finished first (2026-10-17).
+                 It ends the filter row rather than sitting alone on a line
+                 under it (owner, 4 Dec 2026). --}}
+            <x-ui.button x-show="canEdit && loaded" x-cloak size="sm" icon="plus" class="shrink-0" @click="startAdding()">Add a {{ $words['one'] }}</x-ui.button>
         </div>
         <div x-show="!canEdit" class="{{ $ui['lock'] }}">
             <i data-lucide="lock" class="w-4 h-4 shrink-0 mt-0.5"></i>
