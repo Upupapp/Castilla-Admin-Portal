@@ -308,7 +308,7 @@
                                 </template>
                             </div>
 
-                            <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+                            <div class="card-flow gap-3">
                                 <template x-for="r in group.rows" :key="r.key">
                                     <button type="button" @click="mayOpen(r) && open(r)" :disabled="!mayOpen(r)" class="flex items-start text-left rounded-[14px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
                                         <span class="flex items-start gap-3">
@@ -329,7 +329,7 @@
 
             <h3 class="text-base font-extrabold text-ink mb-1">Data Exports</h3>
             <p class="text-[13px] text-ink-muted mb-3">The raw figures across the municipality, as a CSV file for Excel or as a PDF table. Each copy is recorded under your name.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mb-4">
+            <div class="card-flow gap-3 mb-4">
                 <template x-for="(report, i) in reports" :key="report.key">
                     <x-ui.card
                         class="group cursor-pointer animate-fade-up"

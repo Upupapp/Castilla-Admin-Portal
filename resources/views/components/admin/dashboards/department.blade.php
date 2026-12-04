@@ -121,13 +121,13 @@
 
                 {{-- Program bars on the left; age and stage stacked on the right,
                      so neither column is left with an empty band (UI check, 1 Dec). --}}
-                <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <x-ui.card class="xl:col-span-3">
+                <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                    <x-ui.card class="list-cell flex flex-col xl:col-span-3">
                         <div class="mb-4">
                             <h3 class="text-lg font-extrabold text-ink">Assistance by program</h3>
                             <p class="text-[12.5px] text-ink-muted">Completed assistance in the period</p>
                         </div>
-                        <x-ui.clay-bars rows="programRows" empty="No assistance completed in this period." />
+                        <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="programRows" empty="No assistance completed in this period." /></x-ui.scroll-area>
                     </x-ui.card>
 
                     <div class="xl:col-span-2 flex flex-col gap-5">
@@ -183,10 +183,10 @@
                 <div x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Processing time" valueBind="k.avg_working_days === null || k.avg_working_days === undefined ? '—' : (k.avg_working_days < 0.5 ? 'Same day' : k.avg_working_days + (k.avg_working_days == 1 ? ' day' : ' days'))" icon="calendar-clock" color="slate" sublabel="Average, filing to release" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.action-list x-show="isHome" />
 
-                <x-ui.card>
+                <x-ui.card class="list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Where the open cases are</h3>
                         {{-- All of the office's open cases, or the officer's own (pipeline_mine). --}}
@@ -196,16 +196,16 @@
                         </div>
                     </div>
                     <p x-show="pipeline.length" class="-mt-2 mb-3 flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Waiting on the office</p>
-                    <x-ui.clay-bars rows="pipeline" empty="No open cases." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="pipeline" empty="No open cases." /></x-ui.scroll-area>
                 </x-ui.card>
 
                 {{-- Heads: who carries the open cases (by_assignee, sent to one who assigns). --}}
-                <x-ui.card x-show="data.by_assignee">
+                <x-ui.card x-show="data.by_assignee" class="list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Team workload</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Open cases per officer</span>
                     </div>
-                    <x-ui.clay-bars rows="team" empty="No open cases." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="team" empty="No open cases." /></x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
@@ -240,14 +240,17 @@
                     </div>
                 </x-ui.card>
 
-                {{-- Two shorter cards in one column beside the tall one (18 Nov review). --}}
+                {{-- Two shorter cards in one column beside the tall one (18 Nov review).
+                     The barangay list asks the column for 16rem only and scrolls in
+                     whatever the row gives it (4 Dec: its 34 barangays made the row
+                     twice as tall as Who was served). --}}
                 <div class="flex flex-col gap-5">
-                    <x-ui.card class="flex-1">
+                    <x-ui.card class="flex-1 basis-0 min-h-[16rem] flex flex-col">
                         <h3 class="text-lg font-extrabold text-ink mb-4">Served by barangay</h3>
-                        <x-ui.clay-bars rows="byBarangay" empty="No one served in this period." />
+                        <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="byBarangay" empty="No one served in this period." /></x-ui.scroll-area>
                     </x-ui.card>
 
-                    <x-ui.card class="flex-1" x-show="data.by_channel">
+                    <x-ui.card class="shrink-0" x-show="data.by_channel">
                         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                             <h3 class="text-lg font-extrabold text-ink">How requests came in</h3>
                             <span class="text-[12.5px] font-semibold text-ink-muted">Received in the period</span>
@@ -257,10 +260,10 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="xl:col-span-3">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                <x-ui.card class="list-cap flex flex-col xl:col-span-3">
                     <h3 class="text-lg font-extrabold text-ink mb-3" x-text="hasTulong ? 'By program' : 'By document'"></h3>
-                    <div class="overflow-x-auto">
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1 overflow-x-auto">
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="text-left text-[11.5px] font-bold uppercase tracking-[.06em] text-ink-muted">
@@ -286,7 +289,7 @@
                                 <tr x-show="!data.by_service.length"><td colspan="6" class="py-6 text-center text-ink-muted">Nothing filed or served in this period.</td></tr>
                             </tbody>
                         </table>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
 
                 <x-ui.card class="flex flex-col xl:col-span-2">
@@ -297,7 +300,7 @@
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span><span x-text="hasTulong ? 'Served' : 'Released'"></span></span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trend" label="Cases received and served in each of the last twelve months" />
+                    <x-ui.clay-trend fill class="flex-1" data="trend" label="Cases received and served in each of the last twelve months" />
                 </x-ui.card>
             </div>
 
@@ -352,7 +355,7 @@
 
             {{-- The office's own account: its Sakuna alerts and its activity
                  (they were on an Overview tab it no longer has, 18 Nov). --}}
-            <div x-show="isHome" class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div x-show="isHome" class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.alerts x-show="$store.session.can('sakuna')" />
                 <x-admin.dashboards.activity />
             </div>

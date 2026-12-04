@@ -47,7 +47,10 @@
                 <x-admin.access-restricted module="Staff access" icon="user-cog" />
             </div>
 
-            <div x-show="!denied" class="space-y-4 max-w-3xl">
+            {{-- One card across the page (owner, 4 Dec: the card held to max-w-3xl
+                 left an empty band on the right): the switches, and beside them
+                 what always stays with the Head and who the Staff are. --}}
+            <div x-show="!denied">
                 <x-ui.card>
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div class="min-w-0">
@@ -67,34 +70,43 @@
                     <p x-show="loading && !loaded" class="text-xs text-ink-muted mt-4">Loading…</p>
                     <p x-show="failed" x-cloak class="text-xs text-rose-600 mt-4">Could not load Staff access. <button type="button" class="underline font-semibold" @click="load()">Try Again</button></p>
 
-                    <ul class="mt-4 divide-y divide-slate-100" x-show="loaded" x-cloak>
-                        <template x-for="s in data.steps" :key="s.step">
-                            <li class="flex items-start justify-between gap-4 py-3" :data-step="s.step">
-                                <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-ink" :id="'sa-' + s.step" x-text="s.label"></p>
-                                    <p class="text-xs text-ink-muted mt-0.5" x-text="s.description"></p>
-                                    <p x-show="!s.available" class="text-[11px] text-amber-700 mt-1">Your own role does not hold this step, so Staff cannot be given it.</p>
-                                    <p x-show="s.updated_by" class="text-[11px] text-ink-faint mt-1" x-text="'Last changed by ' + s.updated_by + (s.updated_at ? ', ' + when(s.updated_at) : '')"></p>
-                                </div>
-                                <button type="button" role="switch" :aria-labelledby="'sa-' + s.step" :aria-checked="s.enabled ? 'true' : 'false'"
-                                        :disabled="saving === s.step || (!s.enabled && !s.available)" @click="toggle(s)"
-                                        class="relative shrink-0 w-12 h-7 rounded-full transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 disabled:opacity-50" :class="s.enabled ? 'bg-brand-600' : 'bg-slate-300'">
-                                    <span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform" :class="s.enabled && 'translate-x-5'"></span>
-                                    <span class="sr-only" x-text="s.enabled ? 'On' : 'Off'"></span>
-                                </button>
-                            </li>
-                        </template>
-                    </ul>
-                </x-ui.card>
+                    <div class="mt-4 grid gap-5 lg:grid-cols-3" x-show="loaded" x-cloak>
+                        <ul class="lg:col-span-2 divide-y divide-slate-100">
+                            <template x-for="s in data.steps" :key="s.step">
+                                <li class="flex items-start justify-between gap-4 py-3" :data-step="s.step">
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-semibold text-ink" :id="'sa-' + s.step" x-text="s.label"></p>
+                                        <p class="text-xs text-ink-muted mt-0.5" x-text="s.description"></p>
+                                        <p x-show="!s.available" class="text-[11px] text-amber-700 mt-1">Your own role does not hold this step, so Staff cannot be given it.</p>
+                                        <p x-show="s.updated_by" class="text-[11px] text-ink-faint mt-1" x-text="'Last changed by ' + s.updated_by + (s.updated_at ? ', ' + when(s.updated_at) : '')"></p>
+                                    </div>
+                                    <button type="button" role="switch" :aria-labelledby="'sa-' + s.step" :aria-checked="s.enabled ? 'true' : 'false'"
+                                            :disabled="saving === s.step || (!s.enabled && !s.available)" @click="toggle(s)"
+                                            class="relative shrink-0 w-12 h-7 rounded-full transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 disabled:opacity-50" :class="s.enabled ? 'bg-brand-600' : 'bg-slate-300'">
+                                        <span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform" :class="s.enabled && 'translate-x-5'"></span>
+                                        <span class="sr-only" x-text="s.enabled ? 'On' : 'Off'"></span>
+                                    </button>
+                                </li>
+                            </template>
+                        </ul>
 
-                <div class="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-ink-muted" x-show="loaded" x-cloak>
-                    <i data-lucide="lock" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                    <div>
-                        <p><span class="font-semibold text-slate-700">Always the Head's:</span> <span x-text="(data.head_only || []).join(', ')"></span>.</p>
-                        <p class="mt-1" x-show="(data.staff || []).length" x-text="'Staff of this office: ' + (data.staff || []).join(', ') + '.'"></p>
-                        <p class="mt-1" x-show="loaded && !(data.staff || []).length">This office has no Department Staff yet.</p>
+                        <aside class="space-y-4 rounded-xl bg-slate-50 border border-slate-200 px-4 py-4 text-xs text-ink-muted">
+                            <div>
+                                <p class="flex items-center gap-1.5 font-semibold text-slate-700"><i data-lucide="lock" class="w-4 h-4 shrink-0"></i>Always the Head's</p>
+                                <ul class="mt-2 space-y-1.5">
+                                    <template x-for="h in (data.head_only || [])" :key="h"><li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span><span x-text="h"></span></li></template>
+                                </ul>
+                            </div>
+                            <div class="pt-4 border-t border-slate-200">
+                                <p class="flex items-center gap-1.5 font-semibold text-slate-700"><i data-lucide="users" class="w-4 h-4 shrink-0"></i>Staff of this office</p>
+                                <ul class="mt-2 space-y-1.5" x-show="(data.staff || []).length">
+                                    <template x-for="n in (data.staff || [])" :key="n"><li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span><span x-text="n"></span></li></template>
+                                </ul>
+                                <p class="mt-2" x-show="!(data.staff || []).length">This office has no Department Staff yet.</p>
+                            </div>
+                        </aside>
                     </div>
-                </div>
+                </x-ui.card>
             </div>
         </div>
     </div>

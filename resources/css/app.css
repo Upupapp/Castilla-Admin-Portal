@@ -2038,3 +2038,25 @@ html.cst-navigating .cst-topbar span { animation: cst-grow 3s cubic-bezier(.1, .
 @media print {
     .cst-splash, .cst-topbar { display: none !important; }
 }
+
+/* Card rows (owner, 4 Dec 2026: "fix the sizes of cards ... check all screens").
+   In a row of cards (.card-row) no card is left half empty beside a long one:
+   - .list-cell: a card holding a list of any length takes the row's height
+     instead of setting it, and its list scrolls inside (x-ui.scroll-area). The
+     row's height comes from its other cards (a doughnut, counts, a short list);
+     a row of lists only is 20rem. A list card is never shorter than 20rem, so
+     one that wraps onto a row of its own stays usable.
+   - .list-cap: a list beside a chart that can take any height (clay-trend
+     fill): the list sets the row's height, up to 30rem, and the chart fills it.
+   Below 900px of row width the cards stack and every list shows in full. */
+.card-row { container-type: inline-size; }
+@container (min-width: 900px) {
+    .card-row > .list-cell { height: 0; min-height: max(100%, 20rem); }
+    .card-row > .list-cap { max-height: 30rem; }
+}
+
+/* Card grids with a short last row (owner, 4 Dec 2026): the cards wrap like a
+   grid, and those left on the last row share its width instead of sitting at
+   the left beside an empty band. --card-flow-min is the narrowest a card gets. */
+.card-flow { display: flex; flex-wrap: wrap; }
+.card-flow > * { flex: 1 1 var(--card-flow-min, 18rem); min-width: 0; }

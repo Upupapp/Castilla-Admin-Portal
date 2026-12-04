@@ -32,4 +32,21 @@ class FullWidthPagesTest extends TestCase
         // A row of one card spans the page: Needs your action alone is not held to two fifths.
         $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $dash);
     }
+
+    /** 4 Dec 2026: Staff access sat at max-w-3xl beside an empty band; the dashboards' long lists left the cards beside them half empty. */
+    public function test_cards_span_the_page_and_list_cards_scroll_in_their_row(): void
+    {
+        $staff = $this->source('resources/views/admin/staff-access.blade.php');
+        $this->assertDoesNotMatchRegularExpression('/class="[^"]*max-w-[2-6]xl/', $staff);
+        $this->assertStringContainsString('<div class="mt-4 grid gap-5 lg:grid-cols-3" x-show="loaded" x-cloak>', $staff);
+
+        $css = $this->source('resources/css/app.css');
+        $this->assertStringContainsString('.card-row > .list-cell { height: 0; min-height: max(100%, 20rem); }', $css);
+        $this->assertStringContainsString('.card-flow > * { flex: 1 1 var(--card-flow-min, 18rem); min-width: 0; }', $css);
+
+        foreach (['desk', 'department', 'records', 'balita', 'barangay'] as $view) {
+            $this->assertStringContainsString('card-row grid', $this->source("resources/views/components/admin/dashboards/{$view}.blade.php"), $view);
+        }
+        $this->assertStringContainsString("{{ \$attributes->merge(['class' => 'list-cell min-h-0']) }}", $this->source('resources/views/components/admin/dashboards/action-list.blade.php'));
+    }
 }

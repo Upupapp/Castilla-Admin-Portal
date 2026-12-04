@@ -2,7 +2,7 @@
      each row counted and scoped by the server (GET /admin/dashboard/inbox,
      loaded once by dashboardHost) and opening the list it counts. Only items
      with a count come; none at all reads "Nothing waiting on you." --}}
-<div {{ $attributes->merge(['class' => 'min-h-0']) }}>
+<div {{ $attributes->merge(['class' => 'list-cell min-h-0']) }}>
     <x-ui.card class="h-full flex flex-col">
         <div class="flex items-center justify-between gap-3 mb-2 shrink-0">
             <h3 class="text-lg font-extrabold text-ink">Needs your action</h3>

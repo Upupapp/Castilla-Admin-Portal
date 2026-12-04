@@ -2,13 +2,14 @@
      bottom while more is below (owner, 4 Dec: the dashboard's long lists made
      their row much taller than the cards beside them). Where the card is not
      given a height the area simply grows with its content and never scrolls.
-     watch: an Alpine expression read whenever the content changes, e.g.
-     "rows.length", so the fade is re-checked after new rows arrive. --}}
+     The fade is re-checked when the area resizes or its content changes; watch
+     (an Alpine expression, e.g. "rows.length") adds a re-check on a change of
+     state that neither catches. --}}
 @props(['watch' => 'null'])
 
 <div
     x-data="{ more: false, check() { const el = this.$el; this.more = el.scrollHeight - el.scrollTop - el.clientHeight > 4 } }"
-    x-init="new ResizeObserver(() => check()).observe($el)"
+    x-init="new ResizeObserver(() => check()).observe($el); new MutationObserver(() => $nextTick(() => check())).observe($el, { childList: true, subtree: true })"
     x-effect="{{ $watch }}; $nextTick(() => check())"
     @scroll.passive="check()"
     {{ $attributes->merge(['class' => 'relative min-h-0 overflow-y-auto scrollbar-thin']) }}

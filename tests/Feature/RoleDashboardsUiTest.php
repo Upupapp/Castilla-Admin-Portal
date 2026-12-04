@@ -182,7 +182,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('<div x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
         $this->assertStringContainsString('label="Assigned to you"', $view);
         // The head: who carries the open cases; everyone: how requests came in, and their own open cases.
-        $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee">', $view);
+        $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee" class="list-cell flex flex-col">', $view);
         $this->assertStringContainsString('<x-ui.clay-bars rows="team" empty="No open cases." />', $view);
         $this->assertStringContainsString('<x-ui.clay-donut rows="channels" total-label="Requests"', $view);
         $this->assertStringContainsString('const src = this.pipeMine && this.hasMine ? this.data.pipeline_mine : (this.data?.pipeline || []);', $js);

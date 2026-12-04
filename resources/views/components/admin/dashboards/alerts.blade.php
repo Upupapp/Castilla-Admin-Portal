@@ -2,13 +2,13 @@
      expired, aimed at everyone or this barangay). rows: an Alpine expression,
      the Overview's list by default. --}}
 @props(['rows' => '(dash?.sakuna?.alerts || [])', 'title' => 'Sakuna alerts'])
-<div {{ $attributes }}>
-    <x-ui.card class="h-full">
+<div {{ $attributes->merge(['class' => 'list-cell min-h-0']) }}>
+    <x-ui.card class="h-full flex flex-col">
         <div class="flex items-center justify-between gap-3 mb-4">
             <h3 class="text-lg font-extrabold text-ink">{{ $title }}</h3>
             <span class="min-w-[26px] h-[26px] px-2 rounded-full clay-gold grid place-items-center text-[12.5px] font-extrabold" x-text="{{ $rows }}.length"></span>
         </div>
-        <div class="space-y-3">
+        <x-ui.scroll-area class="flex-1 -mx-1 px-1 space-y-3">
             <template x-for="alert in {{ $rows }}" :key="alert.ref">
                 <a href="{{ route('admin.sakuna.alerts') }}" class="flex items-start gap-3 rounded-[14px] bg-white/55 border border-white/80 px-3.5 py-3 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200">
                     <span class="w-[42px] h-[42px] rounded-2xl clay-gold-light grid place-items-center shrink-0">
@@ -23,7 +23,7 @@
                 </a>
             </template>
             <p class="py-6 text-center text-sm text-ink-muted" x-show="!{{ $rows }}.length">No alerts in effect.</p>
-            <a href="{{ route('admin.sakuna.alerts') }}" class="inline-block text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All Alerts</a>
-        </div>
+        </x-ui.scroll-area>
+        <a href="{{ route('admin.sakuna.alerts') }}" class="mt-3 self-start inline-block text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All Alerts</a>
     </x-ui.card>
 </div>

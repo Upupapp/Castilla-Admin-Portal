@@ -32,7 +32,7 @@
                 <div x-show="has('tickets_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.settings.feedback')" label="Open tickets" valueBind="num(k.tickets_open)" icon="message-square" color="gold" sublabelBind="num(k.tickets_mine) + ' assigned to you'" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.action-list />
 
                 <x-ui.card>
@@ -43,12 +43,12 @@
                     <x-ui.clay-donut rows="channels" total-label="Requests" empty="No requests filed in this period." :keep-colors="true" />
                 </x-ui.card>
 
-                <x-ui.card>
+                <x-ui.card class="list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Ready to claim</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Oldest first</span>
                     </div>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in readyList" :key="r.ref">
                             <a :href="requestUrl(r)" class="flex items-center justify-between gap-3 px-1 py-2.5 rounded-xl hover:bg-white/40" :class="i && 'border-t border-brand-600/[.09]'">
                                 <span class="min-w-0">
@@ -62,11 +62,11 @@
                             </a>
                         </template>
                         <p x-show="!readyList.length" class="py-6 text-center text-sm text-ink-muted">Nothing waits to be handed over.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
                 <x-ui.card class="flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="charts.daily && charts.daily.weekly ? 'Filed each week' : 'Filed each day'"></h3>
@@ -75,21 +75,21 @@
                             <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Tulong</span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="daily" label="Dokyu and Tulong requests filed in each day of the period" />
+                    <x-ui.clay-trend fill class="flex-1" data="daily" label="Dokyu and Tulong requests filed in each day of the period" />
                 </x-ui.card>
-                <x-ui.card class="xl:col-span-2">
+                <x-ui.card class="list-cell flex flex-col xl:col-span-2">
                     <h3 class="text-lg font-extrabold text-ink mb-4">Open requests by office</h3>
-                    <x-ui.clay-bars rows="officeRows" empty="No open requests." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="officeRows" empty="No open requests." /></x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-ui.card x-show="lists.appointments_today">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-ui.card x-show="lists.appointments_today" class="list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Appointments today</h3>
                         <a href="{{ route('admin.appointments') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(a, i) in appointments" :key="a.ref">
                             <div class="flex items-center gap-3 px-1 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
                                 <span class="w-14 shrink-0 font-mono text-[13px] font-bold text-brand-600" x-text="String(a.time || '').slice(0, 5)"></span>
@@ -101,10 +101,10 @@
                             </div>
                         </template>
                         <p x-show="!appointments.length" class="py-6 text-center text-sm text-ink-muted">No more appointments today.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card>
+                <x-ui.card class="list-cell flex flex-col">
                     <div class="flex flex-col items-start gap-3 mb-4">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
@@ -112,7 +112,7 @@
                             <button type="button" role="tab" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(31_36_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
-                    <x-ui.clay-bars rows="barangayRows" empty="No open requests." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="barangayRows" empty="No open requests." /></x-ui.scroll-area>
                 </x-ui.card>
 
                 <x-admin.dashboards.activity />

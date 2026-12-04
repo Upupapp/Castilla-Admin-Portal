@@ -37,7 +37,7 @@
 
     {{-- Municipal Offices --}}
     <div x-show="!loading && !failed && view === 'offices'">
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div class="card-flow gap-4">
             <template x-for="o in filteredOffices" :key="o.id">
                 <div class="surface-glass rounded-[16px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                     <div class="relative h-20 bg-gradient-to-br from-brand-600 to-navy-800 flex items-center px-4">
@@ -67,7 +67,7 @@
 
     {{-- Barangays --}}
     <div x-show="!loading && !failed && view === 'barangays'" x-cloak>
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div class="card-flow gap-4">
             <template x-for="b in filteredBarangays" :key="b.name">
                 <div class="surface-glass rounded-[16px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                     <div class="flex items-center gap-3 p-3.5 pb-3 bg-gradient-to-br from-brand-50/70 to-white">

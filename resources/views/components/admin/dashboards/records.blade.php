@@ -31,7 +31,7 @@
                 <div x-show="has('papeles_to_verify')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.papeles')" label="Papeles to verify" valueBind="num(k.papeles_to_verify)" icon="folder-open" color="gold" sublabelBind="num(k.papeles_verified) + ' verified in the period'" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.action-list />
 
                 <x-ui.card>
@@ -42,12 +42,12 @@
                     <x-ui.clay-donut rows="ladderRows" total-label="Records" empty="No resident records yet." :keep-colors="true" />
                 </x-ui.card>
 
-                <x-ui.card x-show="(charts.coverage_by_barangay || []).length">
+                <x-ui.card class="list-cell flex flex-col" x-show="(charts.coverage_by_barangay || []).length">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Profiling by barangay</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Lowest first</span>
                     </div>
-                    <x-ui.clay-bars rows="coverageRows" empty="No profiling figures yet." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="coverageRows" empty="No profiling figures yet." /></x-ui.scroll-area>
                 </x-ui.card>
 
                 <x-ui.card x-show="!(charts.coverage_by_barangay || []).length && charts.demographics">
@@ -59,7 +59,7 @@
                 </x-ui.card>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
                 <x-ui.card class="flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Residents and accounts added</h3>
@@ -68,24 +68,24 @@
                             <span x-show="charts.trend && charts.trend.accounts_registered" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Accounts</span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trend" label="Residents added and portal accounts registered in each of the last twelve months" />
+                    <x-ui.clay-trend fill class="flex-1" data="trend" label="Residents added and portal accounts registered in each of the last twelve months" />
                 </x-ui.card>
-                <x-ui.card class="xl:col-span-2">
+                <x-ui.card class="list-cap flex flex-col xl:col-span-2">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Data quality issues by type</h3>
                         <a href="{{ $people }}?tab=data-quality" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <x-ui.clay-bars rows="dqRows" tone="orange" empty="No open data quality issues." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="dqRows" tone="orange" empty="No open data quality issues." /></x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-ui.card x-show="lists.to_review">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-ui.card class="list-cell flex flex-col" x-show="lists.to_review">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Profiles to review</h3>
                         <a href="{{ $people }}?tab=registry&verification=For%20Validation" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in toReview" :key="r.ref">
                             <a :href="'{{ $people }}?ref=' + encodeURIComponent(r.ref)" class="flex items-center justify-between gap-3 px-1 py-2.5 rounded-xl hover:bg-white/40" :class="i && 'border-t border-brand-600/[.09]'">
                                 <span class="min-w-0">
@@ -96,15 +96,15 @@
                             </a>
                         </template>
                         <p x-show="!toReview.length" class="py-6 text-center text-sm text-ink-muted">No profile waits for review.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card x-show="lists.dq_mine">
+                <x-ui.card class="list-cell flex flex-col" x-show="lists.dq_mine">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Your data issues</h3>
                         <a href="{{ $people }}?tab=data-quality&mine=1" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in dqMine" :key="r.ref">
                             <div class="px-1 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
                                 <p class="text-[14px] font-bold text-ink leading-snug" x-text="r.type"></p>
@@ -113,7 +113,7 @@
                             </div>
                         </template>
                         <p x-show="!dqMine.length" class="py-6 text-center text-sm text-ink-muted">No data issue is assigned to you.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
 
                 <x-admin.dashboards.activity />

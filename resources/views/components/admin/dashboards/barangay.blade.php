@@ -65,21 +65,21 @@
                 <div x-show="sakuna"><x-ui.stat-card layout="compact" class="h-full" label="Active incidents" valueBind="num(sakuna && sakuna.active_incidents)" icon="triangle-alert" color="red" sublabelBind="sakuna ? num(sakuna.families_sheltered) + ' families sheltered' : ''" :delay="240" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.action-list x-show="isHome" />
 
                 {{-- Where the barangay's certificate requests stand; orange where they wait on the barangay. --}}
-                <x-ui.card x-show="docs && docs.pipeline">
+                <x-ui.card class="list-cell flex flex-col" x-show="docs && docs.pipeline">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Certificate requests by stage</h3>
                         <span x-show="stages.length" class="flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Waiting on the barangay</span>
                     </div>
-                    <x-ui.clay-bars rows="stages" empty="No open certificate requests." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="stages" empty="No open certificate requests." /></x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card x-show="docs">
+                <x-ui.card class="list-cell flex flex-col" x-show="docs">
                     <h3 class="text-lg font-extrabold text-ink mb-4">Certificates released</h3>
-                    <x-ui.clay-bars rows="docRows" empty="No certificates released in this period." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="docRows" empty="No certificates released in this period." /></x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
@@ -151,7 +151,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5" x-show="trend.series.length || isHome">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5" x-show="trend.series.length || isHome">
                 <x-ui.card class="flex flex-col" x-show="trend.series.length" ::class="isHome ? 'xl:col-span-3' : 'xl:col-span-5'">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Twelve months</h3>
@@ -160,7 +160,7 @@
                             <span x-show="data.trend && data.trend.assistance" class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Assistance</span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" data="trend" label="Certificates released and assistance completed in each of the last twelve months" />
+                    <x-ui.clay-trend fill class="flex-1" data="trend" label="Certificates released and assistance completed in each of the last twelve months" />
                 </x-ui.card>
                 <x-admin.dashboards.activity x-show="isHome" ::class="trend.series.length ? 'xl:col-span-2' : 'xl:col-span-5'" />
             </div>

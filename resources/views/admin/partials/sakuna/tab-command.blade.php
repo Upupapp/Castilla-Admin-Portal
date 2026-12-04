@@ -282,7 +282,7 @@
     </div>{{-- /KPI strip --}}
 
     {{-- ── Status cards | recent activity ───────────────────────────────── --}}
-    <div class="grid gap-3 items-start" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+    <div class="card-flow gap-3 items-start" style="--card-flow-min: 240px;">
 
             {{-- Missing Persons (owner, 2026-10-30): counted as people, not
                  cases, from GET /sakuna/missing/summary; hidden where the role

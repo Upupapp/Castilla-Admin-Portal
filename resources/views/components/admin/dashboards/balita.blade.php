@@ -44,7 +44,7 @@
                 <div x-show="has('events_upcoming')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=events'" label="Your upcoming events" valueBind="num(k.events_upcoming)" icon="calendar-days" color="light" sublabelBind="num(k.registrations) + ' registered'" :delay="200" /></div>
             </div>
 
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 <x-admin.dashboards.action-list />
 
                 <x-ui.card>
@@ -57,12 +57,12 @@
                 </x-ui.card>
 
                 {{-- Editor: the queue, oldest first; the Municipal Administrator's second looks first. --}}
-                <x-ui.card x-show="editor">
+                <x-ui.card class="list-cell flex flex-col" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Waiting for your review</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Oldest first</span>
                     </div>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in queue" :key="r.kind + r.id">
                             <div class="flex items-center gap-3 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
                                 <div class="min-w-0 flex-1">
@@ -78,13 +78,13 @@
                             </div>
                         </template>
                         <p x-show="!queue.length" class="py-6 text-center text-sm text-ink-muted">Nothing waits for your review.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
 
                 {{-- Writer: what came back, with the reviewer's remarks. --}}
-                <x-ui.card x-show="!editor">
+                <x-ui.card class="list-cell flex flex-col" x-show="!editor">
                     <h3 class="text-lg font-extrabold text-ink mb-3">Sent back to you</h3>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in sentBack" :key="r.kind + r.id">
                             <div class="py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
                                 <div class="flex items-start justify-between gap-3">
@@ -96,11 +96,11 @@
                             </div>
                         </template>
                         <p x-show="!sentBack.length" class="py-6 text-center text-sm text-ink-muted">Nothing was sent back to you.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
                 <x-ui.card class="flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Published each month' : 'Your posts each month'"></h3>
@@ -109,21 +109,21 @@
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Published</span>
                         </p>
                     </div>
-                    <x-ui.clay-trend class="my-auto" x-show="hasTrend" data="trend" label="Posts written and published in each of the last twelve months" />
+                    <x-ui.clay-trend fill class="flex-1" x-show="hasTrend" data="trend" label="Posts written and published in each of the last twelve months" />
                     <p x-show="!hasTrend" class="my-auto py-10 text-center text-sm text-ink-muted" x-text="editor ? 'No posts written in the last twelve months.' : 'You have not written a post in the last twelve months.'"></p>
                 </x-ui.card>
 
-                <x-ui.card class="xl:col-span-2" x-show="editor">
+                <x-ui.card class="list-cap flex flex-col xl:col-span-2" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Published by office</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">In the period</span>
                     </div>
-                    <x-ui.clay-bars rows="officeRows" empty="Nothing published in this period." />
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="officeRows" empty="Nothing published in this period." /></x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card class="xl:col-span-2" x-show="!editor">
+                <x-ui.card class="list-cap flex flex-col xl:col-span-2" x-show="!editor">
                     <h3 class="text-lg font-extrabold text-ink mb-3">Waiting for review</h3>
-                    <div>
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in myWaiting" :key="r.kind + r.id">
                             <div class="flex items-center justify-between gap-3 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
                                 <div class="min-w-0">
@@ -134,17 +134,17 @@
                             </div>
                         </template>
                         <p x-show="!myWaiting.length" class="py-6 text-center text-sm text-ink-muted">Nothing of yours is waiting for review.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="xl:col-span-3">
+            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                <x-ui.card class="list-cell flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Top posts' : 'Top posts in Balita'"></h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Most likes and comments in the period</span>
                     </div>
-                    <div class="overflow-x-auto">
+                    <x-ui.scroll-area class="flex-1 -mx-1 px-1 overflow-x-auto">
                         <table class="w-full text-sm" x-show="topPosts.length">
                             <thead>
                                 <tr class="text-left text-[11.5px] font-bold uppercase tracking-[.06em] text-ink-muted">
@@ -168,7 +168,7 @@
                             </tbody>
                         </table>
                         <p x-show="!topPosts.length" class="py-6 text-center text-sm text-ink-muted">No posts published in this period.</p>
-                    </div>
+                    </x-ui.scroll-area>
                 </x-ui.card>
                 <x-admin.dashboards.activity class="xl:col-span-2" />
             </div>
