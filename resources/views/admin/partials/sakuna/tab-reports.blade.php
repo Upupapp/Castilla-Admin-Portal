@@ -161,31 +161,34 @@
         </div>
 
         <div x-show="section === 'overview'" class="space-y-3">
-        <div class="sk-g4">
+        <div class="sk-g4 sk-even">
             <section class="sk-card sk-span2 flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 0;"><h2 class="sk-ctitle">Incidents over time</h2>
                     {{-- The server counts by week once the period passes 62 days, each
                          bar dated by its week's first day: buckets a week apart are
                          said to be weekly, never 'Per day' (QA 2026-11-18). --}}
                     <span class="sk-csub" x-text="(summary.incidents.trend || []).length > 1 && new Date(summary.incidents.trend[1].label + 'T00:00:00Z') - new Date(summary.incidents.trend[0].label + 'T00:00:00Z') > 864e5 ? 'Per week' : 'Per day'">Per day</span></div>
-                <div class="px-3.5 pb-3.5 pt-1.5">
-                    <x-ui.clay-trend data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
+                <div class="flex-1 flex flex-col px-3.5 pb-3.5 pt-1.5">
+                    <x-ui.clay-trend fill class="flex-1" data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
                 </div>
             </section>
-            <section class="sk-card">
+            <section class="sk-card flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 0;"><h2 class="sk-ctitle">By disaster type</h2></div>
-                <x-ui.clay-donut rows="reportTypeBreakdown().map(t => ({ label: t[0], value: t[1], color: incidentTypeColor(t[0]) }))" :keep-colors="true" total-label="Incidents" empty="No incidents to chart." class="px-3.5 pb-3.5 pt-2.5" />
+                <x-ui.clay-donut rows="reportTypeBreakdown().map(t => ({ label: t[0], value: t[1], color: incidentTypeColor(t[0]) }))" :keep-colors="true" total-label="Incidents" empty="No incidents to chart." class="flex-1 justify-center px-3.5 pb-3.5 pt-2.5" />
             </section>
-            <section class="sk-card">
+            <section class="sk-card flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 0;"><h2 class="sk-ctitle">By status</h2></div>
-                <x-ui.clay-donut rows="statusRows()" :keep-colors="true" total-label="Incidents" empty="No incidents to chart." class="px-3.5 pb-3.5 pt-2.5" />
+                <x-ui.clay-donut rows="statusRows()" :keep-colors="true" total-label="Incidents" empty="No incidents to chart." class="flex-1 justify-center px-3.5 pb-3.5 pt-2.5" />
             </section>
         </div>
 
-        {{-- Where, and the livelihoods of the people evacuated, as recorded at check-in. --}}
-        <div class="sk-g4">
-            <section class="sk-card">
+        {{-- Where, and the livelihoods of the people evacuated, as recorded at check-in.
+             One height (4 Dec): the doughnut sets it, the barangay list and the
+             livelihood table scroll inside, the damage figures fill their card. --}}
+        <div class="sk-g4 sk-even card-row">
+            <section class="sk-card list-cell flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 4px;"><h2 class="sk-ctitle">By barangay</h2></div>
+                <x-ui.scroll-area class="flex-1">
                 <div class="px-3.5 pb-3.5 pt-1.5 flex flex-col gap-2.5 text-xs">
                     <p class="sk-csub" x-show="!barangayRows().length">No incidents to chart.</p>
                     <template x-for="b in barangayRows()" :key="b.label">
@@ -195,13 +198,15 @@
                         </div>
                     </template>
                 </div>
+                </x-ui.scroll-area>
             </section>
-            <section class="sk-card">
+            <section class="sk-card flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 4px;"><h2 class="sk-ctitle">Evacuated by livelihood group</h2></div>
-                <x-ui.clay-donut rows="livelihoodRows()" total-label="People" empty="No classified livelihoods among the people evacuated." class="px-3.5 pb-3.5 pt-1.5" />
+                <x-ui.clay-donut rows="livelihoodRows()" total-label="People" empty="No classified livelihoods among the people evacuated." class="flex-1 justify-center px-3.5 pb-3.5 pt-1.5" />
             </section>
-            <section class="sk-card overflow-hidden">
+            <section class="sk-card overflow-hidden list-cell flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 4px;"><h2 class="sk-ctitle">Evacuated by livelihood</h2><span class="sk-csub">People</span></div>
+                <x-ui.scroll-area class="flex-1">
                 <table class="sk-tbl">
                     <thead><tr><th scope="col">Livelihood</th><th scope="col" class="sk-r">People</th></tr></thead>
                     <tbody>
@@ -211,13 +216,15 @@
                         <tr><td class="sk-muted">Not yet classified</td><td class="sk-r tabular-nums" x-text="summary.livelihood.unclassified"></td></tr>
                     </tbody>
                 </table>
+                </x-ui.scroll-area>
             </section>
-            <section class="sk-card">
+            <section class="sk-card flex flex-col">
                 <div class="sk-chead" style="border-bottom: 0; padding-bottom: 4px;"><h2 class="sk-ctitle">Damage</h2></div>
-                <div class="grid grid-cols-2 gap-x-1.5 gap-y-2.5 px-3.5 pb-3.5 pt-1.5">
-                    <div><div class="sk-b tabular-nums text-base" x-text="summary.damage.units_affected.toLocaleString()"></div><div class="sk-ssub">Units affected</div></div>
-                    <div><div class="sk-b tabular-nums text-base" x-text="'₱' + summary.damage.estimated_cost.toLocaleString('en-PH')"></div><div class="sk-ssub">Estimated cost</div></div>
-                    <div class="col-span-2"><div class="sk-b text-xs" x-text="summary.damage.by_sector.map((s) => s.sector + ' ' + s.reports).join(', ') || '—'"></div><div class="sk-ssub">By sector</div></div>
+                {{-- Tiles that fill the card beside the taller ones (4 Dec). --}}
+                <div class="flex-1 grid grid-cols-2 auto-rows-fr gap-2 px-3.5 pb-3.5 pt-1.5">
+                    <div class="col-span-2 flex flex-col justify-center rounded-xl bg-slate-50 px-3 py-2"><div class="sk-b tabular-nums text-xl" x-text="summary.damage.units_affected.toLocaleString()"></div><div class="sk-ssub">Units affected</div></div>
+                    <div class="col-span-2 flex flex-col justify-center rounded-xl bg-rose-50/70 px-3 py-2"><div class="sk-b tabular-nums text-xl" x-text="'₱' + summary.damage.estimated_cost.toLocaleString('en-PH')"></div><div class="sk-ssub">Estimated cost</div></div>
+                    <div class="col-span-2 flex flex-col justify-center rounded-xl bg-slate-50 px-3 py-2"><div class="sk-b text-xs" x-text="summary.damage.by_sector.map((s) => s.sector + ' ' + s.reports).join(', ') || '—'"></div><div class="sk-ssub">By sector</div></div>
                 </div>
             </section>
         </div>

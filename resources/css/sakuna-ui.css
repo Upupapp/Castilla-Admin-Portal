@@ -335,8 +335,11 @@
 .sk .sk-btn.sk-btn-navy:disabled { opacity: .45; }
 /* Placeholders readable on white and on the pressed fields (AA, about 5:1). */
 .sk input::placeholder, .sk textarea::placeholder { color: #556074; opacity: 1; }
-/* Report cards are as tall as what they hold. */
+/* Report cards are as tall as what they hold, except in a row marked .sk-even
+   (owner, 4 Dec: the cards of one row ended far apart): there they share the
+   row's height, a chart fills its card and a long list scrolls inside. */
 .sk .sk-g4 { align-items: start; }
+.sk .sk-g4.sk-even { align-items: stretch; }
 
 /* A text field with suggestions (Casualties: cause, source of data) looks like
    every other text field: no browser arrow; the suggestions still open as you

@@ -53,7 +53,7 @@ class TulongReportAndSourcesTest extends TestCase
         $this->assertStringContainsString("['service', 'sex', 'age', 'sector', 'source'].forEach", $js);
         $this->assertStringContainsString("import: { label: 'Imported past records', color: '#64748b' },", $js);
         $this->assertStringContainsString('id="dept-source" x-model="source"', $dept);
-        $this->assertStringContainsString('<x-ui.compact-select id="pr-source" label="Source" model="source"', $reports);
+        $this->assertStringContainsString('<x-ui.compact-select id="pr-source" label="Source" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="source"', $reports);
         $this->assertStringContainsString("service = ''; sex = ''; age = ''; sector = ''; source = ''", $reports);
     }
 }

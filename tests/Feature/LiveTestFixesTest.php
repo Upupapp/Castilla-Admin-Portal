@@ -106,7 +106,7 @@ class LiveTestFixesTest extends TestCase
             'resources/views/admin/dashboard.blade.php' => ['<x-ui.clay-donut rows="docStatus"', '<x-ui.clay-donut rows="assistStatus"'],
             'resources/views/admin/reports.blade.php' => ['<x-ui.clay-donut rows="internalOfficeSplit"', '<x-ui.clay-donut rows="incidentSeveritySplit"'],
             'resources/views/admin/constituents/tab-profiling.blade.php' => ['<x-ui.clay-donut rows="barangayStatusBreakdown"'],
-            'resources/views/admin/partials/sakuna/tab-reports.blade.php' => ['<x-ui.clay-donut rows="reportTypeBreakdown()', '<x-ui.clay-trend data="{ labels: reportTrendLabels()'],
+            'resources/views/admin/partials/sakuna/tab-reports.blade.php' => ['<x-ui.clay-donut rows="reportTypeBreakdown()', '<x-ui.clay-trend fill class="flex-1" data="{ labels: reportTrendLabels()'],
         ] as $path => $draws) {
             $view = $this->source($path);
             foreach ($draws as $draw) {

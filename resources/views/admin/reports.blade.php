@@ -241,35 +241,38 @@
                 <p class="text-[13px] text-ink-muted mb-3">The office and barangay reports in the LGU's format: the letterhead, an executive summary, the figures with graphs and totals, and the signature lines. Choose the period, then the office or barangay, and open a report to preview, print, or save it as PDF or Excel.</p>
                 <x-ui.card>
                     {{-- The period first: it applies to every report below. Each
-                         group then has its own picker beside its reports (2026-11-03). --}}
-                    <div class="flex flex-wrap items-end gap-x-3 gap-y-1 mb-4">
-                        <div class="flex flex-col gap-1">
-                            <span class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Period</span>
-                            <x-admin.dashboards.period-picker />
-                        </div>
-                        <p class="text-[12px] text-ink-muted pb-2">Applies to every report below.</p>
+                         group then has its own picker beside its reports (2026-11-03).
+                         One line: the label, the periods, and the note (owner, 4 Dec). --}}
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 pb-4 border-b border-brand-600/10">
+                        <span class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Period</span>
+                        <x-admin.dashboards.period-picker />
+                        <p class="text-[12px] text-ink-muted sm:ml-auto">Applies to every report below.</p>
                     </div>
 
                     <template x-for="group in [{ key: 'office', title: 'Office reports', who: officeEntry ? (officeEntry.short || officeEntry.name) : '', rows: office ? departmentReports : [] }, { key: 'barangay', title: 'Barangay reports', who: barangay ? 'Brgy. ' + barangay : '', rows: barangay ? barangayReports : [] }]" :key="group.title">
                         <div x-show="group.rows.length" class="mb-6 last:mb-0">
-                            {{-- One row of pickers (owner, 2026-11-18: "it can be compacted
-                                 more"): the office, then what its reports are narrowed to.
-                                 Each long-name picker has a set width and its chosen words
-                                 end in "…"; its list shows every name in full. On a phone
-                                 the office and the program each take the row, and sex,
-                                 age and sector go two to a row. --}}
-                            <div class="flex flex-wrap items-end gap-x-4 gap-y-2 mb-3 pb-3 border-b border-brand-600/10">
-                                <p class="w-full text-[13px] font-extrabold text-ink"><span x-text="group.title"></span><span class="text-ink-muted font-semibold" x-text="group.who ? ' · ' + group.who : ''"></span></p>
+                            {{-- The pickers in one grid across the card (owner, 4 Dec: the
+                                 office and its filters sat on two short rows beside an
+                                 empty band). Each picker has its own label; the long-name
+                                 ones take two columns, their chosen words end in "…" and
+                                 their list shows every name in full. Eight columns on a
+                                 wide screen, four on a tablet, two on a phone. --}}
+                            <div class="mb-3 pb-3 border-b border-brand-600/10">
+                                <div class="flex items-center justify-between gap-3 mb-2">
+                                    <p class="text-[13px] font-extrabold text-ink"><span x-text="group.title"></span><span class="text-ink-muted font-semibold" x-text="group.who ? ' · ' + group.who : ''"></span></p>
+                                    <button type="button" x-show="group.key === 'office' && anyFilter()" x-cloak @click="service = ''; sex = ''; age = ''; sector = ''; source = ''" class="inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[12.5px] font-semibold text-brand-600 hover:bg-brand-50"><i data-lucide="x" class="w-3.5 h-3.5"></i>Clear filters</button>
+                                </div>
+                                <div class="grid gap-2 grid-cols-2 md:grid-cols-4 xl:grid-cols-8 items-end">
                                 {{-- x-if, not x-show: each picker exists once (one #pr-office on the page). --}}
                                 <template x-if="group.key === 'office'">
-                                <x-ui.compact-select id="pr-office" label="Office" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.offices.length > 1" class="w-full sm:w-60" model="office" change="service = ''" shown="officeEntry ? (officeEntry.short ? officeEntry.short + ' · ' : '') + officeEntry.name : ''">
+                                <x-ui.compact-select id="pr-office" label="Office" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.offices.length > 1" class="col-span-2" model="office" change="service = ''" shown="officeEntry ? (officeEntry.short ? officeEntry.short + ' · ' : '') + officeEntry.name : ''">
                                     <template x-for="o in catalog.offices" :key="o.name">
                                         <option :value="o.name" x-text="(o.short ? o.short + ' · ' : '') + o.name" :selected="o.name === office"></option>
                                     </template>
                                 </x-ui.compact-select>
                                 </template>
                                 <template x-if="group.key === 'barangay'">
-                                <x-ui.compact-select id="pr-barangay" label="Barangay" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.barangays.length > 1" class="w-full sm:w-60" model="barangay" shown="barangay ? 'Brgy. ' + barangay : ''">
+                                <x-ui.compact-select id="pr-barangay" label="Barangay" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" x-show="catalog.barangays.length > 1" class="col-span-2" model="barangay" shown="barangay ? 'Brgy. ' + barangay : ''">
                                     <template x-for="b in catalog.barangays" :key="b">
                                         <option :value="b" x-text="'Brgy. ' + b" :selected="b === barangay"></option>
                                     </template>
@@ -277,35 +280,32 @@
                                 </template>
                                 {{-- An office's reports narrow as its dashboard does (2026-10-28). --}}
                                 <template x-if="group.key === 'office'">
-                                <div class="flex flex-col gap-1 w-full sm:w-auto min-w-0">
-                                    <span class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted">Narrowed to</span>
-                                    <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-                                        <x-ui.compact-select id="pr-service" label="Program or document" model="service" x-show="services.length > 1" class="col-span-2 sm:w-60" shown="service ? (services.find((o) => o.key === service)?.name || service) : 'All programs and documents'">
-                                            <option value="">All programs and documents</option>
-                                            <template x-for="o in services" :key="o.key">
-                                                <option :value="o.key" x-text="o.name" :selected="o.key === service"></option>
-                                            </template>
-                                        </x-ui.compact-select>
-                                        <x-ui.compact-select id="pr-sex" label="Sex" model="sex" shown="sex ? (sexOptions.find((o) => o.value === sex)?.label || sex) : 'Any sex'">
-                                            <option value="">Any sex</option>
-                                            <template x-for="o in sexOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === sex"></option></template>
-                                        </x-ui.compact-select>
-                                        <x-ui.compact-select id="pr-age" label="Age group" model="age" shown="age ? (ageOptions.find((o) => o.value === age)?.label || age) : 'Any age'">
-                                            <option value="">Any age</option>
-                                            <template x-for="o in ageOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === age"></option></template>
-                                        </x-ui.compact-select>
-                                        <x-ui.compact-select id="pr-sector" label="Sector" model="sector" shown="sector ? (sectorOptions.find((o) => o.value === sector)?.label || sector) : 'Any sector'">
-                                            <option value="">Any sector</option>
-                                            <template x-for="o in sectorOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === sector"></option></template>
-                                        </x-ui.compact-select>
-                                        <x-ui.compact-select id="pr-source" label="Source" model="source" shown="source ? (sourceOptions.find((o) => o.value === source)?.label || source) : 'All records'">
-                                            <option value="">All records</option>
-                                            <template x-for="o in sourceOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === source"></option></template>
-                                        </x-ui.compact-select>
-                                        <button type="button" x-show="anyFilter()" x-cloak @click="service = ''; sex = ''; age = ''; sector = ''; source = ''" class="justify-self-start inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[12.5px] font-semibold text-brand-600 hover:bg-brand-50"><i data-lucide="x" class="w-3.5 h-3.5"></i>Clear</button>
-                                    </div>
+                                <div class="contents">
+                                    <x-ui.compact-select id="pr-service" label="Program or document" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="service" x-show="services.length > 1" class="col-span-2" shown="service ? (services.find((o) => o.key === service)?.name || service) : 'All programs and documents'">
+                                        <option value="">All programs and documents</option>
+                                        <template x-for="o in services" :key="o.key">
+                                            <option :value="o.key" x-text="o.name" :selected="o.key === service"></option>
+                                        </template>
+                                    </x-ui.compact-select>
+                                    <x-ui.compact-select id="pr-sex" label="Sex" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="sex" shown="sex ? (sexOptions.find((o) => o.value === sex)?.label || sex) : 'Any sex'">
+                                        <option value="">Any sex</option>
+                                        <template x-for="o in sexOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === sex"></option></template>
+                                    </x-ui.compact-select>
+                                    <x-ui.compact-select id="pr-age" label="Age group" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="age" shown="age ? (ageOptions.find((o) => o.value === age)?.label || age) : 'Any age'">
+                                        <option value="">Any age</option>
+                                        <template x-for="o in ageOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === age"></option></template>
+                                    </x-ui.compact-select>
+                                    <x-ui.compact-select id="pr-sector" label="Sector" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="sector" shown="sector ? (sectorOptions.find((o) => o.value === sector)?.label || sector) : 'Any sector'">
+                                        <option value="">Any sector</option>
+                                        <template x-for="o in sectorOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === sector"></option></template>
+                                    </x-ui.compact-select>
+                                    <x-ui.compact-select id="pr-source" label="Source" label-class="text-[11.5px] font-bold uppercase tracking-[.07em] text-ink-muted" model="source" shown="source ? (sourceOptions.find((o) => o.value === source)?.label || source) : 'All records'">
+                                        <option value="">All records</option>
+                                        <template x-for="o in sourceOptions" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === source"></option></template>
+                                    </x-ui.compact-select>
                                 </div>
                                 </template>
+                                </div>
                             </div>
 
                             <div class="card-flow gap-3">
@@ -405,8 +405,10 @@
                 <x-ui.stat-card layout="compact" class="h-full" label="Incidents Logged" valueBind="sakunaIncidents ? incidentTotal : '—'" icon="triangle-alert" color="orange" sublabelBind="naNote(sakunaIncidents)" :delay="120" />
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start mb-5">
-                <x-ui.card class="lg:col-span-2">
+            {{-- One height (owner, 4 Dec): the chart fills its card and the revenue
+                 figures spread down theirs. --}}
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+                <x-ui.card class="lg:col-span-2 flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
                         <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
@@ -415,14 +417,14 @@
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gold-600"></span>Tulong</span>
                         </p>
                     </div>
-                    <div x-show="dash"><x-ui.clay-trend data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" /></div>
+                    <div x-show="dash" class="flex-1 flex flex-col"><x-ui.clay-trend fill class="flex-1" data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" /></div>
                     <p x-show="!dash" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[14.5px] font-bold text-ink-muted" x-text="naNote(dash)"></p>
                 </x-ui.card>
 
-                <x-ui.card>
+                <x-ui.card class="flex flex-col">
                     <h3 class="text-lg font-extrabold text-ink mb-4">Revenue &amp; Fees</h3>
                     <p x-show="!revenue" x-cloak class="text-xs text-ink-muted mb-3" x-text="naNote(revenue)"></p>
-                    <div class="space-y-3">
+                    <div class="flex-1 flex flex-col justify-between gap-3">
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-ink-muted">Assessed</span>
                             <span class="font-semibold text-ink tabular-nums" x-text="revenue ? peso(revenue.totals?.assessed) : '—'"></span>

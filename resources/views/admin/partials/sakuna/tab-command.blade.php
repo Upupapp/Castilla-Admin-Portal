@@ -155,10 +155,12 @@
     </section>
 
     {{-- ── Queue | map (critique 2026-11-03, third run) ──────────────────────
-         The work and where it is, side by side on the first screen. --}}
-    <div class="flex flex-wrap gap-3 items-start">
+         The work and where it is, side by side on the first screen. Both cards
+         end at the same height (owner, 4 Dec): the map takes what the queue
+         leaves, and the map's own notices sit on the map, not under it. --}}
+    <div class="flex flex-wrap gap-3">
 
-        <section class="sk-card overflow-hidden" style="flex: 3 1 520px;">
+        <section class="sk-card overflow-hidden flex flex-col" style="flex: 3 1 520px;">
             <div class="sk-chead">
                 <h2 class="sk-ctitle">Priority incident queue <span class="sk-csub" x-text="commandIncidentsKnown ? '· ' + (commandOpenCount > priorityIncidents.length ? priorityIncidents.length + ' of ' + commandOpenCount : commandOpenCount) + ' open, most severe first' : '· not known offline'"></span></h2>
                 <button type="button" @click="setTab('incidents')" class="sk-link">View all <i data-lucide="arrow-right"></i></button>
@@ -188,7 +190,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="sk-tfoot"><span class="sk-wait-red">Red</span>: waited longest for someone to validate or take it. <span class="sk-wait-amber">Amber</span>: waiting over 4 hours.</p>
+            <p class="sk-tfoot mt-auto"><span class="sk-wait-red">Red</span>: waited longest for someone to validate or take it. <span class="sk-wait-amber">Amber</span>: waiting over 4 hours.</p>
         </section>
 
         <section class="sk-card flex flex-col overflow-hidden" style="flex: 2 1 380px;" x-data="sakunaCommandMap" x-effect="draw()">
@@ -239,11 +241,10 @@
                         Nothing to plot with these filters: no incident or center here has a saved map location.
                     </p>
                 </div>
-            </div>
-            <div x-show="mapState === 'failed'" x-cloak role="alert" class="border-t border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-                <p class="font-semibold">The map background could not load (no connection, or the map service is busy).</p>
-                <p class="mt-0.5">The markers are still placed at their saved coordinates; the priority queue lists every incident.</p>
-                <button type="button" @click="retryMap()" class="mt-1 font-semibold underline underline-offset-2">Try again</button>
+                <div x-show="mapState === 'failed'" x-cloak role="alert" class="absolute inset-x-2.5 bottom-7 z-[500] rounded-lg border border-amber-300 bg-amber-50/95 px-3 py-2 text-xs text-amber-900 shadow-sm">
+                    <p><span class="font-semibold">The map background could not load</span> (no connection, or the map service is busy). The markers are still at their saved places; the queue lists every incident.
+                        <button type="button" @click="retryMap()" class="font-semibold underline underline-offset-2">Try again</button></p>
+                </div>
             </div>
 
             {{-- Legend --}}
@@ -282,12 +283,14 @@
     </div>{{-- /KPI strip --}}
 
     {{-- ── Status cards | recent activity ───────────────────────────────── --}}
-    <div class="card-flow gap-3 items-start" style="--card-flow-min: 240px;">
+    {{-- Cards of one row share its height (owner, 4 Dec); 320px keeps each title
+         and alert on its line. Lists scroll inside (x-ui.scroll-area). --}}
+    <div class="card-flow gap-3" style="--card-flow-min: 320px;">
 
             {{-- Missing Persons (owner, 2026-10-30): counted as people, not
                  cases, from GET /sakuna/missing/summary; hidden where the role
                  may not read cases or the feature is not switched on. --}}
-            <section class="sk-card"
+            <section class="sk-card flex flex-col"
                  x-data="{ get mp() { return missingSummary; } }"
                  x-init="if (can('sakuna_missing','view')) $api.get('/admin/sakuna/missing/summary').then((r) => { missingSummary = r.data; missingUnknown = false; saveCopy('missing-summary', r.data); }).catch((e) => { if (e?.code === 'FEATURE_OFF') return markMissingOff(); if (e?.status === 404) return; missingSummary = lastCopy('missing-summary')?.data || null; missingUnknown = !missingSummary; })"
                  x-show="!missingOff && mp" x-cloak>
@@ -295,23 +298,24 @@
                     <h2 class="sk-ctitle">Missing persons</h2>
                     <button type="button" @click="setTab('missing-persons')" class="sk-link">Open Casualties <i data-lucide="arrow-right"></i></button>
                 </div>
-                <dl class="grid grid-cols-3 gap-x-3 gap-y-2.5 px-3.5 pb-3">
-                    <div class="flex flex-col-reverse"><dt class="sk-ssub">Still missing</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.missing ?? 0"></dd></div>
-                    <div class="flex flex-col-reverse"><dt class="sk-ssub">Unidentified</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.unidentified ?? 0"></dd></div>
-                    <div class="flex flex-col-reverse"><dt class="sk-ssub">This week</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.recent ?? 0"></dd></div>
-                    <div class="flex flex-col-reverse"><dt class="sk-ssub">Found</dt><dd class="sk-sval sk-t-green tabular-nums" style="font-size: 18px;" x-text="mp?.found ?? 0"></dd></div>
-                    <div class="flex flex-col-reverse"><dt class="sk-ssub">Closed</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.closed ?? 0"></dd></div>
+                {{-- Tiles that fill the card, so it is as full as the cards beside it. --}}
+                <dl class="flex-1 grid grid-cols-2 auto-rows-fr gap-2 px-3.5 pb-3.5">
+                    <div class="col-span-2 flex flex-col-reverse justify-center rounded-xl bg-rose-50/70 px-3 py-2"><dt class="sk-ssub">Still missing</dt><dd class="sk-sval tabular-nums" style="font-size: 24px;" x-text="mp?.missing ?? 0"></dd></div>
+                    <div class="flex flex-col-reverse justify-center rounded-xl bg-slate-50 px-3 py-2"><dt class="sk-ssub">Unidentified</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.unidentified ?? 0"></dd></div>
+                    <div class="flex flex-col-reverse justify-center rounded-xl bg-slate-50 px-3 py-2"><dt class="sk-ssub">This week</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.recent ?? 0"></dd></div>
+                    <div class="flex flex-col-reverse justify-center rounded-xl bg-emerald-50/70 px-3 py-2"><dt class="sk-ssub">Found</dt><dd class="sk-sval sk-t-green tabular-nums" style="font-size: 18px;" x-text="mp?.found ?? 0"></dd></div>
+                    <div class="flex flex-col-reverse justify-center rounded-xl bg-slate-50 px-3 py-2"><dt class="sk-ssub">Closed</dt><dd class="sk-sval tabular-nums" style="font-size: 18px;" x-text="mp?.closed ?? 0"></dd></div>
                 </dl>
                 <p class="px-3.5 pb-3 -mt-1 text-xs sk-muted" x-show="mp && mp.cases === 0">No one has been recorded missing.</p>
             </section>
 
             {{-- Evacuation centers --}}
-            <section class="sk-card overflow-hidden">
+            <section class="sk-card overflow-hidden flex flex-col">
                 <div class="sk-chead">
                     <h2 class="sk-ctitle">Evacuation centers <span class="sk-csub" x-text="'· ' + commandBoard.centers.length + ' open'"></span></h2>
                     <button type="button" @click="setTab('evacuation-centers')" class="sk-link">Manage <i data-lucide="arrow-right"></i></button>
                 </div>
-                <div class="max-h-[260px] overflow-y-auto">
+                <x-ui.scroll-area class="max-h-[260px]">
                     <template x-for="c in commandBoard.centers" :key="c.ref">
                         <div class="px-3.5 py-2.5 flex flex-col gap-1.5 border-b border-[#F1F2F5] last:border-b-0">
                             <div class="flex justify-between gap-2 text-[12.5px]">
@@ -328,36 +332,37 @@
                         </div>
                     </template>
                     <div x-show="commandBoard.centers.length === 0" class="sk-empty" style="padding: 14px;">No centers currently open.</div>
-                </div>
+                </x-ui.scroll-area>
             </section>
 
             {{-- Other public alerts: the first is the event band's (critique, seventh run). --}}
-            <section class="sk-card overflow-hidden" x-show="commandBoard.alerts.length > 1" x-cloak>
+            <section class="sk-card overflow-hidden flex flex-col" x-show="commandBoard.alerts.length > 1" x-cloak>
                 <div class="sk-chead">
                     <h2 class="sk-ctitle">Other public alerts in effect <span class="sk-csub" x-text="'· ' + (commandBoard.alerts.length - 1)"></span></h2>
                     <button type="button" @click="setTab('alerts')" class="sk-link">Manage <i data-lucide="arrow-right"></i></button>
                 </div>
-                <div class="max-h-[220px] overflow-y-auto">
+                <x-ui.scroll-area class="max-h-[260px]">
                     <template x-for="a in commandBoard.alerts.slice(1)" :key="a.ref">
-                        <div class="flex items-start gap-2.5 px-3.5 py-2.5 border-b border-[#F1F2F5] last:border-b-0">
-                            <span :class="alertLevelBadge(a.level)" x-text="a.level" class="shrink-0 mt-0.5"></span>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-[12.5px] sk-b" x-text="a.title.en"></p>
-                                <p class="sk-sub" x-text="a.type + ' · ' + a.ref"></p>
+                        {{-- Level and date on one line, the title under them at the card's full width (owner, 4 Dec: it wrapped word by word). --}}
+                        <div class="px-3.5 py-2.5 border-b border-[#F1F2F5] last:border-b-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span :class="alertLevelBadge(a.level)" x-text="a.level" class="shrink-0"></span>
+                                <span class="sk-ssub shrink-0" x-text="a.published_at ? new Date(a.published_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'"></span>
                             </div>
-                            <span class="sk-ssub shrink-0 mt-0.5" x-text="a.published_at ? new Date(a.published_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'"></span>
+                            <p class="mt-1.5 text-[12.5px] sk-b" x-text="a.title.en"></p>
+                            <p class="sk-sub" x-text="a.type + ' · ' + a.ref"></p>
                         </div>
                     </template>
-                </div>
+                </x-ui.scroll-area>
             </section>
 
             {{-- Resource readiness --}}
-            <section class="sk-card overflow-hidden flex-grow">
+            <section class="sk-card overflow-hidden flex flex-col">
                 <div class="sk-chead">
                     <h2 class="sk-ctitle">Resource readiness</h2>
                     <button type="button" @click="setTab('resources')" class="sk-link">Manage <i data-lucide="arrow-right"></i></button>
                 </div>
-                <div class="max-h-[260px] overflow-y-auto">
+                <x-ui.scroll-area class="max-h-[260px]">
                     <template x-for="r in commandBoard.resources" :key="r.ref">
                         <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#F1F2F5] last:border-b-0">
                             <div class="min-w-0">
@@ -368,15 +373,16 @@
                         </div>
                     </template>
                     <div x-show="commandBoard.resources.length === 0" class="sk-empty" style="padding: 14px;">No resources recorded.</div>
-                </div>
+                </x-ui.scroll-area>
             </section>
 
-        <section class="sk-card overflow-hidden">
+        <section class="sk-card overflow-hidden flex flex-col">
             <div class="sk-chead">
                 <h2 class="sk-ctitle">Recent activity</h2>
                 <span class="sk-csub">Latest incident steps</span>
             </div>
-            <ol class="px-3.5 overflow-y-auto max-h-[260px]">
+            <x-ui.scroll-area class="max-h-[260px]">
+            <ol class="px-3.5">
                 <template x-for="(item, idx) in commandBoard.feed" :key="item.incident + '-' + item.at + '-' + idx">
                     <li class="flex gap-2.5 py-2 border-b border-[#F1F2F5] last:border-b-0">
                         <span class="w-1.5 h-1.5 mt-1.5 rounded-full bg-brand-600 shrink-0"></span>
@@ -392,6 +398,7 @@
                 </template>
                 <li x-show="commandBoard.feed.length === 0" class="sk-empty">No incident activity recorded yet.</li>
             </ol>
+            </x-ui.scroll-area>
         </section>
     </div>{{-- /Status | activity --}}
 
