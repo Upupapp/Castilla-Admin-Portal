@@ -38,7 +38,7 @@ class FullWidthPagesTest extends TestCase
     {
         $staff = $this->source('resources/views/admin/staff-access.blade.php');
         $this->assertDoesNotMatchRegularExpression('/class="[^"]*max-w-[2-6]xl/', $staff);
-        $this->assertStringContainsString('<div class="mt-4 grid gap-5 lg:grid-cols-3" x-show="loaded" x-cloak>', $staff);
+        $this->assertStringContainsString('<div x-show="!denied" class="space-y-4">', $staff);
 
         $css = $this->source('resources/css/app.css');
         $this->assertStringContainsString('.card-row > .list-cell { height: 0; min-height: max(100%, 20rem); }', $css);
