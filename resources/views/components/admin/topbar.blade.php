@@ -52,7 +52,7 @@
         <div class="min-w-0">
             {{-- data-page-*: a page with tabs may retitle itself (Balita's Feedback tab did, 2026-10-15, until Feedback moved to Settings, 2026-11-18). --}}
             {{-- The title alone, no line under it (owner, 2026-12-02). --}}
-            <h1 data-page-title class="text-[20px] lg:text-[24px] font-extrabold tracking-[-.02em] leading-none text-ink truncate">{{ $title }}</h1>
+            <h1 data-page-title class="text-[20px] lg:text-[24px] font-extrabold tracking-[-.02em] leading-none pb-[.15em] -mb-[.15em] text-ink truncate">{{ $title }}</h1>
         </div>
     </div>
 

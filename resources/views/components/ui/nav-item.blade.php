@@ -20,8 +20,8 @@
     {{-- badgeBind: a live count (an Alpine expression), hidden while it is
          unknown or zero. --}}
     @if($badgeBind)
-        <span x-show="!collapsed && {{ $badgeBind }}" x-cloak x-text="{{ $badgeBind }}" @if($badgeTitle) :title="{{ $badgeTitle }}" :aria-label="{{ $badgeTitle }}" @endif class="ml-auto min-w-[22px] h-[20px] px-1.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold grid place-items-center"></span>
+        <span x-show="!collapsed && {{ $badgeBind }}" x-cloak x-text="{{ $badgeBind }}" @if($badgeTitle) :title="{{ $badgeTitle }}" :aria-label="{{ $badgeTitle }}" @endif class="ml-auto min-w-[22px] h-[20px] px-1.5 rounded-full bg-brand-600 text-white text-[11px] leading-none font-extrabold grid place-items-center"></span>
     @elseif($badge)
-        <span x-show="!collapsed" class="ml-auto min-w-[22px] h-[20px] px-1.5 rounded-full bg-brand-600 text-white text-[11px] font-extrabold grid place-items-center">{{ $badge }}</span>
+        <span x-show="!collapsed" class="ml-auto min-w-[22px] h-[20px] px-1.5 rounded-full bg-brand-600 text-white text-[11px] leading-none font-extrabold grid place-items-center">{{ $badge }}</span>
     @endif
 </a>
